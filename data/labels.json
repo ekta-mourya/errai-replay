@@ -1,0 +1,498 @@
+{
+ "8bab47dd": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "66b40028": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: heartbeat mismatch state was not reset on re-engagement"
+ },
+ "af54130d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "12ce78bc": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing safety limit: LKAS torque was not capped"
+ },
+ "fa4868ee": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "06e7c3e2": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "44fe9993": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: vehicle-moving check read only part of the 12-bit speed field"
+ },
+ "a39ad9a5": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: controls were not always exited on cancel"
+ },
+ "c9dfedb0": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: moving-vehicle check ignored some wheels"
+ },
+ "006d693d": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: moving-vehicle check ignored some wheels"
+ },
+ "6769a5c0": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "de623413": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "ec18ed08": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "a9feecc5": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "6bce9b35": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "1ddd3e13": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "92377613": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "22b1f46e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "6382b951": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "27fa1c5d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "4817fef3": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "b3b130a3": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "d1bd15ec": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "88c9bfe5": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "cdb70a1c": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "2bad822d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "4134c0d1": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "b6326fb2": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "594700b8": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "d2599bf8": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "6602ef6f": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: counters and checksums not verified on all messages"
+ },
+ "b92e35ba": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: counters and checksums not verified"
+ },
+ "615c971b": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: counters and checksums not verified on all messages"
+ },
+ "8e14e978": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "95195b31": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "d6a09a06": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing block: AEB actuation messages were not blocked"
+ },
+ "99953f99": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing block: AEB actuation messages were not blocked"
+ },
+ "b4ef5e1c": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "af6b8cbd": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: valid steering messages were blocked"
+ },
+ "17ef489d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "97e1b355": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "aedd88ef": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: long hold type and ACC status not checked"
+ },
+ "be1c0034": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "ce45daae": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8df9db3d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8c0b1367": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "72b8736b": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: release build errors"
+ },
+ "4634ef32": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "5020b567": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "560b75d6": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "17286eba": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "197e4346": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: wrong wheel speed signals used"
+ },
+ "b5ed5d70": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "ff6882fe": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "90a9e4b5": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: driver brake and LKAS HUD handling"
+ },
+ "c2eba0b5": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "cc29c459": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "0185a521": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "a9f6796a": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "58f03320": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "337af453": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "11f91cfd": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "4d93a559": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "f85a5575": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: wrong standstill signal"
+ },
+ "806ae2cf": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "698ca0ad": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "33f18b14": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "49aa974a": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "5787438e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "65b880d1": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "9e9682ae": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "a4c171e0": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "a5f78806": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "5c776927": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: quality flag of second speed source"
+ },
+ "95ee4edd": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: checksums not verified"
+ },
+ "358b897b": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: rx counters not verified"
+ },
+ "295be61b": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: cruise-enabled state mismatched during Autopark"
+ },
+ "a561bad2": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: second speed source not cross-checked"
+ },
+ "7d67d85e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "575926be": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: steer control type not checked"
+ },
+ "de651d84": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing block: cancel message allowed during stock AEB"
+ },
+ "b82e8e01": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "6af5ad8d": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: ACC disengage via steering press not enforced"
+ },
+ "cc3f122c": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "0bd26684": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "01019a71": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "c0048ae5": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "50d5ab1a": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "19169745": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "0423a212": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8334975f": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: SCC12 relay malfunction not detected"
+ },
+ "9c59c5ac": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "37a1734d": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: second speed source not cross-checked"
+ },
+ "5cdc41ae": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: speed message validity checks incomplete"
+ },
+ "af36d831": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8fa7a97c": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: wrong scale and units on a gas/regen command"
+ },
+ "30da9078": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "676b9c12": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "91fa5ba7": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "bbb9dbbe": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: wrong RX check for FCEV"
+ },
+ "febbf0f1": {
+  "category": "defect_or_missing_check",
+  "reason": "Hardening: rx hooks ran on messages outside the allow-list"
+ },
+ "cf41673e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8ac13a93": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing check: regen message rx check"
+ },
+ "6254215a": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "5eb9de5e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "60062fcd": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: relay malfunction checked on irrelevant addresses"
+ },
+ "b426c1c8": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "241ba37d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "3612798b": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "46fa666e": {
+  "category": "defect_or_missing_check",
+  "reason": "Missing limit: curvature not limited by vehicle speed"
+ },
+ "78ecabec": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "8289d1e0": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "b5f6d5c4": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: vehicle speed mismatches"
+ },
+ "a985c41d": {
+  "category": "defect_or_missing_check",
+  "reason": "Defect: inactive angle ignored the max angle"
+ },
+ "811dc6a4": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "866a7555": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "79e55f34": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "402b4139": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "6720c230": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "902c256d": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "7cb10b68": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "db48ccf2": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "fe1690d4": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ },
+ "caebdb9e": {
+  "category": "behaviour_change",
+  "reason": "Intended change: feature, refactor, new car or tuning"
+ }
+}

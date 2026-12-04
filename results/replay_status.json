@@ -1,0 +1,536 @@
+[
+ {
+  "sha": "006d693d23d4f800e604844cf0dd56bc5300f5a5",
+  "subject": "safety/toyota: vehicle is moving if any wheel is (#4076)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "01019a71d19550aec461235472ee43decf964c58",
+  "subject": "safety: block all messages with static config (#2095)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "0423a2122dc4d208d6410836dd1d89d0ab34cf4f",
+  "subject": "safety: block messages with static config (#2092)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "0bd26684da0c4154170bf01728c3c65776a318cf",
+  "subject": "safety: move Hyundai CAN FD to msg block config (#2107)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "12ce78bcfe08907b5d4dfe895a73207e91eeb5ba",
+  "subject": "safety/nissan: cap the LKAS max torque (#4085)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "17286eba40cc3ee69c699e9b5a2cd95c8ee0f495",
+  "subject": "Add VW MEB can ignition (#3387)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "17ef489dd8394f12a8d487e0e4543e148c3e0184",
+  "subject": "VW MEB: stop and resume safety for new bits (#3647)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "19169745add63d3ff139585259fdbf62ff4aa023",
+  "subject": "safety: move Toyota to msg block config (#2096)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "197e434625c16ec6622f82fca789b7001463f931",
+  "subject": "Toyota: fix wheel speed signals (#3380)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "241ba37dd4671c8b16cc6d355ffc14a98f6f0bfd",
+  "subject": "Rivian safety: minor clean up",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "27fa1c5d8eed3238a0a78c52ff5abb6cdc807bd2",
+  "subject": "safety: redundancy mismatch in shadow mode (#3925)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "295be61b97b5bf92c3a3b656530a12b1562a0523",
+  "subject": "Tesla: fix cruise enabled test_models Autopark mismatch (#2205)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "30da9078460d584b5649722dc930e1b19a6efa21",
+  "subject": "safety tests: remove steer bit rt limit param (#2025)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "358b897b3d36e46bd1e85be0d1b82a1cd5d7f003",
+  "subject": "Tesla safety: check rx counters (#2204)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "3612798be056df73f357d0a73b64f6dfe7c2f842",
+  "subject": "Hyundai CAN FD: test ACC cancel (#1898)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "37a1734d14839f5932891eb062ca3447f2aa8b53",
+  "subject": "Rivian safety: check 2nd speed source (#2049)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "402b4139d09501165ba261d6e9d2a0b64375745c",
+  "subject": "Hyundai CAN-FD: Update wheel speed signal parsing (#1844)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "4134c0d1f5e8f695e35ea5fedbe88f6d0c3afb76",
+  "subject": "Revert \"Revert Tesla steering detection and firmware updates (#3802, #3798) (#3806)\"",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "44fe999355371013f591814dc2b0868f255aea40",
+  "subject": "safety/chrysler_cusw: vehicle moving reads all 12 speed bits (#4084)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "4634ef32c61cd88e729ef26fef53fc58c705aef3",
+  "subject": "Volkswagen ID.4 longitudinal (#3424)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "46fa666eccaba9b64853ccf26a31dbde0d2f5434",
+  "subject": "Ford Q4: limit max curvature from vehicle speed (#1852)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "5020b567f9c5c8c858840c4131eb2d285d01a98b",
+  "subject": "Ford native curvature (#3405)",
+  "result": "build_failed",
+  "detail": "/home/claude/errai-replay/runs/_worktree_1/opendbc/safety/tests/libsafety/safety.c: In function \u2018set_desired_curvature_last\u2019:\n/home/claude/errai-replay/runs/_worktree_1/opendbc/safety/tests/libsafety/safety.c:181:3: error: \u2018curvature_state\u2019 undeclared (first use in this function)\n  181 |   curvature_state.desired_last = t;\n      |   ^~~~~~~~~~~~~~~\ncompilation terminated due to -Wfatal-errors.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "50d5ab1ae174842ab6023a45ebf2333b1b48cbcb",
+  "subject": "safety: move Subaru to msg block config (#2098)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "560b75d6bb5ba14dc594727e5cc7c7bbf0ed0f3c",
+  "subject": "Reapply \"Nissan: use high precision steering angle\" (#3423)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "575926be0de419b4b24f3a14d5a1d2f5eae03a98",
+  "subject": "Tesla: check steer control type (#2194)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "58f03320267c940022d7c53a6a303aebfe3b38ef",
+  "subject": "Tesla: support FSD 14 (#2934)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "594700b86cd03347c6650ecf14feb1b543b0d72a",
+  "subject": "Tesla: detect 3-bit steering control, drop 2-bit support (#3802)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "5c7769275100116303a133ee9f5e77dd47ce635e",
+  "subject": "Tesla safety: check quality flag ESP_B (2nd speed) (#2227)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "5cdc41ae5908510add834af30b384d568d3c4c61",
+  "subject": "Rivian: add all validity checks for speed message (#2048)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "5eb9de5e3baadd3ff62e2ed72201415806b7e5e2",
+  "subject": "safety: relay malfunction config (#1959)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "60062fcdb525a1e366783eb8a561c280c0c6dfe8",
+  "subject": "Ford safety: only check relevant LKAS addresses (#1971)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "615c971bbdcf081fe55b4466ae7251f1495fd3d0",
+  "subject": "Rivian: check counters and checksums for all messages (#3776)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "6254215a84ffc989a91a2e1f213bb8da48ce88cb",
+  "subject": "Hyundai: dashcam FCEV (#1973)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "6602ef6f22444b4d32b262ce08c5f0cae07a8f69",
+  "subject": "MG: check all counters and checksums (#3779)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "66b4002800e30b0ca28f91f73e7dd872da147c76",
+  "subject": "safety: reset heartbeat mismatches on every engagement (#4102)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "6720c230ca6a22d0f458dfcc5db5a2352545f623",
+  "subject": "Hyundai CAN-FD Longitudinal: Enable for radar-based SCC platforms (non-HDA2) (#1283)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "676b9c12f7034551382c7ed6540b3f0432018653",
+  "subject": "safety: remove rt interval param (#2024)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "6af5ad8dd5de3b890d2812cc19b063caae858b31",
+  "subject": "Tesla safety: enforce ACC disengage via steering press (#2177)",
+  "result": "build_failed",
+  "detail": "In file included from /home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c:13:\n/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety_helpers.h: In function \u2018get_steering_disengage_prev\u2019:\n/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety_helpers.h:63:10: error: \u2018steering_disengage_prev\u2019 undeclared (first use in this function); did you mean \u2018get_steering_disengage_prev\u2019?\n   63 |   return steering_disengage_prev;\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\n      |          get_steering_disengage_prev\ncompilation terminated due to -Wfatal-errors.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "6bce9b35dd594e828802167b16dbe118a3fb291d",
+  "subject": "safety: init_tests resets the ignition counters (#4018)",
+  "result": "build_failed",
+  "detail": "/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c: In function \u2018init_tests\u2019:\n/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c:243:3: error: \u2018prev_counter_rivian\u2019 undeclared (first use in this function)\n  243 |   prev_counter_rivian = IGNITION_NO_COUNTER;\n      |   ^~~~~~~~~~~~~~~~~~~\ncompilation terminated due to -Wfatal-errors.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "72b8736b619c96a7959b57a402a02b48074d7955",
+  "subject": "safety: add release build test + fix errors (#3461)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "78ecabeceb5686f0045598086d0ab4e154c03f15",
+  "subject": "Angle safety: test above max angle (#1879)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "79e55f34fd2c0d17da74ebc95c6e699a4e4e22bc",
+  "subject": "HKG: Revert wheel speed safety changes (#1846)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "7cb10b68768ad5768b006aca610147fdce8b4b8c",
+  "subject": "Hyundai: Car Port for Kona 2022 (#1137)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "7d67d85e309568715d914aa32b132b9c38257b80",
+  "subject": "Tesla: forward stock LKAS while disengaged (#2190)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "811dc6a4482dc745a6fd10b3e2d96f462ffcf752",
+  "subject": "Ford: simplify curvature error safety (#1864)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "8289d1e066168ed859381661652e8b8bd2960872",
+  "subject": "Hyundai CAN-FD Safety: Update wheel speed signal parsing (#1850)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "8334975f45aad375b5321dc5d08abb2eb56362ca",
+  "subject": "Hyundai Camera SCC long safety: check SCC12 relay malfunction (#2094)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "866a75556891e63760af2b852d2bfe6be274f1e3",
+  "subject": "Ford: combine lateral test (#1868)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "8ac13a93ec1a282b8538aa5ad74d7e7c37119dd6",
+  "subject": "GM safety: add missing regen rx check (#1984)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "8df9db3dc9c99395847ac216f62b17995d70c0b6",
+  "subject": "Add MEB Gen2 support (#3514)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "8fa7a97cb7e7f85e7d3dcc860fc010fa6ef45118",
+  "subject": "GM: fix ASCMGasRegenCmd scale and units (#951)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "902c256d217d2881757c0aa7dccd864f6e013b8f",
+  "subject": "Hyundai CAN Longitudinal: Enable for camera SCC cars (#1814)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "90a9e4b5bc707b2734a6f940408be704b3d4ad1c",
+  "subject": "Chrysler CUSW: Bug fixes for driver brake and LKAS HUD (#3250)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "91fa5ba77a621d3533d0a7f04b31a82a0560bc50",
+  "subject": "Rivian safety: parse speed (#2023)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "95ee4edd17ecc6700eac12f2074de6b5478b9477",
+  "subject": "Tesla safety: check checksums (#2225)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "97e1b355d73a3946e5dda4caf20d42c54853d392",
+  "subject": "VW MEB: enable long as default (#3553)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "99953f99b28739ab1fb07573949a8a98304a5b98",
+  "subject": "Honda: block AEB actuation (#3744)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "9c59c5ac4ed76ed6b3c20b634c5ccb5d58524d4f",
+  "subject": "Rivian: increase low speed torque (#2016)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "a39ad9a5a8e9523c984a890415ed04507c66f630",
+  "subject": "safety/volkswagen_pq: always exit controls on cancel (#4081)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "a561bad2b7c4234eb56da8b7d55e1291cb10c5f3",
+  "subject": "Tesla safety: check 2nd speed source (#2202)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "a5f78806ad612286d7b4d8c837ae9ea75ca8f492",
+  "subject": "Tesla: raised lateral limits (#2115)",
+  "result": "build_failed",
+  "detail": "/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c:3:10: fatal error: safety/board/fake_stm.h: No such file or directory\n    3 | #include \"safety/board/fake_stm.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "a985c41d86c56dd501268227c7dde85938c088e4",
+  "subject": "safety: consider max angle for inactive angle (#1876)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "a9f6796ac5e760f485d2f9c34df3bd6cb0ca42a1",
+  "subject": "Tesla: Brake to ESP_status (#2628)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "aedd88ef0b75e5032a277fcf7b0c928ad4e54ddf",
+  "subject": "VW MEB safety: check long hold type and ACC status (#3633)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "af36d8316ed863b02de1441c8f9ae9df3316045a",
+  "subject": "safety: support dynamic max torque from speed (#2047)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "af6b8cbd1fc8809ea95a178714a1483d3ca9b807",
+  "subject": "Ford: fix blocked steering msgs (#3656)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "b3b130a3bc40e8f3b9d080a410099fbe669382bf",
+  "subject": "safety: dual computation (#3886)",
+  "result": "build_failed",
+  "detail": "/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c: In function \u2018set_rx_checks_received\u2019:\n/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c:7:6: error: \u2018safety_a\u2019 undeclared (first use in this function); did you mean \u2018safety\u2019?\n    7 |     (safety_a.field) = (val); \\\n      |      ^~~~~~~~\n/home/claude/errai-replay/runs/_worktree_0/opendbc/safety/tests/libsafety/safety.c:48:5: note: in expansion of macro \u2018SAFETY_SET\u2019\n   48 |     SAFETY_SET(rx_status[i].msg_seen, true);\n      |     ^~~~~~~~~~\ncompilation terminated due to -Wfatal-errors.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "b426c1c837295565e706ec03e27c91aa5f0b6146",
+  "subject": "Rivian: cancel command (#1910)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "b5f6d5c4982131c3a28acd7f9db7548ef1fb1414",
+  "subject": "safety: fix various vehicle speed safety mismatches (#1877)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "b6326fb2aa8a8e88adeb2d3f0dec96b0960342e6",
+  "subject": "Revert Tesla steering detection and firmware updates (#3802, #3798) (#3806)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "b82e8e01225a2b9e0953f59d336b9d278bab9acf",
+  "subject": "Tesla: forward Summon (#1801)",
+  "result": "build_failed",
+  "detail": "In file included from /home/claude/errai-replay/runs/_worktree_1/opendbc/safety/tests/libsafety/safety.c:13:\n/home/claude/errai-replay/runs/_worktree_1/opendbc/safety/tests/libsafety/safety_helpers.h: In function \u2018init_tests\u2019:\n/home/claude/errai-replay/runs/_worktree_1/opendbc/safety/tests/libsafety/safety_helpers.h:189:3: error: \u2018tesla_autopark\u2019 undeclared (first use in this function)\n  189 |   tesla_autopark = false;\n      |   ^~~~~~~~~~~~~~\ncompilation terminated due to -Wfatal-errors.\n",
+  "reproduced": false
+ },
+ {
+  "sha": "b92e35bace382e0843114ce963efe5ce5be72384",
+  "subject": "body: check counters and checksums (#3777)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "bbb9dbbec6d79669f15982876582c5378268287d",
+  "subject": "Hyundai: Fix FCEV RX check and move out of dashcam (#1974)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "c0048ae50a29cf89b8caae95daeab4676e9f7e29",
+  "subject": "safety: move Hyundai to msg block config (#2099)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "c9dfedb026c6a946d79542c753d09c057be1ecad",
+  "subject": "safety/subaru_preglobal: moving if any wheel is moving (#4083)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "caebdb9e520c0111ff5fcd499b506e3fd0bb7a33",
+  "subject": "tesla: lower lateral jerk (#1762)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "cc3f122c6d16a1b82dccd2757e0014a590e0f194",
+  "subject": "safety: move Honda to msg block config (#2103)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "cdb70a1c9ce3b5cfc6838997057e16e625393538",
+  "subject": "MG: calculate CAN checksums automatically (#3827)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "ce45daae894fa2c2307a791b484aaa197170573a",
+  "subject": "safety: remove inactive is zero in curvature (#3568)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "cf41673e4d9832501a9d5070050709031c9cacfc",
+  "subject": "Hyundai CAN FD safety: replace alt buttons live detection with param (#1985)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "d1bd15ecb18e273e4af740dbbfb7def555828668",
+  "subject": "PSA: CAN ignition (#3915)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "d6a09a06fafb73836469079d3e82e690ab746337",
+  "subject": "Hyundai: block AEB actuation (#3745)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "db48ccf26b41f359006c20bc35bbf914af0ccc16",
+  "subject": "Hyundai: Car Port for Nexo 2021 (#933)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "de651d84e8514e58aaa6073b06327706b93f5b8a",
+  "subject": "Tesla safety: block cancel message during stock AEB (#1805)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "f85a5575ba6b7e14329fdfa6a3f5d3427f00cab0",
+  "subject": "Tesla: fix standstill signal (#2740)",
+  "result": "replayed",
+  "reproduced": true
+ },
+ {
+  "sha": "fe1690d48d586b051cffdcf4b1d2de5cc12d1569",
+  "subject": "Hyundai CAN-FD: Refactor HDA2 with available steering types (#1782)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "febbf0f155fcac339c79c7ff419af91b082ece56",
+  "subject": "safety: only run rx hooks on whitelisted msgs (#1903)",
+  "result": "replayed",
+  "reproduced": false
+ },
+ {
+  "sha": "ff6882feb78fc094cb9a7eefe5b33cf7c0b61980",
+  "subject": "VW MLB: Migrate to TSK_04 for cruise state (#3259)",
+  "result": "replayed",
+  "reproduced": true
+ }
+]

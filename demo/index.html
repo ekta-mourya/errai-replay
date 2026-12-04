@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errai bug replay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineering review, plain and checkable; no claims the page cannot back.
+   IDEA: a blind trial sheet. You see what CI saw, Errai answers, then the real fix is unsealed.
+   PICTURE: the live suspect ranking for the chosen bug, with the sealed answer beneath it.
+   COLOUR and TYPE: Errai brand: paper, ink, cobalt for Errai, lime for a confirmed hit; Plus Jakarta Sans, mono for CI output.
+   LAYOUT: score strip, then bug list beside the trial sheet; method, limits and how to rerun below. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F7F2,#11180F);--panel:light-dark(#FFFFFF,#18221D);--paper2:light-dark(#ECEDE4,#1F2A24);
+  --ink:light-dark(#18241D,#EEF0E8);--soft:light-dark(#46534B,#A9B4AC);--line:light-dark(#D9DBD0,#2E3A33);
+  --cobalt:light-dark(#3355EA,#7D95FF);--lime:#E2F572;--miss:light-dark(#B3261E,#FF8A80);--code:light-dark(#F1F2EC,#0D130F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{border-top:8px solid var(--cobalt)}
+.head h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:22ch}
+.lede{color:var(--soft);font-size:17px;max-width:68ch;margin:14px 0 0}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.score{background:var(--panel);padding:18px 18px 16px}
+.score b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;white-space:nowrap}
+.score span{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.score small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+@media(max-width:760px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band head">
+  <div class="wrap">
+    <h1>Errai replays real automotive safety bugs, blind.</h1>
+    <p class="lede">The code is <a href="https://github.com/commaai/opendbc">opendbc</a>: open-source, MISRA-checked C that decides what a driver-assistance computer may send on a car's CAN bus. The bugs are real fixes from its history, plus bugs injected into today's code. Errai sees only what CI saw: which tests failed and which lines each test ran. It names the suspect function and line. Then you unseal what was actually changed.</p>
+    <div class="scores" id="scores"></div>
+  </div>
+</header>
+
+<style>
+.trial{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.trial{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-height:760px;overflow-y:auto}
+@media(max-width:900px){.list{max-height:320px}}
+.list h3{font-size:14px;font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.case{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 16px;min-height:44px}
+.case[aria-current=true]{background:var(--paper2);box-shadow:inset 4px 0 0 var(--cobalt)}
+.case .t{font-weight:600;font-size:14px}.case .m{font-size:13px;color:var(--soft)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line);vertical-align:1px}
+.dot.hit{background:var(--lime);box-shadow:0 0 0 1px #8a9a2a}.dot.miss{background:var(--miss)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.sheet h2{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.step{font-size:13px;font-weight:700;color:var(--cobalt);margin:24px 0 8px}
+.ci{background:var(--code);border-radius:10px;padding:12px 14px;line-height:1.6;max-height:220px;overflow:auto}
+.ci .f{color:var(--miss)}.ci div{overflow-wrap:anywhere}
+.filter{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.filter button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;min-height:40px}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.conf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.conf b{color:var(--ink);font-size:18px}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="wrap trial">
+    <nav class="list" aria-label="Replayed bugs">
+      <h3 id="listTitle">Replayed bugs</h3>
+      <div class="filter" role="group" aria-label="Which cases to show">
+        <button type="button" data-filter="defects" aria-pressed="true">Defects</button>
+        <button type="button" data-filter="all" aria-pressed="false">All history</button>
+        <button type="button" data-filter="injected" aria-pressed="false">Injected</button>
+      </div>
+      <div id="cases"></div>
+    </nav>
+    <article class="sheet" id="sheet" aria-live="polite">
+      <p class="mono">Loading results…</p>
+    </article>
+  </div>
+</main>
+
+<style>
+.rank{width:100%;border-collapse:collapse;font-size:14px}
+.rank th{text-align:left;font-weight:600;color:var(--soft);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rank td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rank td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--paper2);min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--cobalt)}
+tr.right td:first-child{box-shadow:inset 4px 0 0 var(--lime)}
+.reveal{margin-top:22px;width:100%;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.verdict{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pill{border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;border:1px solid var(--line)}
+.pill.hit{background:var(--lime);color:#18241D;border-color:#b9cc4a}.pill.miss{background:transparent;color:var(--miss);border-color:var(--miss)}
+.pill.na{color:var(--soft)}
+.diff{background:var(--code);border-radius:10px;padding:12px 14px;max-height:420px;overflow:auto;white-space:pre;line-height:1.5}
+.diff .a{color:#2b7a3d}.diff .d{color:var(--miss)}.diff .h{color:var(--cobalt)}
+:root[data-theme=dark] .diff .a{color:#9be38f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .diff .a{color:#9be38f}}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.rank .hide-s{display:none}}
+</style>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:800px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid3 h3{font-size:18px;margin-bottom:6px}.grid3 p{margin:0;color:var(--soft)}
+.limits{background:var(--paper2)}
+.limits ul{margin:12px 0 0;padding-left:20px;max-width:80ch}.limits li{margin:6px 0}
+.run pre{background:var(--code);border-radius:10px;padding:14px;margin-top:12px}
+h2.sec{font-size:clamp(24px,3vw,34px);font-weight:800}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec">How each case is built and scored</h2>
+    <div class="grid3">
+      <div><h3>1. Recreate the bug</h3><p>Take a real commit that changed safety code and its tests. Put the old safety source back, keep the new tests, and run the full suite of about 4,000 tests. A case counts only if some test passes on the fixed code and fails on the old code.</p></div>
+      <div><h3>2. Errai ranks, blind</h3><p>The C is compiled so every test records which lines (basic blocks) it executed. Lines run by the failing tests, and rarely by passing ones, rank highest (the Ochiai measure); a function scores as its most suspicious line. Errai never sees the fix, its message or anything later in history.</p></div>
+      <div><h3>3. Unseal and score</h3><p>The answer is the files, functions and lines the real fix changed. Ties count against Errai. Baselines: guessing the file from the test's name, then picking its functions at random. Injected bugs (one flipped comparison in today's code) are scored the same way.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gaps .gap{margin-top:14px}.gaps pre{background:var(--code);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.gaps p{max-width:72ch;color:var(--soft)}
+</style>
+<section class="band gaps">
+  <div class="wrap">
+    <h2 class="sec">Found on the way: gaps in the test suite</h2>
+    <div id="gaps"></div>
+    <p class="note">Spectrum-based localisation needs a failing test; a change no test notices cannot be localised. The same replay therefore doubles as a check of where the tests are thin.</p>
+  </div>
+</section>
+
+<section class="band limits">
+  <div class="wrap">
+    <h2 class="sec">What this does not prove yet</h2>
+    <ul id="limits"></ul>
+  </div>
+</section>
+
+<section class="band run">
+  <div class="wrap">
+    <h2 class="sec">Rerun it yourself</h2>
+    <p class="note">Everything is open source: the code, the commits replayed and the scoring. Linux, Python 3.11+, gcc.</p>
+    <pre class="mono">git clone https://github.com/commaai/opendbc.git
+pip install cffi numpy pycapnp tree-sitter tree-sitter-c pytest
+python -m errai_replay.mine_candidates --repository opendbc --output data/candidates_all.json
+python -m errai_replay.replay   --repository opendbc --candidates data/candidates_all.json --output runs
+python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/labels.json --output results</pre>
+  </div>
+</section>
+
+<script>
+{
+  // Everything loaded from files is treated as text, never markup.
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+  const fileName = (path) => path.split('/').pop();
+  const within = (rank, limit) => rank !== null && rank !== undefined && rank <= limit;
+  const percent = (fraction) => {
+    const parts = fraction.split('/').map(Number);
+    return parts[1] ? Math.round(100 * parts[0] / parts[1]) + '%' : 'n/a';
+  };
+
+  const casesElement = document.getElementById('cases');
+  const sheetElement = document.getElementById('sheet');
+  let allBugs = [];
+  let bugs = [];          // the cases currently listed, after the filter
+  const revealed = new Set();
+  let injectedBugs = [];
+  const isDefect = (bug) => bug.category === 'defect_or_missing_check';
+  const isInjected = (bug) => bug.kind === 'injected';
+
+  function renderScores(summary) {
+    const real = summary.defect_or_missing_check;
+    const injected = summary.injected;
+    const tiles = [
+      [percent(real.function_top3), 'real defects: right function in top 3',
+       `${real.function_top3} · guess file from test name, then pick at random: ${Math.round(100 * real.baseline_function_top3_expected)}%`],
+      [percent(real.function_top1), 'real defects: right function ranked first',
+       `${real.function_top1} · ranking whole functions instead of lines: ${real.function_top1_when_ranking_whole_functions}`],
+      [injected ? percent(injected.function_top1) : 'n/a', 'injected bugs: right function ranked first',
+       injected ? `${injected.function_top1} · top line within 3 lines of the change: ${injected.top_line_within_3_lines_of_fix}` : ''],
+      [`${real.median_errai_seconds}s`, 'to rank, after the test run',
+       `median; the traced run of ~4,000 tests takes ${Math.round(real.median_test_run_seconds)}s`],
+    ];
+    document.getElementById('scores').innerHTML = tiles.map((tile) =>
+      `<div class="score"><b>${escapeHtml(tile[0])}</b><span>${escapeHtml(tile[1])}</span><small>${escapeHtml(tile[2])}</small></div>`).join('');
+
+    const gaps = injected ? injected.not_caught_by_any_test : [];
+    document.getElementById('gaps').innerHTML = gaps.length
+      ? `<p>${gaps.length} of the injected bugs changed behaviour no test checks. The suite stayed green:</p>` +
+        gaps.map((gap) => `<div class="gap"><code>${escapeHtml(fileName(gap.path))}:${gap.line}</code> in <code>${escapeHtml(gap.function)}</code>, <code>${escapeHtml(gap.change)}</code><pre class="mono">${escapeHtml(gap.source_line)}</pre></div>`).join('')
+      : '<p>Every injected bug was caught by at least one test.</p>';
+  }
+
+  function verdictDot(bug) {
+    if (!revealed.has(bug.sha)) return '<span class="dot" aria-hidden="true"></span>';
+    return within(bug.function_rank, 3) ? '<span class="dot hit" aria-label="hit"></span>' : '<span class="dot miss" aria-label="miss"></span>';
+  }
+
+  function renderList(selectedSha) {
+    const defectCount = allBugs.filter(isDefect).length;
+    document.getElementById('listTitle').textContent =
+      `${defectCount} real defects · ${allBugs.length - defectCount} intended changes · ${injectedBugs.length} injected`;
+    casesElement.innerHTML = bugs.map((bug, index) => {
+      // Before unsealing, a case is named only by its failing test: the commit message would give the answer away.
+      const firstFailing = bug.failing_tests[0].split('.');
+      const label = revealed.has(bug.sha) ? bug.subject : `${firstFailing[0]} · ${firstFailing[firstFailing.length - 1]}`;
+      return `<button class="case" data-sha="${escapeHtml(bug.sha)}" aria-current="${bug.sha === selectedSha}">
+        <div class="t">${verdictDot(bug)}${isInjected(bug) ? 'Injected' : 'Case'} ${index + 1}</div>
+        <div class="m">${escapeHtml(label)}</div></button>`;
+    }).join('');
+  }
+
+  function rankingTable(bug, isRevealed) {
+    const truthFunctions = new Set(bug.truth_functions.map((pair) => pair[0] + '::' + pair[1]));
+    const top = bug.errai_functions.slice(0, 6);
+    const maxScore = Math.max(...top.map((item) => item.score), 0.0001);
+    const rows = top.map((item, index) => {
+      const isRight = isRevealed && truthFunctions.has(item.source_file + '::' + item.name);
+      return `<tr class="${isRight ? 'right' : ''}">
+        <td class="n">${index + 1}</td>
+        <td><code>${escapeHtml(item.name)}</code><div class="note">${escapeHtml(fileName(item.source_file))}${item.best_line ? ` · line ${item.best_line}` : ''}</div></td>
+        <td style="width:28%"><div class="bar"><i style="width:${Math.round(100 * item.score / maxScore)}%"></i></div></td>
+        <td class="n">${item.score.toFixed(2)}</td>
+        <td class="n hide-s">${item.failed_and_ran} of ${bug.failing_tests.length} failing · ${item.passed_and_ran} passing</td></tr>`;
+    }).join('');
+    return `<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Function</th><th>Suspiciousness</th><th></th><th class="hide-s">Tests that ran it</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function colouredDiff(diffText) {
+    return diffText.split('\n').map((line) => {
+      const safeLine = escapeHtml(line);
+      if (line.startsWith('@@')) return `<span class="h">${safeLine}</span>`;
+      if (line.startsWith('+') && !line.startsWith('+++')) return `<span class="a">${safeLine}</span>`;
+      if (line.startsWith('-') && !line.startsWith('---')) return `<span class="d">${safeLine}</span>`;
+      return safeLine;
+    }).join('\n');
+  }
+
+  function pill(label, rank, limit) {
+    if (rank === null || rank === undefined) return `<span class="pill na">${escapeHtml(label)}: not ranked</span>`;
+    const hit = rank <= limit;
+    return `<span class="pill ${hit ? 'hit' : 'miss'}">${escapeHtml(label)}: #${rank}</span>`;
+  }
+
+  function renderSheet(bug) {
+    const isRevealed = revealed.has(bug.sha);
+    const index = bugs.indexOf(bug) + 1;
+    const caseTitle = isInjected(bug) ? `Injected bug ${index}` : `Case ${index}`;
+    const failingLines = bug.failing_tests.slice(0, 8).map((testId) => {
+      const message = bug.failure_messages[testId] || '';
+      return `<div><span class="f">FAIL</span> ${escapeHtml(testId)}${message ? `<div class="note">&nbsp;&nbsp;${escapeHtml(message)}</div>` : ''}</div>`;
+    }).join('');
+    const moreFailing = bug.failing_tests.length > 8 ? `<div class="note">… and ${bug.failing_tests.length - 8} more</div>` : '';
+
+    let answer = `<button class="reveal" id="reveal">Unseal the real fix</button>
+      <p class="note">Try it first: from the failing tests, where would you look?</p>`;
+    if (isRevealed) {
+      const truthFunctionNames = bug.truth_functions.map((pair) => `${pair[1]} (${fileName(pair[0])})`);
+      answer = `<div class="step">${isInjected(bug) ? 'The injected bug' : 'The real fix'}</div>
+        <h3 style="font-size:20px">${escapeHtml(bug.subject)}</h3>
+        <p class="note">${isInjected(bug) ? 'Injected into opendbc master' : `${escapeHtml(bug.date)} · <a href="https://github.com/commaai/opendbc/commit/${escapeHtml(bug.sha)}">${escapeHtml(bug.sha.slice(0, 8))} on GitHub</a>`} · ${escapeHtml(bug.category_reason)}</p>
+        <div class="verdict">${pill('Right function', bug.function_rank, 3)}${pill('Right file', bug.file_rank, 3)}
+          <span class="pill ${bug.top_line_near_fix ? 'hit' : 'na'}">Top line ${bug.top_line_near_fix ? 'within 3 lines of the fix' : 'not at the fix'}</span>
+          <span class="pill na">Test-name guess: ${bug.test_name_guess_correct ? 'right file' : 'wrong file'}</span></div>
+        <p class="note">Ranking whole functions instead of lines puts the right function at ${bug.comparison.function_rank ? '#' + bug.comparison.function_rank : 'no rank'}.</p>
+        <p class="note">The fix changed ${bug.truth_functions.length || 'no'} function${bug.truth_functions.length === 1 ? '' : 's'} in ${bug.truth_files.length} file${bug.truth_files.length === 1 ? '' : 's'}: ${escapeHtml(truthFunctionNames.join(', ') || bug.truth_files.map(fileName).join(', '))}</p>
+        <pre class="diff mono">${colouredDiff(bug.fix_diff)}</pre>`;
+    }
+
+    sheetElement.innerHTML = `
+      <h2>${escapeHtml(caseTitle)}</h2>
+      <p class="note">${bug.tests_run.toLocaleString()} tests run on the buggy code in ${Math.round(bug.test_run_seconds)}s.</p>
+      <div class="step">What CI showed</div>
+      <div class="ci mono">${failingLines}${moreFailing}</div>
+      <div class="step">Errai’s suspects</div>
+      <div class="conf"><span>Confidence</span><b>${bug.confidence.toFixed(2)}</b><span>· ranked in ${bug.errai_seconds}s</span></div>
+      ${rankingTable(bug, isRevealed)}
+      ${answer}`;
+
+    const revealButton = document.getElementById('reveal');
+    if (revealButton) {
+      revealButton.addEventListener('click', () => {
+        revealed.add(bug.sha);
+        renderList(bug.sha);
+        renderSheet(bug);
+      });
+    }
+  }
+
+  function select(sha) {
+    const bug = bugs.find((candidate) => candidate.sha === sha);
+    if (!bug) return;
+    renderList(sha);
+    renderSheet(bug);
+  }
+
+  function applyFilter(filterName) {
+    if (filterName === 'defects') bugs = allBugs.filter(isDefect);
+    else if (filterName === 'injected') bugs = injectedBugs.slice();
+    else bugs = allBugs.slice();
+    for (const button of document.querySelectorAll('.filter button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filterName));
+    }
+    if (bugs.length) select(bugs[0].sha);
+  }
+
+  document.querySelector('.filter').addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) applyFilter(button.dataset.filter);
+  });
+
+  casesElement.addEventListener('click', (event) => {
+    const button = event.target.closest('.case');
+    if (button) select(button.dataset.sha);
+  });
+
+  function renderLimits(summary) {
+    const all = summary.all_reproduced;
+    const items = [
+      `opendbc's tests are organised one file per car brand, so the failing test's name often gives away the file (${all.baseline_test_name_guess_file} here). Errai's added value on this codebase is the function, and the bugs in shared code where the name points the wrong way.`,
+      `This is open automotive C, not AUTOSAR Classic production code. The next step is the same replay on a Tier-1's own closed defects.`,
+      `Ranking by line instead of whole function did not improve the function ranking on this data; its gain is that it names a line (${all.top_line_within_3_lines_of_fix} within 3 lines of the real fix). Both are reported.`,
+      `Labels for the bug-introducing commit, from git blame, were too noisy here (blame often lands on MISRA refactors), so commit ranking is computed but not claimed.`,
+      `Ranking uses test coverage only. An on-premise language model that reads the top-ranked functions and explains the likely cause is the next layer, and will be scored on this same benchmark.`,
+      `${all.bugs} cases reproduced from opendbc's history since February 2025 (${summary.defect_or_missing_check.bugs} real defects or missing safety checks, labelled by hand from the commit messages; the rest intended changes). Commits that could not be rebuilt in isolation are listed in the repository, not hidden.`,
+      `One defect (a release-build compile error) has no test coverage to work with; Errai gives it confidence 0.00 and ranks nothing, which counts as a miss.`,
+    ];
+    document.getElementById('limits').innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  }
+
+  const injectedRequest = fetch('injected.json').then((response) => (response.ok ? response.json() : [])).catch(() => []);
+  Promise.all([fetch('bugs.json').then((response) => response.json()), fetch('summary.json').then((response) => response.json()), injectedRequest])
+    .then((loaded) => {
+      allBugs = loaded[0];
+      injectedBugs = loaded[2];
+      if (!injectedBugs.length) document.querySelector('[data-filter=injected]').hidden = true;
+      renderScores(loaded[1]);
+      renderLimits(loaded[1]);
+      applyFilter('defects');
+    })
+    .catch(() => { sheetElement.innerHTML = '<p>Could not load the results files.</p>'; });
+}
+</script>
+</body>
+</html>

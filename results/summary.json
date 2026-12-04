@@ -1,0 +1,117 @@
+{
+ "all_reproduced": {
+  "bugs": 33,
+  "file_top1": "32/33",
+  "file_top3": "32/33",
+  "function_top1": "23/33",
+  "function_top3": "29/33",
+  "function_top5": "32/33",
+  "function_top3_when_ranking_whole_functions": "28/33",
+  "function_top1_when_ranking_whole_functions": "19/33",
+  "top_line_within_3_lines_of_fix": "13/33",
+  "commit_top3": "10/21",
+  "commit_top3_by_recency_alone": "4/21",
+  "baseline_test_name_guess_file": "29/33",
+  "baseline_function_top3_expected": 0.655,
+  "baseline_random_file_top3_expected": 0.143,
+  "file_top3_when_confidence_at_least_0.6": "6/6",
+  "file_top3_when_confidence_below_0.6": "26/27",
+  "median_test_run_seconds": 31.46,
+  "median_errai_seconds": 0.78
+ },
+ "behaviour_change": {
+  "bugs": 16,
+  "file_top1": "16/16",
+  "file_top3": "16/16",
+  "function_top1": "12/16",
+  "function_top3": "14/16",
+  "function_top5": "16/16",
+  "function_top3_when_ranking_whole_functions": "15/16",
+  "function_top1_when_ranking_whole_functions": "12/16",
+  "top_line_within_3_lines_of_fix": "6/16",
+  "commit_top3": "7/11",
+  "commit_top3_by_recency_alone": "4/11",
+  "baseline_test_name_guess_file": "13/16",
+  "baseline_function_top3_expected": 0.679,
+  "baseline_random_file_top3_expected": 0.134,
+  "file_top3_when_confidence_at_least_0.6": "2/2",
+  "file_top3_when_confidence_below_0.6": "14/14",
+  "median_test_run_seconds": 31.78,
+  "median_errai_seconds": 0.83
+ },
+ "defect_or_missing_check": {
+  "bugs": 17,
+  "file_top1": "16/17",
+  "file_top3": "16/17",
+  "function_top1": "11/17",
+  "function_top3": "15/17",
+  "function_top5": "16/17",
+  "function_top3_when_ranking_whole_functions": "13/17",
+  "function_top1_when_ranking_whole_functions": "7/17",
+  "top_line_within_3_lines_of_fix": "7/17",
+  "commit_top3": "3/10",
+  "commit_top3_by_recency_alone": "0/10",
+  "baseline_test_name_guess_file": "16/17",
+  "baseline_function_top3_expected": 0.633,
+  "baseline_random_file_top3_expected": 0.151,
+  "file_top3_when_confidence_at_least_0.6": "4/4",
+  "file_top3_when_confidence_below_0.6": "12/13",
+  "median_test_run_seconds": 31.3,
+  "median_errai_seconds": 0.78
+ },
+ "injected": {
+  "bugs": 35,
+  "file_top1": "33/35",
+  "file_top3": "35/35",
+  "function_top1": "30/35",
+  "function_top3": "32/35",
+  "function_top5": "33/35",
+  "function_top3_when_ranking_whole_functions": "28/35",
+  "function_top1_when_ranking_whole_functions": "18/35",
+  "top_line_within_3_lines_of_fix": "22/35",
+  "commit_top3": "0/0",
+  "commit_top3_by_recency_alone": "0/0",
+  "baseline_test_name_guess_file": "29/35",
+  "baseline_function_top3_expected": 0.449,
+  "baseline_random_file_top3_expected": 0.094,
+  "file_top3_when_confidence_at_least_0.6": "22/22",
+  "file_top3_when_confidence_below_0.6": "13/13",
+  "median_test_run_seconds": 33.41,
+  "median_errai_seconds": 0.12,
+  "not_caught_by_any_test": [
+   {
+    "id": "injected-009",
+    "path": "opendbc/safety/modes/volkswagen_pq.h",
+    "function": "volkswagen_pq_compute_checksum",
+    "line": 41,
+    "change": "< -> <=",
+    "source_line": "for (uint32_t i = 0U; i < len; i++) {"
+   },
+   {
+    "id": "injected-018",
+    "path": "opendbc/safety/lateral.h",
+    "function": "steer_angle_cmd_checks_vm",
+    "line": 383,
+    "change": "&& -> ||",
+    "source_line": "if (safety.controls_allowed && steer_control_enabled) {"
+   }
+  ],
+  "not_replayed": [
+   {
+    "id": "injected-005",
+    "result": "suite_crashed",
+    "function": "fwd_hook_copy"
+   },
+   {
+    "id": "injected-014",
+    "result": "build_failed",
+    "function": "tesla_get_checksum_byte"
+   },
+   {
+    "id": "injected-037",
+    "result": "build_failed",
+    "function": "byd_tx_hook"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1085 @@
+[
+ {
+  "sha": "66b4002800e30b0ca28f91f73e7dd872da147c76",
+  "date": "2026-11-25",
+  "subject": "safety: reset heartbeat mismatches on every engagement (#4102)",
+  "source_files": [
+   "opendbc/safety/helpers.h",
+   "opendbc/safety/modes/body.h",
+   "opendbc/safety/modes/defaults.h",
+   "opendbc/safety/modes/gm.h",
+   "opendbc/safety/modes/honda.h",
+   "opendbc/safety/modes/hyundai_common.h",
+   "opendbc/safety/modes/volkswagen_common.h",
+   "opendbc/safety/modes/volkswagen_meb.h",
+   "opendbc/safety/modes/volkswagen_mlb.h",
+   "opendbc/safety/modes/volkswagen_mqb.h",
+   "opendbc/safety/modes/volkswagen_pq.h",
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_globals.py",
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "12ce78bcfe08907b5d4dfe895a73207e91eeb5ba",
+  "date": "2026-11-22",
+  "subject": "safety/nissan: cap the LKAS max torque (#4085)",
+  "source_files": [
+   "opendbc/safety/modes/nissan.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_nissan.py"
+  ]
+ },
+ {
+  "sha": "44fe999355371013f591814dc2b0868f255aea40",
+  "date": "2026-11-22",
+  "subject": "safety/chrysler_cusw: vehicle moving reads all 12 speed bits (#4084)",
+  "source_files": [
+   "opendbc/safety/modes/chrysler_cusw.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_chrysler_cusw.py"
+  ]
+ },
+ {
+  "sha": "a39ad9a5a8e9523c984a890415ed04507c66f630",
+  "date": "2026-11-22",
+  "subject": "safety/volkswagen_pq: always exit controls on cancel (#4081)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_pq.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_pq.py"
+  ]
+ },
+ {
+  "sha": "c9dfedb026c6a946d79542c753d09c057be1ecad",
+  "date": "2026-11-22",
+  "subject": "safety/subaru_preglobal: moving if any wheel is moving (#4083)",
+  "source_files": [
+   "opendbc/safety/modes/subaru_preglobal.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_subaru_preglobal.py"
+  ]
+ },
+ {
+  "sha": "006d693d23d4f800e604844cf0dd56bc5300f5a5",
+  "date": "2026-11-22",
+  "subject": "safety/toyota: vehicle is moving if any wheel is (#4076)",
+  "source_files": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "6bce9b35dd594e828802167b16dbe118a3fb291d",
+  "date": "2026-11-16",
+  "subject": "safety: init_tests resets the ignition counters (#4018)",
+  "source_files": [
+   "opendbc/safety/ignition.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_defaults.py"
+  ]
+ },
+ {
+  "sha": "27fa1c5d8eed3238a0a78c52ff5abb6cdc807bd2",
+  "date": "2026-11-07",
+  "subject": "safety: redundancy mismatch in shadow mode (#3925)",
+  "source_files": [
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_defaults.py"
+  ]
+ },
+ {
+  "sha": "b3b130a3bc40e8f3b9d080a410099fbe669382bf",
+  "date": "2026-11-07",
+  "subject": "safety: dual computation (#3886)",
+  "source_files": [
+   "opendbc/safety/declarations.h",
+   "opendbc/safety/lateral.h",
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_defaults.py"
+  ]
+ },
+ {
+  "sha": "d1bd15ecb18e273e4af740dbbfb7def555828668",
+  "date": "2026-11-04",
+  "subject": "PSA: CAN ignition (#3915)",
+  "source_files": [
+   "opendbc/safety/ignition.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_psa.py"
+  ]
+ },
+ {
+  "sha": "cdb70a1c9ce3b5cfc6838997057e16e625393538",
+  "date": "2026-09-27",
+  "subject": "MG: calculate CAN checksums automatically (#3827)",
+  "source_files": [
+   "opendbc/safety/modes/mg.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_mg.py"
+  ]
+ },
+ {
+  "sha": "4134c0d1f5e8f695e35ea5fedbe88f6d0c3afb76",
+  "date": "2026-09-22",
+  "subject": "Revert \"Revert Tesla steering detection and firmware updates (#3802, #3798) (#3806)\"",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "b6326fb2aa8a8e88adeb2d3f0dec96b0960342e6",
+  "date": "2026-09-22",
+  "subject": "Revert Tesla steering detection and firmware updates (#3802, #3798) (#3806)",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "594700b86cd03347c6650ecf14feb1b543b0d72a",
+  "date": "2026-09-20",
+  "subject": "Tesla: detect 3-bit steering control, drop 2-bit support (#3802)",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "6602ef6f22444b4d32b262ce08c5f0cae07a8f69",
+  "date": "2026-09-13",
+  "subject": "MG: check all counters and checksums (#3779)",
+  "source_files": [
+   "opendbc/safety/modes/mg.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_mg.py"
+  ]
+ },
+ {
+  "sha": "b92e35bace382e0843114ce963efe5ce5be72384",
+  "date": "2026-09-13",
+  "subject": "body: check counters and checksums (#3777)",
+  "source_files": [
+   "opendbc/safety/modes/body.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_body.py"
+  ]
+ },
+ {
+  "sha": "615c971bbdcf081fe55b4466ae7251f1495fd3d0",
+  "date": "2026-09-13",
+  "subject": "Rivian: check counters and checksums for all messages (#3776)",
+  "source_files": [
+   "opendbc/safety/modes/rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "d6a09a06fafb73836469079d3e82e690ab746337",
+  "date": "2026-09-11",
+  "subject": "Hyundai: block AEB actuation (#3745)",
+  "source_files": [
+   "opendbc/safety/modes/hyundai.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "99953f99b28739ab1fb07573949a8a98304a5b98",
+  "date": "2026-09-11",
+  "subject": "Honda: block AEB actuation (#3744)",
+  "source_files": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_honda.py"
+  ]
+ },
+ {
+  "sha": "af6b8cbd1fc8809ea95a178714a1483d3ca9b807",
+  "date": "2026-08-07",
+  "subject": "Ford: fix blocked steering msgs (#3656)",
+  "source_files": [
+   "opendbc/safety/lateral.h",
+   "opendbc/safety/modes/ford.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "17ef489dd8394f12a8d487e0e4543e148c3e0184",
+  "date": "2026-08-04",
+  "subject": "VW MEB: stop and resume safety for new bits (#3647)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "97e1b355d73a3946e5dda4caf20d42c54853d392",
+  "date": "2026-08-03",
+  "subject": "VW MEB: enable long as default (#3553)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "aedd88ef0b75e5032a277fcf7b0c928ad4e54ddf",
+  "date": "2026-08-03",
+  "subject": "VW MEB safety: check long hold type and ACC status (#3633)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "ce45daae894fa2c2307a791b484aaa197170573a",
+  "date": "2026-07-21",
+  "subject": "safety: remove inactive is zero in curvature (#3568)",
+  "source_files": [
+   "opendbc/safety/declarations.h",
+   "opendbc/safety/lateral.h",
+   "opendbc/safety/modes/ford.h",
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "8df9db3dc9c99395847ac216f62b17995d70c0b6",
+  "date": "2026-07-10",
+  "subject": "Add MEB Gen2 support (#3514)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "72b8736b619c96a7959b57a402a02b48074d7955",
+  "date": "2026-06-11",
+  "subject": "safety: add release build test + fix errors (#3461)",
+  "source_files": [
+   "opendbc/safety/modes/ford.h",
+   "opendbc/safety/modes/gm.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_release_build.py"
+  ]
+ },
+ {
+  "sha": "4634ef32c61cd88e729ef26fef53fc58c705aef3",
+  "date": "2026-06-05",
+  "subject": "Volkswagen ID.4 longitudinal (#3424)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "5020b567f9c5c8c858840c4131eb2d285d01a98b",
+  "date": "2026-06-03",
+  "subject": "Ford native curvature (#3405)",
+  "source_files": [
+   "opendbc/safety/declarations.h",
+   "opendbc/safety/lateral.h",
+   "opendbc/safety/modes/ford.h",
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "560b75d6bb5ba14dc594727e5cc7c7bbf0ed0f3c",
+  "date": "2026-05-31",
+  "subject": "Reapply \"Nissan: use high precision steering angle\" (#3423)",
+  "source_files": [
+   "opendbc/safety/modes/nissan.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_nissan.py"
+  ]
+ },
+ {
+  "sha": "17286eba40cc3ee69c699e9b5a2cd95c8ee0f495",
+  "date": "2026-05-13",
+  "subject": "Add VW MEB can ignition (#3387)",
+  "source_files": [
+   "opendbc/safety/ignition.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_meb.py"
+  ]
+ },
+ {
+  "sha": "197e434625c16ec6622f82fca789b7001463f931",
+  "date": "2026-05-08",
+  "subject": "Toyota: fix wheel speed signals (#3380)",
+  "source_files": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "ff6882feb78fc094cb9a7eefe5b33cf7c0b61980",
+  "date": "2026-03-29",
+  "subject": "VW MLB: Migrate to TSK_04 for cruise state (#3259)",
+  "source_files": [
+   "opendbc/safety/modes/volkswagen_common.h",
+   "opendbc/safety/modes/volkswagen_mlb.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_volkswagen_mlb.py"
+  ]
+ },
+ {
+  "sha": "90a9e4b5bc707b2734a6f940408be704b3d4ad1c",
+  "date": "2026-03-28",
+  "subject": "Chrysler CUSW: Bug fixes for driver brake and LKAS HUD (#3250)",
+  "source_files": [
+   "opendbc/safety/modes/chrysler_cusw.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_chrysler_cusw.py"
+  ]
+ },
+ {
+  "sha": "a9f6796ac5e760f485d2f9c34df3bd6cb0ca42a1",
+  "date": "2026-01-16",
+  "subject": "Tesla: Brake to ESP_status (#2628)",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "58f03320267c940022d7c53a6a303aebfe3b38ef",
+  "date": "2026-01-12",
+  "subject": "Tesla: support FSD 14 (#2934)",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "f85a5575ba6b7e14329fdfa6a3f5d3427f00cab0",
+  "date": "2025-09-04",
+  "subject": "Tesla: fix standstill signal (#2740)",
+  "source_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "a5f78806ad612286d7b4d8c837ae9ea75ca8f492",
+  "date": "2025-05-14",
+  "subject": "Tesla: raised lateral limits (#2115)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_tesla.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "5c7769275100116303a133ee9f5e77dd47ce635e",
+  "date": "2025-05-12",
+  "subject": "Tesla safety: check quality flag ESP_B (2nd speed) (#2227)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "95ee4edd17ecc6700eac12f2074de6b5478b9477",
+  "date": "2025-05-12",
+  "subject": "Tesla safety: check checksums (#2225)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "358b897b3d36e46bd1e85be0d1b82a1cd5d7f003",
+  "date": "2025-05-09",
+  "subject": "Tesla safety: check rx counters (#2204)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "295be61b97b5bf92c3a3b656530a12b1562a0523",
+  "date": "2025-05-08",
+  "subject": "Tesla: fix cruise enabled test_models Autopark mismatch (#2205)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "a561bad2b7c4234eb56da8b7d55e1291cb10c5f3",
+  "date": "2025-05-08",
+  "subject": "Tesla safety: check 2nd speed source (#2202)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "7d67d85e309568715d914aa32b132b9c38257b80",
+  "date": "2025-05-07",
+  "subject": "Tesla: forward stock LKAS while disengaged (#2190)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "575926be0de419b4b24f3a14d5a1d2f5eae03a98",
+  "date": "2025-05-07",
+  "subject": "Tesla: check steer control type (#2194)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "de651d84e8514e58aaa6073b06327706b93f5b8a",
+  "date": "2025-05-04",
+  "subject": "Tesla safety: block cancel message during stock AEB (#1805)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "b82e8e01225a2b9e0953f59d336b9d278bab9acf",
+  "date": "2025-05-02",
+  "subject": "Tesla: forward Summon (#1801)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "6af5ad8dd5de3b890d2812cc19b063caae858b31",
+  "date": "2025-05-01",
+  "subject": "Tesla safety: enforce ACC disengage via steering press (#2177)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_tesla.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "cc3f122c6d16a1b82dccd2757e0014a590e0f194",
+  "date": "2025-04-11",
+  "subject": "safety: move Honda to msg block config (#2103)",
+  "source_files": [
+   "opendbc/safety/safety/safety_honda.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_honda.py"
+  ]
+ },
+ {
+  "sha": "0bd26684da0c4154170bf01728c3c65776a318cf",
+  "date": "2025-04-10",
+  "subject": "safety: move Hyundai CAN FD to msg block config (#2107)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "01019a71d19550aec461235472ee43decf964c58",
+  "date": "2025-04-09",
+  "subject": "safety: block all messages with static config (#2095)",
+  "source_files": [
+   "opendbc/safety/safety/safety_chrysler.h",
+   "opendbc/safety/safety/safety_gm.h",
+   "opendbc/safety/safety/safety_mazda.h",
+   "opendbc/safety/safety/safety_nissan.h",
+   "opendbc/safety/safety/safety_rivian.h",
+   "opendbc/safety/safety/safety_subaru_preglobal.h",
+   "opendbc/safety/safety/safety_volkswagen_mqb.h",
+   "opendbc/safety/safety/safety_volkswagen_pq.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_chrysler.py",
+   "opendbc/safety/tests/test_gm.py",
+   "opendbc/safety/tests/test_mazda.py",
+   "opendbc/safety/tests/test_nissan.py",
+   "opendbc/safety/tests/test_rivian.py",
+   "opendbc/safety/tests/test_subaru_preglobal.py",
+   "opendbc/safety/tests/test_volkswagen_mqb.py",
+   "opendbc/safety/tests/test_volkswagen_pq.py"
+  ]
+ },
+ {
+  "sha": "c0048ae50a29cf89b8caae95daeab4676e9f7e29",
+  "date": "2025-04-09",
+  "subject": "safety: move Hyundai to msg block config (#2099)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "50d5ab1ae174842ab6023a45ebf2333b1b48cbcb",
+  "date": "2025-04-09",
+  "subject": "safety: move Subaru to msg block config (#2098)",
+  "source_files": [
+   "opendbc/safety/safety/safety_subaru.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_subaru.py"
+  ]
+ },
+ {
+  "sha": "19169745add63d3ff139585259fdbf62ff4aa023",
+  "date": "2025-04-09",
+  "subject": "safety: move Toyota to msg block config (#2096)",
+  "source_files": [
+   "opendbc/safety/safety/safety_toyota.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "0423a2122dc4d208d6410836dd1d89d0ab34cf4f",
+  "date": "2025-04-09",
+  "subject": "safety: block messages with static config (#2092)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_ford.h",
+   "opendbc/safety/safety/safety_rivian.h",
+   "opendbc/safety/safety/safety_tesla.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "8334975f45aad375b5321dc5d08abb2eb56362ca",
+  "date": "2025-04-09",
+  "subject": "Hyundai Camera SCC long safety: check SCC12 relay malfunction (#2094)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "9c59c5ac4ed76ed6b3c20b634c5ccb5d58524d4f",
+  "date": "2025-03-26",
+  "subject": "Rivian: increase low speed torque (#2016)",
+  "source_files": [
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "37a1734d14839f5932891eb062ca3447f2aa8b53",
+  "date": "2025-03-25",
+  "subject": "Rivian safety: check 2nd speed source (#2049)",
+  "source_files": [
+   "opendbc/safety/safety/safety_ford.h",
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "5cdc41ae5908510add834af30b384d568d3c4c61",
+  "date": "2025-03-25",
+  "subject": "Rivian: add all validity checks for speed message (#2048)",
+  "source_files": [
+   "opendbc/safety/safety/safety_ford.h",
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "af36d8316ed863b02de1441c8f9ae9df3316045a",
+  "date": "2025-03-25",
+  "subject": "safety: support dynamic max torque from speed (#2047)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_rivian.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_chrysler.py",
+   "opendbc/safety/tests/test_gm.py",
+   "opendbc/safety/tests/test_hyundai.py",
+   "opendbc/safety/tests/test_hyundai_canfd.py",
+   "opendbc/safety/tests/test_mazda.py",
+   "opendbc/safety/tests/test_rivian.py",
+   "opendbc/safety/tests/test_subaru.py",
+   "opendbc/safety/tests/test_subaru_preglobal.py",
+   "opendbc/safety/tests/test_toyota.py",
+   "opendbc/safety/tests/test_volkswagen_mqb.py",
+   "opendbc/safety/tests/test_volkswagen_pq.py"
+  ]
+ },
+ {
+  "sha": "8fa7a97cb7e7f85e7d3dcc860fc010fa6ef45118",
+  "date": "2025-03-24",
+  "subject": "GM: fix ASCMGasRegenCmd scale and units (#951)",
+  "source_files": [
+   "opendbc/safety/safety/safety_gm.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_gm.py"
+  ]
+ },
+ {
+  "sha": "30da9078460d584b5649722dc930e1b19a6efa21",
+  "date": "2025-03-21",
+  "subject": "safety tests: remove steer bit rt limit param (#2025)",
+  "source_files": [
+   "opendbc/safety/safety/safety_toyota.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py",
+   "opendbc/safety/tests/test_hyundai_canfd.py",
+   "opendbc/safety/tests/test_subaru.py",
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "676b9c12f7034551382c7ed6540b3f0432018653",
+  "date": "2025-03-21",
+  "subject": "safety: remove rt interval param (#2024)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_chrysler.h",
+   "opendbc/safety/safety/safety_gm.h",
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_canfd.h",
+   "opendbc/safety/safety/safety_mazda.h",
+   "opendbc/safety/safety/safety_rivian.h",
+   "opendbc/safety/safety/safety_subaru.h",
+   "opendbc/safety/safety/safety_subaru_preglobal.h",
+   "opendbc/safety/safety/safety_toyota.h",
+   "opendbc/safety/safety/safety_volkswagen_mqb.h",
+   "opendbc/safety/safety/safety_volkswagen_pq.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_chrysler.py",
+   "opendbc/safety/tests/test_gm.py",
+   "opendbc/safety/tests/test_hyundai.py",
+   "opendbc/safety/tests/test_hyundai_canfd.py",
+   "opendbc/safety/tests/test_mazda.py",
+   "opendbc/safety/tests/test_rivian.py",
+   "opendbc/safety/tests/test_subaru.py",
+   "opendbc/safety/tests/test_subaru_preglobal.py",
+   "opendbc/safety/tests/test_toyota.py",
+   "opendbc/safety/tests/test_volkswagen_mqb.py",
+   "opendbc/safety/tests/test_volkswagen_pq.py"
+  ]
+ },
+ {
+  "sha": "91fa5ba77a621d3533d0a7f04b31a82a0560bc50",
+  "date": "2025-03-21",
+  "subject": "Rivian safety: parse speed (#2023)",
+  "source_files": [
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "bbb9dbbec6d79669f15982876582c5378268287d",
+  "date": "2025-03-12",
+  "subject": "Hyundai: Fix FCEV RX check and move out of dashcam (#1974)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_common.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "febbf0f155fcac339c79c7ff419af91b082ece56",
+  "date": "2025-03-11",
+  "subject": "safety: only run rx hooks on whitelisted msgs (#1903)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_defaults.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_body.py"
+  ]
+ },
+ {
+  "sha": "cf41673e4d9832501a9d5070050709031c9cacfc",
+  "date": "2025-03-11",
+  "subject": "Hyundai CAN FD safety: replace alt buttons live detection with param (#1985)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "8ac13a93ec1a282b8538aa5ad74d7e7c37119dd6",
+  "date": "2025-03-11",
+  "subject": "GM safety: add missing regen rx check (#1984)",
+  "source_files": [
+   "opendbc/safety/safety/safety_gm.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_gm.py"
+  ]
+ },
+ {
+  "sha": "6254215a84ffc989a91a2e1f213bb8da48ce88cb",
+  "date": "2025-03-10",
+  "subject": "Hyundai: dashcam FCEV (#1973)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_common.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "5eb9de5e3baadd3ff62e2ed72201415806b7e5e2",
+  "date": "2025-03-10",
+  "subject": "safety: relay malfunction config (#1959)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_body.h",
+   "opendbc/safety/safety/safety_chrysler.h",
+   "opendbc/safety/safety/safety_ford.h",
+   "opendbc/safety/safety/safety_gm.h",
+   "opendbc/safety/safety/safety_honda.h",
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_canfd.h",
+   "opendbc/safety/safety/safety_mazda.h",
+   "opendbc/safety/safety/safety_nissan.h",
+   "opendbc/safety/safety/safety_rivian.h",
+   "opendbc/safety/safety/safety_subaru.h",
+   "opendbc/safety/safety/safety_subaru_preglobal.h",
+   "opendbc/safety/safety/safety_tesla.h",
+   "opendbc/safety/safety/safety_toyota.h",
+   "opendbc/safety/safety/safety_volkswagen_mqb.h",
+   "opendbc/safety/safety/safety_volkswagen_pq.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_honda.py"
+  ]
+ },
+ {
+  "sha": "60062fcdb525a1e366783eb8a561c280c0c6dfe8",
+  "date": "2025-03-10",
+  "subject": "Ford safety: only check relevant LKAS addresses (#1971)",
+  "source_files": [
+   "opendbc/safety/safety/safety_ford.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "b426c1c837295565e706ec03e27c91aa5f0b6146",
+  "date": "2025-03-05",
+  "subject": "Rivian: cancel command (#1910)",
+  "source_files": [
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "241ba37dd4671c8b16cc6d355ffc14a98f6f0bfd",
+  "date": "2025-03-05",
+  "subject": "Rivian safety: minor clean up",
+  "source_files": [
+   "opendbc/safety/safety/safety_rivian.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_rivian.py"
+  ]
+ },
+ {
+  "sha": "3612798be056df73f357d0a73b64f6dfe7c2f842",
+  "date": "2025-03-03",
+  "subject": "Hyundai CAN FD: test ACC cancel (#1898)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "46fa666eccaba9b64853ccf26a31dbde0d2f5434",
+  "date": "2025-03-03",
+  "subject": "Ford Q4: limit max curvature from vehicle speed (#1852)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_ford.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "78ecabeceb5686f0045598086d0ab4e154c03f15",
+  "date": "2025-02-28",
+  "subject": "Angle safety: test above max angle (#1879)",
+  "source_files": [
+   "opendbc/safety/safety/safety_nissan.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_nissan.py",
+   "opendbc/safety/tests/test_tesla.py",
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "8289d1e066168ed859381661652e8b8bd2960872",
+  "date": "2025-02-28",
+  "subject": "Hyundai CAN-FD Safety: Update wheel speed signal parsing (#1850)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "b5f6d5c4982131c3a28acd7f9db7548ef1fb1414",
+  "date": "2025-02-28",
+  "subject": "safety: fix various vehicle speed safety mismatches (#1877)",
+  "source_files": [
+   "opendbc/safety/safety/safety_subaru.h",
+   "opendbc/safety/safety_declarations.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ },
+ {
+  "sha": "a985c41d86c56dd501268227c7dde85938c088e4",
+  "date": "2025-02-28",
+  "subject": "safety: consider max angle for inactive angle (#1876)",
+  "source_files": [
+   "opendbc/safety/safety.h",
+   "opendbc/safety/safety/safety_nissan.h",
+   "opendbc/safety/safety/safety_tesla.h",
+   "opendbc/safety/safety/safety_toyota.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_toyota.py"
+  ]
+ },
+ {
+  "sha": "811dc6a4482dc745a6fd10b3e2d96f462ffcf752",
+  "date": "2025-02-27",
+  "subject": "Ford: simplify curvature error safety (#1864)",
+  "source_files": [
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "866a75556891e63760af2b852d2bfe6be274f1e3",
+  "date": "2025-02-27",
+  "subject": "Ford: combine lateral test (#1868)",
+  "source_files": [
+   "opendbc/safety/safety.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_ford.py"
+  ]
+ },
+ {
+  "sha": "79e55f34fd2c0d17da74ebc95c6e699a4e4e22bc",
+  "date": "2025-02-25",
+  "subject": "HKG: Revert wheel speed safety changes (#1846)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "402b4139d09501165ba261d6e9d2a0b64375745c",
+  "date": "2025-02-25",
+  "subject": "Hyundai CAN-FD: Update wheel speed signal parsing (#1844)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "6720c230ca6a22d0f458dfcc5db5a2352545f623",
+  "date": "2025-02-24",
+  "subject": "Hyundai CAN-FD Longitudinal: Enable for radar-based SCC platforms (non-HDA2) (#1283)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "902c256d217d2881757c0aa7dccd864f6e013b8f",
+  "date": "2025-02-23",
+  "subject": "Hyundai CAN Longitudinal: Enable for camera SCC cars (#1814)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "7cb10b68768ad5768b006aca610147fdce8b4b8c",
+  "date": "2025-02-22",
+  "subject": "Hyundai: Car Port for Kona 2022 (#1137)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_common.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "db48ccf26b41f359006c20bc35bbf914af0ccc16",
+  "date": "2025-02-22",
+  "subject": "Hyundai: Car Port for Nexo 2021 (#933)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai.h",
+   "opendbc/safety/safety/safety_hyundai_common.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai.py"
+  ]
+ },
+ {
+  "sha": "fe1690d48d586b051cffdcf4b1d2de5cc12d1569",
+  "date": "2025-02-22",
+  "subject": "Hyundai CAN-FD: Refactor HDA2 with available steering types (#1782)",
+  "source_files": [
+   "opendbc/safety/safety/safety_hyundai_canfd.h",
+   "opendbc/safety/safety/safety_hyundai_common.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_hyundai_canfd.py"
+  ]
+ },
+ {
+  "sha": "caebdb9e520c0111ff5fcd499b506e3fd0bb7a33",
+  "date": "2025-02-20",
+  "subject": "tesla: lower lateral jerk (#1762)",
+  "source_files": [
+   "opendbc/safety/safety/safety_tesla.h"
+  ],
+  "test_files": [
+   "opendbc/safety/tests/test_tesla.py"
+  ]
+ }
+]
