@@ -1,17 +1,22 @@
 """Inject small, realistic bugs into today's opendbc safety code and replay them.
 
 Historical bugs are the strongest evidence but there are only so many. Injected
-bugs show the method is not tuned to a handful of cases: we flip one comparison
-or logical operator inside one safety function (the classic off-by-one and
-wrong-condition mistakes), run the full traced suite, and keep the bug if at
-least one test catches it. Ground truth is exact: we know the line we broke.
+bugs show the method is not tuned to a handful of cases: we make one small
+change inside one safety function, run the full traced suite, and keep the bug
+if at least one test catches it. Ground truth is exact: we know the line we broke.
 
-  python -m errai_replay.inject_bugs --repository ../opendbc --count 40 --output runs_injected/
+  python -m errai_replay.inject_bugs --repository ../opendbc --family operator --count 40 --output runs_injected/
 
-Operators flipped, one per bug:
-  <  -> <=     <= -> <      >  -> >=     >= -> >
-  == -> !=     != -> ==     && -> ||     || -> &&
+Bug families, one change per bug:
+  operator    comparison or logic flipped    <  -> <=, == -> !=, && -> ||, ...
+  constant    off-by-one in a compared limit  x > 100  ->  x > 101
+  arithmetic  sign flipped in a calculation   a + b  ->  a - b
+
+The `operator` family was used while building Errai. `constant` and `arithmetic`
+were added afterwards and kept out of every design decision, so they measure
+Errai on mistakes it was never developed against.
 """
+import re
 import argparse
 import json
 import random
@@ -29,14 +34,55 @@ from errai_replay.replay import run_traced_suite, save_block_locations
 from errai_replay.traced_build import BuildFailed, build_traced_library, traced_functions
 
 OPERATOR_FLIPS = {'<': '<=', '<=': '<', '>': '>=', '>=': '>', '==': '!=', '!=': '==', '&&': '||', '||': '&&'}
+ARITHMETIC_FLIPS = {'+': '-', '-': '+'}
+COMPARISONS = ('<', '<=', '>', '>=', '==', '!=')
+FAMILIES = ('operator', 'constant', 'arithmetic')
+# A plain decimal integer with optional C suffixes: 100, 100U, 4096UL.
+_DECIMAL_LITERAL = re.compile(r'^(\d+)([uUlL]*)$')
 MODES_DIRECTORY = 'opendbc/safety/modes'
 SHARED_SAFETY_FILES = ['opendbc/safety/safety.h', 'opendbc/safety/lateral.h', 'opendbc/safety/longitudinal.h']
 
 _C_PARSER = tree_sitter.Parser(tree_sitter.Language(tree_sitter_c.language()))
 
 
-def operator_sites(path: str, source_code: str) -> list[dict]:
-  """Every binary comparison or logical operator inside a function body."""
+def _site(path: str, source_code: str, function_name: str, node, replacement: str) -> dict:
+  line_number = node.start_point.row + 1
+  return {
+    'path': path,
+    'function': function_name,
+    'line': line_number,
+    'byte_start': node.start_byte,
+    'byte_end': node.end_byte,
+    'original': node.text.decode(),
+    'replacement': replacement,
+    'source_line': source_code.splitlines()[line_number - 1].strip(),
+  }
+
+
+def _replacement_for(node, family: str) -> str | None:
+  """What this syntax node becomes for the given family, or None if it is not a site."""
+  if family in ('operator', 'arithmetic'):
+    if node.type != 'binary_expression':
+      return None
+    operator_node = node.child_by_field_name('operator')
+    flips = OPERATOR_FLIPS if family == 'operator' else ARITHMETIC_FLIPS
+    return flips.get(operator_node.type) if operator_node is not None else None
+  # family == 'constant': a decimal literal that is one side of a comparison.
+  if node.type != 'number_literal' or node.parent is None or node.parent.type != 'binary_expression':
+    return None
+  parent_operator = node.parent.child_by_field_name('operator')
+  if parent_operator is None or parent_operator.type not in COMPARISONS:
+    return None
+  literal = _DECIMAL_LITERAL.match(node.text.decode())
+  if literal is None:
+    return None
+  return f'{int(literal.group(1)) + 1}{literal.group(2)}'
+
+
+def mutation_sites(path: str, source_code: str, family: str) -> list[dict]:
+  """Every place inside a function body where `family` can make one small change."""
+  if family not in FAMILIES:
+    raise ValueError(f'family must be one of {FAMILIES}')
   spans = function_spans(source_code)
   tree = _C_PARSER.parse(source_code.encode())
   sites = []
@@ -44,40 +90,32 @@ def operator_sites(path: str, source_code: str) -> list[dict]:
   while nodes_to_visit:
     node = nodes_to_visit.pop()
     nodes_to_visit.extend(node.children)
-    if node.type != 'binary_expression':
+    replacement = _replacement_for(node, family)
+    if replacement is None:
       continue
-    operator_node = node.child_by_field_name('operator')
-    if operator_node is None or operator_node.type not in OPERATOR_FLIPS:
-      continue
-    line_number = operator_node.start_point.row + 1
+    # For operator flips we change only the operator token, not the whole expression.
+    changed_node = node.child_by_field_name('operator') if family in ('operator', 'arithmetic') else node
+    line_number = changed_node.start_point.row + 1
     enclosing = [span for span in spans if span.contains(line_number)]
     if not enclosing:
-      continue  # operators in macros or initialisers are out of scope
-    sites.append({
-      'path': path,
-      'function': enclosing[0].name,
-      'line': line_number,
-      'byte_start': operator_node.start_byte,
-      'byte_end': operator_node.end_byte,
-      'original': operator_node.type,
-      'replacement': OPERATOR_FLIPS[operator_node.type],
-      'source_line': source_code.splitlines()[line_number - 1].strip(),
-    })
+      continue  # code in macros or initialisers is out of scope
+    sites.append(_site(path, source_code, enclosing[0].name, changed_node, replacement))
   return sites
 
 
-def choose_injections(repository: Path, commit: str, count: int, seed: int) -> list[dict]:
-  """A reproducible random sample of operator sites across safety source files."""
+def choose_injections(repository: Path, commit: str, count: int, seed: int, family: str) -> list[dict]:
+  """A reproducible random sample of mutation sites across safety source files."""
   mode_files = git_history.run_git(repository, 'ls-tree', '--name-only', commit, MODES_DIRECTORY + '/').split()
   all_sites = []
   for path in sorted(mode_files + SHARED_SAFETY_FILES):
     if not git_history.is_safety_source_file(path):
       continue
-    all_sites.extend(operator_sites(path, git_history.file_at_commit(repository, commit, path)))
+    all_sites.extend(mutation_sites(path, git_history.file_at_commit(repository, commit, path), family))
   generator = random.Random(seed)
   chosen = generator.sample(all_sites, min(count, len(all_sites)))
   for index, site in enumerate(chosen):
-    site['id'] = f'injected-{index + 1:03d}'
+    site['id'] = f'{family}-{index + 1:03d}'
+    site['family'] = family
   return chosen
 
 
@@ -128,6 +166,7 @@ def main() -> None:
   parser.add_argument('--output', type=Path, required=True)
   parser.add_argument('--count', type=int, default=40)
   parser.add_argument('--seed', type=int, default=2026)
+  parser.add_argument('--family', choices=FAMILIES, default='operator')
   parser.add_argument('--workers', type=int, default=2)
   arguments = parser.parse_args()
 
@@ -146,7 +185,7 @@ def main() -> None:
     git_history.run_git(arguments.repository, 'worktree', 'remove', '--force', str(checkout))
     shutil.rmtree(arguments.output / '_baseline_build', ignore_errors=True)
 
-  sites = choose_injections(arguments.repository, commit, arguments.count, arguments.seed)
+  sites = choose_injections(arguments.repository, commit, arguments.count, arguments.seed, arguments.family)
   groups = [[] for _ in range(arguments.workers)]
   for index, site in enumerate(sites):
     if (arguments.output / site['id'] / 'status.json').exists():

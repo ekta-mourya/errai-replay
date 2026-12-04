@@ -114,3 +114,14 @@ def test_confidence_is_low_when_the_top_two_files_tie():
 def test_confidence_is_zero_with_no_evidence():
   assert confidence_from_ranking([]) == 0.0
   assert confidence_from_ranking([SuspiciousFile('a.h', 0.0, 'f')]) == 0.0
+
+
+def test_tied_lines_report_the_earliest_line_every_time():
+  # Lines 10 and 14 run in exactly the same tests, so they tie; the earliest is reported.
+  outcomes = {
+    'test_fail': {'outcome': 'failed', 'blocks': [101, 100]},
+    'test_pass': {'outcome': 'passed', 'blocks': [300]},
+  }
+  for _ in range(20):
+    result = localise(outcomes, set(), BLOCK_LOCATIONS, granularity='line')
+    assert result.functions[0].best_line == 10

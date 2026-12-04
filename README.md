@@ -1,143 +1,149 @@
-# errai-replay
+# Errai Replay
 
-Blind replay of real automotive safety bugs. For each bug, Errai sees only what
-CI saw (which tests failed and which C functions every test executed) and ranks
-the suspect files and functions. The real fix is read only afterwards, to score
-the ranking.
+[![tests](https://github.com/ekta-mourya/errai-replay/actions/workflows/tests.yml/badge.svg)](https://github.com/ekta-mourya/errai-replay/actions/workflows/tests.yml)
+**Live demo:** https://ekta-mourya.github.io/errai-replay/
 
-The code under test is [opendbc](https://github.com/commaai/opendbc): open-source
-C (MIT licence) that decides which CAN messages a driver-assistance computer may
-send to a car. It is checked against MISRA C:2012, has 100% line coverage on its
-safety tests, and runs on hardware in the loop. It is the closest public stand-in
-for Tier-1 ECU safety code; it is **not** AUTOSAR Classic production code.
+**Given a red build, which function and which line most likely broke?**
+Errai Replay answers from two inputs, which tests failed and which lines each
+test executed, and then checks its answer against the fix the original
+engineers wrote.
 
-## Results (4 Dec 2026, opendbc master)
+It is evaluated on [opendbc](https://github.com/commaai/opendbc), the
+open-source, MISRA C:2012-checked safety code that decides which CAN messages
+a driver-assistance computer may send to a car. Every historical case links to
+the real fix on GitHub, so each result can be checked at its source.
 
-| | Real defects (17) | Injected bugs (35) |
+<!-- headline:start -->
+| | Real defects (history) | Bug types never used while building |
 |---|---|---|
-| Right function ranked 1st | 11/17 | 30/35 |
-| Right function in top 3 | 15/17 | 32/35 |
-| Same, ranking whole functions instead of lines (1st / top 3) | 7/17 / 13/17 | 18/35 / 28/35 |
-| Baseline: file from test name, functions at random (top 3, expected) | 63% | 45% |
-| Right file in top 3 | 16/17 | 35/35 |
-| Baseline: file guessed from test name | 16/17 | 29/35 |
-| Top-ranked line within 3 lines of the fix | 5/17 | 22/35 |
-| Median time to rank, after the traced test run (~31 s) | 0.8 s | 0.1 s |
+| Right function ranked 1st | **11/17** | **28/46** |
+| Right function in top 3 | **15/17** | **43/46** |
+| Baseline: file from test name, functions at random (top 3) | 63% | 28% |
+| Right file in top 3 / guessed from test name | 16/17 / 16/17 | 46/46 / 27/46 |
+| Median time to rank, after a ~31 s traced test run | 0.82 s | 0.122 s |
 
-* 88 historical commits replayed; 33 reproduced (17 defects or missing safety
-  checks, 16 intended changes, scored separately); 49 changed no test outcome;
-  6 could not be built in isolation (`results/replay_status.json`).
-* 40 injected bugs: 35 caught by at least one test and scored, 2 caught by no
-  test (gaps in the suite, listed in `results/summary.json`), 3 did not compile
-  or crashed the test process.
-* Commit ranking (experimental): the introducing commit is in Errai's top 3 for
-  3/10 defects with a blame answer, against 0/10 when ranking by recency alone.
+All sets, baselines and the cases no test caught: [docs/RESULTS.md](docs/RESULTS.md).
+<!-- headline:end -->
 
-Full records: `results/summary.json`, `results/bugs.json`, `results/injected.json`;
-the clickable version is `demo/index.html`.
+## What goes in, what comes out
 
-## How a case is built
+| | |
+|---|---|
+| **Input** | A C code base with a test suite that can run one test at a time; a build you can add a compiler flag to; for evaluation, its git history |
+| **Per failing build, Errai outputs** | Ranked suspect functions, each with its most suspicious line, a score, how many failing and passing tests ran that line, and a confidence for the whole ranking. Also: the recent commits that edited those functions |
+| **Per evaluation run** | `results/summary.json` (all metrics and baselines), one JSON record per case, a generated [results report](docs/RESULTS.md) and a clickable [demo page](demo/index.html) |
 
-1. `mine_candidates.py` lists commits that changed safety C source **and** a
-   safety test, modifying existing files only.
-2. `replay.py` builds two trees for each candidate:
-   - *fixed*: the commit as it is;
-   - *buggy*: the same commit with each changed safety source file put back to
-     its parent version. The commit's tests stay, so a test added with the fix
-     can expose the bug (the Defects4J recipe).
-
-   Both trees run the **full** safety suite (about 4,000 tests) with tracing on.
-   A case is reproduced when some test passes on *fixed* and fails on *buggy*.
-3. `evaluate.py` asks Errai for a ranking using only the buggy run, then reads
-   the real fix and scores the ranking.
-
-## How Errai ranks
-
-`traced_build.py` compiles opendbc's own test harness with
-`-fsanitize-coverage=trace-pc` and links `trace/errai_trace.c`, a short hook that
-records which basic blocks ran. `suite_runner.py` points the unmodified test
-suite at that library and stores, per test, its outcome and the blocks it ran;
-`addr2line` turns blocks into file, line and function.
-
-`localize.py` scores each line with Ochiai, a standard spectrum-based fault
-localisation measure, and a function scores as its most suspicious line:
+Example ranking for one real defect (`opendbc` commit `af6b8cbd`, *Ford: fix
+blocked steering msgs*), before the fix is read:
 
 ```
-failed_and_ran / sqrt(total_failing_tests * (failed_and_ran + passed_and_ran))
+#  function                      where             score  failing  passing
+1  steer_curvature_cmd_checks    lateral.h:276     0.45   3/3      12
+2  ford_rx_hook                  ford.h:116        0.38   3/3      18
+3  ford_compute_checksum         ford.h:57         0.35   3/3      21
+4  ford_get_checksum             ford.h:42         0.35   3/3      21
+confidence 0.30 · real fix changed: steer_curvature_cmd_checks, ford_rx_hook
 ```
 
-Code that the failing tests ran, and the passing tests mostly did not, ranks
-highest. The same data is also ranked by whole function and both are reported:
-on this data line-level ranking did not move the function ranking, but it names
-a line. Test-harness code is never blamed. Confidence is half the top file's
-score plus half its margin over the runner-up; it was fixed before any result
-was seen and has not been tuned.
+The demo page shows every case like this, with an "unseal the fix" step.
 
-## How it is scored
+## How it works
 
-* **Answer key** (`ground_truth.py`): the safety files the fix changed, and the
-  functions in the buggy version that contain the changed or inserted lines.
-* **Ties count against Errai**: an answer tied with four others at the top is
-  reported as 5th.
-* **Baselines**: guessing the file from the failing test's name
-  (`test_toyota` → `toyota.h`), and picking at random.
-* **Categories** (`data/labels.json`): each commit was labelled by hand from its
-  message as either a defect / missing safety check, or an intended behaviour
-  change (feature, refactor, tuning). The headline numbers use defects only; all
-  numbers are reported.
-* **Injected bugs** (`inject_bugs.py`): one comparison or logical operator flipped
-  inside one safety function of today's code (`<` to `<=`, `&&` to `||`, ...),
-  40 sites chosen at random with a fixed seed. Bugs no test catches are counted
-  and reported, not scored. The answer is exact.
-* **Commits**: `rank_commits.py` ranks the last 30 commits by whether they edited
-  suspicious functions, and `ground_truth.py` labels introducing commits with
-  `git blame` (SZZ). On this codebase blame often lands on mechanical MISRA
-  refactors, so commit numbers are reported as experimental, not claimed.
+1. **Recreate the bug.** Take a commit that changed safety code and its tests;
+   put the old safety source back, keep the new tests. Or inject one small
+   change into today's code.
+2. **Run and observe.** Compile opendbc's own test harness with
+   `-fsanitize-coverage=trace-pc` and a small hook, run the unmodified suite
+   (~4,000 tests), and record which basic blocks each test executed.
+3. **Rank, blind.** Score every line with Ochiai: lines run by the failing
+   tests and rarely by passing ones rank highest. A function scores as its
+   best line.
+4. **Unseal and score.** Read what the fix changed, find where it landed in
+   the ranking (ties count against Errai), and compare with baselines.
 
-## Known limits
+No machine-learning model, no network and no GPU. Every score can be
+explained from two counts.
 
-* opendbc organises tests one file per car brand, so the test name often gives
-  away the file. The useful signal on this codebase is the function, and bugs in
-  shared code.
-* Only failures the test suite can see are localisable. Bugs that no test
-  catches are outside this benchmark.
-* Commits whose old source cannot compile against the new test harness are
-  recorded as `build_failed` in `runs/<sha>/status.json`, not silently dropped.
-* For speed, the first full run replayed the 88 candidates that a quicker
-  touched-tests-only screen had flagged (`data/candidates_prefiltered.json`).
-  `replay.py` on `data/candidates_all.json` replays all 124.
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (components, data flow,
+diagrams, design decisions) and [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
+(data sets, answer key, metrics, baselines, threats to validity).
 
 ## Run it
 
-Linux, Python 3.11+, gcc, git.
+Linux x86-64, Python 3.11+, gcc, binutils, git. About an hour on two cores for
+the full historical replay; the unit tests take a couple of seconds.
 
-```
+```bash
 git clone https://github.com/commaai/opendbc.git
-pip install cffi numpy pycapnp pycryptodome tqdm tree-sitter tree-sitter-c pytest
-python -m errai_replay.mine_candidates --repository opendbc --output data/candidates_all.json
-python -m errai_replay.replay   --repository opendbc --candidates data/candidates_all.json --output runs
-python -m errai_replay.inject_bugs --repository opendbc --count 40 --output runs_injected
-python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/labels.json --output results --injected-runs runs_injected
-python -m errai_replay.build_demo --results results --output demo --repository opendbc
+pip install -r requirements.txt
+
+# unit tests for this repository
 python -m pytest tests
+
+# 1. which commits to replay
+python -m errai_replay.mine_candidates --repository opendbc --output data/candidates_all.json
+# 2. historical replay (fixed and buggy tree, full traced suite on each)
+python -m errai_replay.replay --repository opendbc --candidates data/candidates_all.json --output runs
+# 3. injected bugs; operator was seen while building, constant and arithmetic were not
+python -m errai_replay.inject_bugs --repository opendbc --family operator   --count 40 --seed 2026 --output runs_injected
+python -m errai_replay.inject_bugs --repository opendbc --family constant   --count 25 --seed 4242 --output runs_unseen_constant
+python -m errai_replay.inject_bugs --repository opendbc --family arithmetic --count 25 --seed 4242 --output runs_unseen_arithmetic
+# 4. score everything
+python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/labels.json --output results \
+  --injected-runs injected=runs_injected unseen_constant=runs_unseen_constant unseen_arithmetic=runs_unseen_arithmetic
+# 5. report and demo page
+python -m errai_replay.build_demo --results results --output demo --repository opendbc
+python -m errai_replay.report --results results --run demo/run.json --output docs/RESULTS.md --readme README.md
 ```
 
-## Layout
+Open `demo/index.html` through any static file server
+(`python -m http.server -d demo`).
+
+## How to evaluate it in 30 minutes
+
+1. Read [docs/RESULTS.md](docs/RESULTS.md) and pick three cases from
+   `results/bugs.json`, including one Errai missed.
+2. For each, open the fix on GitHub (`https://github.com/commaai/opendbc/commit/<sha>`)
+   and check that the answer key in the record matches it.
+3. Run `python -m pytest tests`; read `tests/test_localize.py` for the
+   ranking maths checked against hand-worked examples.
+4. Change a label in `data/labels.json` or the confidence threshold, rerun
+   `evaluate.py`, and see how the numbers move.
+5. Read section 7 of [METHODOLOGY.md](docs/METHODOLOGY.md): what this does not show.
+
+## Repository layout
 
 ```
 errai_replay/
   mine_candidates.py   which commits to replay
   replay.py            build fixed and buggy trees, run the traced suite on both
-  inject_bugs.py       flip one operator in today's code, run the traced suite
-  traced_build.py      compile opendbc's harness with function tracing
-  trace/errai_trace.c  the basic-block tracing hook
+  inject_bugs.py       one small change in today's code (operator, constant, arithmetic)
+  traced_build.py      compile opendbc's harness with basic-block tracing; block -> line
+  trace/errai_trace.c  the tracing hook
   suite_runner.py      run the unmodified test suite, record per-test coverage
   localize.py          Ochiai ranking by line or by function, confidence
   rank_commits.py      rank recent commits by the suspicious code they edited
-  ground_truth.py      what the real fix changed (read after ranking)
-  evaluate.py          score every case, write results
+  ground_truth.py      what the real fix changed (read only after ranking)
+  evaluate.py          score every case, baselines, summaries
+  report.py            write docs/RESULTS.md from the result files
   build_demo.py        copy results next to the demo page
   c_functions.py       C function line ranges (tree-sitter)
-  git_history.py       git commands used above
-tests/                 unit tests for the maths, parsing, git blame and the tracer
+  git_history.py       the git commands used above
+data/                  candidate lists and hand labels
+results/               scored results (raw per-test runs are not committed; ~2 MB per case)
+demo/                  static demo page and its data
+docs/                  architecture, methodology, results
+tests/                 unit tests: maths, parsing, git blame, the tracer, the injector
 ```
+
+## Using it on another code base
+
+Three adapters are specific to opendbc, each in one place: which files are
+product code (`git_history.is_safety_source_file`), how the harness compiles
+(`traced_build.build_traced_library`) and how tests run
+(`suite_runner.py`). See section 7 of [ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Licence
+
+Apache 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). opendbc is © comma.ai,
+MIT licence; it is cloned at run time, not included.

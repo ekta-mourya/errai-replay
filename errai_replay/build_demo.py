@@ -16,6 +16,8 @@ from pathlib import Path
 
 from errai_replay import git_history
 
+INJECTED_SETS = ('injected', 'unseen_constant', 'unseen_arithmetic')
+
 
 def run_details(results: Path, repository: Path) -> dict:
   """Facts for the page header: which opendbc commit, when, and how many replays of each outcome."""
@@ -46,9 +48,14 @@ def main() -> None:
   parser.add_argument('--output', type=Path, required=True)
   parser.add_argument('--repository', type=Path, required=True, help='the opendbc checkout the results came from')
   arguments = parser.parse_args()
-  for name in ('bugs.json', 'summary.json', 'injected.json'):
-    if (arguments.results / name).exists():   # injected.json is optional
-      shutil.copyfile(arguments.results / name, arguments.output / name)
+  for name in ('bugs.json', 'summary.json'):
+    shutil.copyfile(arguments.results / name, arguments.output / name)
+  # The page shows every injected set in one list; each record carries its family.
+  injected = []
+  for name in INJECTED_SETS:
+    if (arguments.results / f'{name}.json').exists():
+      injected.extend(json.loads((arguments.results / f'{name}.json').read_text()))
+  (arguments.output / 'injected.json').write_text(json.dumps(injected))
   (arguments.output / 'run.json').write_text(json.dumps(run_details(arguments.results, arguments.repository), indent=1))
   print(f'copied results into {arguments.output}')
 

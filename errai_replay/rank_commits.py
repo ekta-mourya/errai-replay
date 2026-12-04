@@ -47,7 +47,7 @@ def rank_recent_commits(repository: Path, buggy_commit: str, localisation: Local
       changed = git_history.changed_lines_in_commit(repository, sha, path)
       source_after_commit = git_history.file_at_commit(repository, sha, path)
       touched_functions = functions_touching_lines(source_after_commit, changed.new_lines | changed.insertion_points)
-      for function_name in touched_functions:
+      for function_name in sorted(touched_functions):  # sorted: same reason text on every run
         score = function_score.get((path, function_name), 0.0)
         if score > best_score:
           best_score = score

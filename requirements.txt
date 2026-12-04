@@ -1,0 +1,8 @@
+cffi>=1.16
+numpy
+pycapnp
+pycryptodome
+tqdm
+tree-sitter>=0.22
+tree-sitter-c>=0.21
+pytest>=8

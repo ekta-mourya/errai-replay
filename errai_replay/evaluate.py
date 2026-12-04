@@ -218,7 +218,7 @@ def evaluate_injected_bug(injected_directory: Path, known_failures: set[str]) ->
     'sha': status['id'],
     'subject': f"{status['function']}: '{status['original']}' changed to '{status['replacement']}'",
     'date': '',
-    'category': 'injected',
+    'category': status.get('family', 'operator'),
     'category_reason': f"Injected on line {status['line']}: {status['source_line']}",
     'test_run_seconds': buggy['seconds'],
     'errai_seconds': round(errai_seconds, 3),
@@ -243,6 +243,33 @@ def fix_diff_for_display(repository: Path, fix_commit: str, source_files: list[s
   if len(lines) > MAX_DIFF_LINES_SHOWN:
     lines = lines[:MAX_DIFF_LINES_SHOWN] + [f'... ({len(lines) - MAX_DIFF_LINES_SHOWN} more lines on GitHub)']
   return '\n'.join(lines)
+
+
+def evaluate_injected_set(set_folder: Path) -> tuple[list[dict], list[dict], list[dict]]:
+  """Score every injected bug in one folder written by inject_bugs.py.
+
+  Returns (scored bugs, bugs no test caught, bugs that did not build or crashed).
+  """
+  baseline = read_gzip_json(set_folder / 'baseline.json.gz')
+  known_failures = set(newly_failing_tests(baseline['tests'], known_failures=set()))
+  injected_bugs = []
+  not_caught = []       # replayed, but no test failed: a gap in the test suite
+  not_replayed = []     # did not compile, or crashed the test process
+  for injected_directory in sorted(set_folder.iterdir()):
+    if injected_directory.name.startswith('_') or not (injected_directory / 'status.json').exists():
+      continue  # worktrees and the baseline build
+    status = json.loads((injected_directory / 'status.json').read_text())
+    if status['result'] != 'replayed':
+      not_replayed.append({'id': status['id'], 'result': status['result'], 'function': status['function']})
+      continue
+    record = evaluate_injected_bug(injected_directory, known_failures)
+    if record is None:
+      not_caught.append({'id': status['id'], 'path': status['path'], 'function': status['function'],
+                         'line': status['line'], 'change': f"{status['original']} -> {status['replacement']}",
+                         'source_line': status['source_line']})
+      continue
+    injected_bugs.append(record)
+  return injected_bugs, not_caught, not_replayed
 
 
 def within(rank: int | None, limit: int) -> bool:
@@ -288,7 +315,8 @@ def main() -> None:
   parser.add_argument('--runs', type=Path, required=True)
   parser.add_argument('--labels', type=Path, required=True)
   parser.add_argument('--output', type=Path, required=True)
-  parser.add_argument('--injected-runs', type=Path, default=None, help='output folder of inject_bugs.py, optional')
+  parser.add_argument('--injected-runs', nargs='*', default=[], metavar='NAME=FOLDER',
+                      help='output folders of inject_bugs.py, each scored under its own name, e.g. injected=runs_injected')
   arguments = parser.parse_args()
 
   labels = json.loads(arguments.labels.read_text()) if arguments.labels.exists() else {}
@@ -316,28 +344,20 @@ def main() -> None:
   for category in sorted({bug['category'] for bug in bugs}):
     summary[category] = summarise([bug for bug in bugs if bug['category'] == category])
 
-  if arguments.injected_runs is not None:
-    baseline = read_gzip_json(arguments.injected_runs / 'baseline.json.gz')
-    known_failures = set(newly_failing_tests(baseline['tests'], known_failures=set()))
-    injected_bugs = []
-    not_caught = []       # replayed, but no test failed: a gap in the test suite
-    not_replayed = []     # did not compile, or crashed the test process
-    for injected_directory in sorted(arguments.injected_runs.glob('injected-*')):
-      status = json.loads((injected_directory / 'status.json').read_text())
-      if status['result'] != 'replayed':
-        not_replayed.append({'id': status['id'], 'result': status['result'], 'function': status['function']})
-        continue
-      record = evaluate_injected_bug(injected_directory, known_failures)
-      if record is None:
-        not_caught.append({'id': status['id'], 'path': status['path'], 'function': status['function'],
-                           'line': status['line'], 'change': f"{status['original']} -> {status['replacement']}",
-                           'source_line': status['source_line']})
-        continue
-      injected_bugs.append(record)
-    (arguments.output / 'injected.json').write_text(json.dumps(injected_bugs, indent=1))
-    summary['injected'] = summarise(injected_bugs)
-    summary['injected']['not_caught_by_any_test'] = not_caught
-    summary['injected']['not_replayed'] = not_replayed
+  unseen_bugs = []   # sets named unseen_* are also reported together
+  for injected_set in arguments.injected_runs:
+    set_name = injected_set.split('=', 1)[0]
+    set_folder = Path(injected_set.split('=', 1)[1])
+    injected_bugs, not_caught, not_replayed = evaluate_injected_set(set_folder)
+    (arguments.output / f'{set_name}.json').write_text(json.dumps(injected_bugs, indent=1))
+    summary[set_name] = summarise(injected_bugs)
+    summary[set_name]['not_caught_by_any_test'] = not_caught
+    summary[set_name]['not_replayed'] = not_replayed
+    if set_name.startswith('unseen_'):
+      unseen_bugs.extend(injected_bugs)
+  if unseen_bugs:
+    summary['unseen_combined'] = summarise(unseen_bugs)
+
   (arguments.output / 'summary.json').write_text(json.dumps(summary, indent=1))
   print(json.dumps(summary, indent=1))
 

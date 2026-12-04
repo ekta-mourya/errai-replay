@@ -1,0 +1,3860 @@
+[
+ {
+  "kind": "injected",
+  "sha": "constant-001",
+  "subject": "tesla_rx_hook: '4U' changed to '5U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 129: (autopark_state == 4U) ||  // COMPLETE",
+  "test_run_seconds": 36.79,
+  "errai_seconds": 0.131,
+  "fix_diff": "--- opendbc/safety/modes/tesla.h line 129\n- (autopark_state == 4U) ||  // COMPLETE\n+ (same line with '4U' changed to '5U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_tesla.TestTeslaLongitudinalSafety.test_autopark_summon_behavior",
+   "test_tesla.TestTeslaStockSafety.test_autopark_summon_behavior"
+  ],
+  "failure_messages": {
+   "test_tesla.TestTeslaLongitudinalSafety.test_autopark_summon_behavior": "AssertionError: True == True",
+   "test_tesla.TestTeslaStockSafety.test_autopark_summon_behavior": "AssertionError: True == True"
+  },
+  "confidence": 0.634,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.8165,
+    "top_function": "tesla_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4472,
+    "top_function": "fwd_hook_copy"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3015,
+    "top_function": "get_angle_from_curvature"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.1644,
+    "top_function": "safety_max_float"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.0733,
+    "top_function": "longitudinal_accel_checks"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "tesla_tx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.8165,
+    "failed_and_ran": 2,
+    "passed_and_ran": 1,
+    "best_line": 190
+   },
+   {
+    "name": "tesla_fwd_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.7071,
+    "failed_and_ran": 2,
+    "passed_and_ran": 2,
+    "best_line": 271
+   },
+   {
+    "name": "tesla_latch_rising_edge",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.7071,
+    "failed_and_ran": 2,
+    "passed_and_ran": 2,
+    "best_line": 75
+   },
+   {
+    "name": "fwd_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4472,
+    "failed_and_ran": 2,
+    "passed_and_ran": 8,
+    "best_line": 267
+   },
+   {
+    "name": "tesla_rx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.3536,
+    "failed_and_ran": 2,
+    "passed_and_ran": 14,
+    "best_line": 127
+   },
+   {
+    "name": "get_angle_from_curvature",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3015,
+    "failed_and_ran": 2,
+    "passed_and_ran": 20,
+    "best_line": 365
+   },
+   {
+    "name": "rt_angle_rate_limit_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3015,
+    "failed_and_ran": 2,
+    "passed_and_ran": 20,
+    "best_line": 167
+   },
+   {
+    "name": "steer_angle_cmd_checks_vm",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3015,
+    "failed_and_ran": 2,
+    "passed_and_ran": 20,
+    "best_line": 383
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/tesla.h",
+    "tesla_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 5,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.3,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 11,
+   "file_rank": 1,
+   "confidence": 0.449
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-002",
+  "subject": "ford_rx_hook: '2U' changed to '3U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 141: safety.brake_pressed = ((msg->data[0] >> 4) & 0x3U) == 2U;",
+  "test_run_seconds": 33.55,
+  "errai_seconds": 0.115,
+  "fix_diff": "--- opendbc/safety/modes/ford.h line 141\n- safety.brake_pressed = ((msg->data[0] >> 4) & 0x3U) == 2U;\n+ (same line with '2U' changed to '3U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_ford.TestFordCANFDLongitudinalSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_not_allow_user_brake_when_moving",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_prev_user_brake",
+   "test_ford.TestFordCANFDStockSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordCANFDStockSafety.test_not_allow_user_brake_when_moving",
+   "test_ford.TestFordCANFDStockSafety.test_prev_user_brake",
+   "test_ford.TestFordLongitudinalSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordLongitudinalSafety.test_not_allow_user_brake_when_moving",
+   "test_ford.TestFordLongitudinalSafety.test_prev_user_brake"
+  ],
+  "failure_messages": {
+   "test_ford.TestFordCANFDLongitudinalSafety.test_allow_user_brake_at_zero_speed": "AssertionError: True is not false",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_not_allow_user_brake_when_moving": "AssertionError: True is not false",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_prev_user_brake": "AssertionError: True != False",
+   "test_ford.TestFordCANFDStockSafety.test_allow_user_brake_at_zero_speed": "AssertionError: True is not false",
+   "test_ford.TestFordCANFDStockSafety.test_not_allow_user_brake_when_moving": "AssertionError: True is not false",
+   "test_ford.TestFordCANFDStockSafety.test_prev_user_brake": "AssertionError: True != False",
+   "test_ford.TestFordLongitudinalSafety.test_allow_user_brake_at_zero_speed": "AssertionError: True is not false",
+   "test_ford.TestFordLongitudinalSafety.test_not_allow_user_brake_when_moving": "AssertionError: True is not false",
+   "test_ford.TestFordLongitudinalSafety.test_prev_user_brake": "AssertionError: True != False"
+  },
+  "confidence": 0.575,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.5222,
+    "top_function": "ford_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1941,
+    "top_function": "pcm_cruise_check"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.1006,
+    "top_function": "get_longitudinal_allowed"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0659,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0499,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "ford_rx_hook",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.5222,
+    "failed_and_ran": 9,
+    "passed_and_ran": 24,
+    "best_line": 141
+   },
+   {
+    "name": "ford_init",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.2785,
+    "failed_and_ran": 9,
+    "passed_and_ran": 107,
+    "best_line": 310
+   },
+   {
+    "name": "pcm_cruise_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1941,
+    "failed_and_ran": 9,
+    "passed_and_ran": 230,
+    "best_line": 524
+   },
+   {
+    "name": "enter_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.127,
+    "failed_and_ran": 6,
+    "passed_and_ran": 242,
+    "best_line": 513
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1115,
+    "failed_and_ran": 9,
+    "passed_and_ran": 715,
+    "best_line": 169
+   },
+   {
+    "name": "get_longitudinal_allowed",
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.1006,
+    "failed_and_ran": 6,
+    "passed_and_ran": 389,
+    "best_line": 7
+   },
+   {
+    "name": "exit_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0874,
+    "failed_and_ran": 9,
+    "passed_and_ran": 1170,
+    "best_line": 518
+   },
+   {
+    "name": "stock_ecu_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0696,
+    "failed_and_ran": 9,
+    "passed_and_ran": 1849,
+    "best_line": 330
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/ford.h",
+    "ford_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.395
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-003",
+  "subject": "steer_torque_cmd_checks: '0' changed to '1'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 126: if (safety.invalid_steer_req_count == 0) {",
+  "test_run_seconds": 32.81,
+  "errai_seconds": 0.114,
+  "fix_diff": "--- opendbc/safety/lateral.h line 126\n- if (safety.invalid_steer_req_count == 0) {\n+ (same line with '0' changed to '1')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_steer_req_bit",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_steer_req_bit",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafety.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafety.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafety.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafety.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_steer_req_bit_realtime",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_steer_req_bit",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_steer_req_bit_frames",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_steer_req_bit_multi_invalid",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_steer_req_bit_realtime",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_steer_req_bit",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_steer_req_bit_frames",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_steer_req_bit_multi_invalid",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_steer_req_bit_realtime",
+   "test_subaru.TestSubaruGen1TorqueStockLongitudinalSafety.test_steer_req_bit",
+   "test_subaru.TestSubaruGen1TorqueStockLongitudinalSafety.test_steer_req_bit_frames",
+   "test_subaru.TestSubaruGen1TorqueStockLongitudinalSafety.test_steer_req_bit_multi_invalid",
+   "test_subaru.TestSubaruGen1TorqueStockLongitudinalSafety.test_steer_req_bit_realtime",
+   "test_subaru.TestSubaruGen2TorqueStockLongitudinalSafety.test_steer_req_bit",
+   "test_subaru.TestSubaruGen2TorqueStockLongitudinalSafety.test_steer_req_bit_frames",
+   "test_subaru.TestSubaruGen2TorqueStockLongitudinalSafety.test_steer_req_bit_multi_invalid",
+   "test_subaru.TestSubaruGen2TorqueStockLongitudinalSafety.test_steer_req_bit_realtime",
+   "test_toyota.TestToyotaAltBrakeSafety.test_steer_req_bit",
+   "test_toyota.TestToyotaAltBrakeSafety.test_steer_req_bit_frames",
+   "test_toyota.TestToyotaAltBrakeSafety.test_steer_req_bit_multi_invalid",
+   "test_toyota.TestToyotaAltBrakeSafety.test_steer_req_bit_realtime",
+   "test_toyota.TestToyotaSafetyTorque.test_steer_req_bit",
+   "test_toyota.TestToyotaSafetyTorque.test_steer_req_bit_frames",
+   "test_toyota.TestToyotaSafetyTorque.test_steer_req_bit_multi_invalid",
+   "test_toyota.TestToyotaSafetyTorque.test_steer_req_bit_realtime",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_steer_req_bit",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_steer_req_bit_frames",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_steer_req_bit_multi_invalid",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_steer_req_bit_realtime"
+  ],
+  "failure_messages": {
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit": "AssertionError: True is not false",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_frames": "AssertionError: False != True",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_multi_invalid": "AssertionError: True is not false",
+   "test_hyundai.TestHyundaiLegacySafety.test_steer_req_bit_realtime": "AssertionError: np.False_ != True",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit": "AssertionError: True is not false",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_frames": "AssertionError: False != True",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_multi_invalid": "AssertionError: True is not false",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_steer_req_bit_realtime": "AssertionError: np.False_ != True",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit": "AssertionError: True is not false",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_steer_req_bit_frames": "AssertionError: False != True"
+  },
+  "confidence": 0.655,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.9392,
+    "top_function": "steer_torque_cmd_checks"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.5913,
+    "top_function": "safety_max_int"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.5603,
+    "top_function": "hyundai_canfd_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4445,
+    "top_function": "from_offset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.3184,
+    "top_function": "hyundai_tx_hook"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "steer_torque_cmd_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.9392,
+    "failed_and_ran": 172,
+    "passed_and_ran": 23,
+    "best_line": 126
+   },
+   {
+    "name": "rt_torque_rate_limit_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.6005,
+    "failed_and_ran": 172,
+    "passed_and_ran": 305,
+    "best_line": 65
+   },
+   {
+    "name": "driver_limit_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.596,
+    "failed_and_ran": 160,
+    "passed_and_ran": 259,
+    "best_line": 44
+   },
+   {
+    "name": "safety_max_int",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.5913,
+    "failed_and_ran": 172,
+    "passed_and_ran": 320,
+    "best_line": 29
+   },
+   {
+    "name": "safety_min_int",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.5825,
+    "failed_and_ran": 172,
+    "passed_and_ran": 335,
+    "best_line": 21
+   },
+   {
+    "name": "hyundai_canfd_tx_hook",
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.5603,
+    "failed_and_ran": 108,
+    "passed_and_ran": 108,
+    "best_line": 151
+   },
+   {
+    "name": "safety_max_limit_check",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.5059,
+    "failed_and_ran": 172,
+    "passed_and_ran": 500,
+    "best_line": 82
+   },
+   {
+    "name": "safety_get_ts_elapsed",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.4912,
+    "failed_and_ran": 172,
+    "passed_and_ran": 541,
+    "best_line": 78
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/lateral.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/lateral.h",
+    "steer_torque_cmd_checks"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/hyundai_canfd.h"
+  ],
+  "test_name_guess_correct": false,
+  "baseline_function_top3_chance": 0.0,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 4,
+   "file_rank": 1,
+   "confidence": 0.308
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-004",
+  "subject": "tesla_rx_hook: '1U' changed to '2U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 153: safety.tesla_stock_aeb = (msg->data[2] & 0x03U) == 1U;",
+  "test_run_seconds": 38.34,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/tesla.h line 153\n- safety.tesla_stock_aeb = (msg->data[2] & 0x03U) == 1U;\n+ (same line with '1U' changed to '2U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_tesla.TestTeslaLongitudinalSafety.test_stock_aeb_passthrough",
+   "test_tesla.TestTeslaStockSafety.test_stock_aeb_no_cancel"
+  ],
+  "failure_messages": {
+   "test_tesla.TestTeslaLongitudinalSafety.test_stock_aeb_passthrough": "AssertionError: 0 != -1",
+   "test_tesla.TestTeslaStockSafety.test_stock_aeb_no_cancel": "AssertionError: True is not false"
+  },
+  "confidence": 0.401,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.5774,
+    "top_function": "tesla_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4472,
+    "top_function": "fwd_hook_copy"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.0733,
+    "top_function": "longitudinal_accel_checks"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0369,
+    "top_function": "safety_clamp_int"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0235,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "tesla_rx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.5774,
+    "failed_and_ran": 2,
+    "passed_and_ran": 4,
+    "best_line": 153
+   },
+   {
+    "name": "tesla_fwd_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.5,
+    "failed_and_ran": 1,
+    "passed_and_ran": 1,
+    "best_line": 281
+   },
+   {
+    "name": "fwd_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4472,
+    "failed_and_ran": 2,
+    "passed_and_ran": 8,
+    "best_line": 267
+   },
+   {
+    "name": "tesla_get_counter",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.4472,
+    "failed_and_ran": 2,
+    "passed_and_ran": 8,
+    "best_line": 12
+   },
+   {
+    "name": "tesla_tx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.378,
+    "failed_and_ran": 2,
+    "passed_and_ran": 12,
+    "best_line": 219
+   },
+   {
+    "name": "tesla_get_checksum_byte",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.2673,
+    "failed_and_ran": 2,
+    "passed_and_ran": 26,
+    "best_line": 35
+   },
+   {
+    "name": "tesla_compute_checksum",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.1826,
+    "failed_and_ran": 2,
+    "passed_and_ran": 58,
+    "best_line": 49
+   },
+   {
+    "name": "tesla_get_checksum",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.1826,
+    "failed_and_ran": 2,
+    "passed_and_ran": 58,
+    "best_line": 45
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/tesla.h",
+    "tesla_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.3,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 3,
+   "file_rank": 1,
+   "confidence": 0.648
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-005",
+  "subject": "tesla_tx_hook: '1U' changed to '2U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 198: bool steer_control_enabled = steer_control_type == 1U;  // ANGLE_CONTROL",
+  "test_run_seconds": 58.77,
+  "errai_seconds": 0.138,
+  "fix_diff": "--- opendbc/safety/modes/tesla.h line 198\n- bool steer_control_enabled = steer_control_type == 1U;  // ANGLE_CONTROL\n+ (same line with '1U' changed to '2U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_tesla.TestTeslaLongitudinalSafety.test_angle_cmd_when_disabled",
+   "test_tesla.TestTeslaLongitudinalSafety.test_lateral_accel_limit",
+   "test_tesla.TestTeslaLongitudinalSafety.test_lateral_jerk_limit",
+   "test_tesla.TestTeslaLongitudinalSafety.test_rt_limits",
+   "test_tesla.TestTeslaStockSafety.test_angle_cmd_when_disabled",
+   "test_tesla.TestTeslaStockSafety.test_lateral_accel_limit",
+   "test_tesla.TestTeslaStockSafety.test_lateral_jerk_limit",
+   "test_tesla.TestTeslaStockSafety.test_rt_limits"
+  ],
+  "failure_messages": {
+   "test_tesla.TestTeslaLongitudinalSafety.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_tesla.TestTeslaLongitudinalSafety.test_lateral_accel_limit": "AssertionError: False is not true",
+   "test_tesla.TestTeslaLongitudinalSafety.test_lateral_jerk_limit": "AssertionError: False is not true",
+   "test_tesla.TestTeslaLongitudinalSafety.test_rt_limits": "AssertionError: False != True",
+   "test_tesla.TestTeslaStockSafety.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_tesla.TestTeslaStockSafety.test_lateral_accel_limit": "AssertionError: False is not true",
+   "test_tesla.TestTeslaStockSafety.test_lateral_jerk_limit": "AssertionError: False is not true",
+   "test_tesla.TestTeslaStockSafety.test_rt_limits": "AssertionError: False != True"
+  },
+  "confidence": 0.473,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.75,
+    "top_function": "tesla_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.603,
+    "top_function": "steer_angle_cmd_checks_vm"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.3288,
+    "top_function": "safety_max_float"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1215,
+    "top_function": "GET_BYTES_BE"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.047,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "tesla_tx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.75,
+    "failed_and_ran": 6,
+    "passed_and_ran": 2,
+    "best_line": 201
+   },
+   {
+    "name": "steer_angle_cmd_checks_vm",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.603,
+    "failed_and_ran": 8,
+    "passed_and_ran": 14,
+    "best_line": 383
+   },
+   {
+    "name": "get_curvature_factor",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5657,
+    "failed_and_ran": 8,
+    "passed_and_ran": 17,
+    "best_line": 359
+   },
+   {
+    "name": "steer_angle_cmd_inactive_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.4264,
+    "failed_and_ran": 8,
+    "passed_and_ran": 36,
+    "best_line": 211
+   },
+   {
+    "name": "steer_angle_cmd_common_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3849,
+    "failed_and_ran": 8,
+    "passed_and_ran": 46,
+    "best_line": 218
+   },
+   {
+    "name": "tesla_rx_hook",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.378,
+    "failed_and_ran": 4,
+    "passed_and_ran": 10,
+    "best_line": 101
+   },
+   {
+    "name": "safety_max_float",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.3288,
+    "failed_and_ran": 8,
+    "passed_and_ran": 66,
+    "best_line": 33
+   },
+   {
+    "name": "tesla_init",
+    "source_file": "opendbc/safety/modes/tesla.h",
+    "score": 0.2917,
+    "failed_and_ran": 8,
+    "passed_and_ran": 86,
+    "best_line": 304
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/tesla.h",
+    "tesla_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/tesla.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.3,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 3,
+   "file_rank": 2,
+   "confidence": 0.319
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-006",
+  "subject": "psa_tx_hook: '100U' changed to '101U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 102: bool lka_active = (msg->data[5] >> 1) == 100U;",
+  "test_run_seconds": 59.38,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/psa.h line 102\n- bool lka_active = (msg->data[5] >> 1) == 100U;\n+ (same line with '100U' changed to '101U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_disabled",
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_enabled"
+  ],
+  "failure_messages": {
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_enabled": "AssertionError: False is not true"
+  },
+  "confidence": 0.645,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.7071,
+    "top_function": "psa_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.2949,
+    "top_function": "steer_angle_cmd_checks"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1236,
+    "top_function": "to_signed"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0546,
+    "top_function": "safety_max_limit_check"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0235,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "psa_tx_hook",
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.7071,
+    "failed_and_ran": 2,
+    "passed_and_ran": 2,
+    "best_line": 100
+   },
+   {
+    "name": "psa_rx_hook",
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.6325,
+    "failed_and_ran": 2,
+    "passed_and_ran": 3,
+    "best_line": 66
+   },
+   {
+    "name": "steer_angle_cmd_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.2949,
+    "failed_and_ran": 2,
+    "passed_and_ran": 21,
+    "best_line": 239
+   },
+   {
+    "name": "psa_init",
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.25,
+    "failed_and_ran": 2,
+    "passed_and_ran": 30,
+    "best_line": 122
+   },
+   {
+    "name": "steer_angle_cmd_inactive_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.2357,
+    "failed_and_ran": 2,
+    "passed_and_ran": 34,
+    "best_line": 211
+   },
+   {
+    "name": "psa_compute_checksum",
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.2132,
+    "failed_and_ran": 1,
+    "passed_and_ran": 10,
+    "best_line": 56
+   },
+   {
+    "name": "psa_get_counter",
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.2132,
+    "failed_and_ran": 1,
+    "passed_and_ran": 10,
+    "best_line": 25
+   },
+   {
+    "name": "steer_angle_cmd_common_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.198,
+    "failed_and_ran": 2,
+    "passed_and_ran": 49,
+    "best_line": 229
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/psa.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/psa.h",
+    "psa_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/psa.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.668
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-007",
+  "subject": "hyundai_common_canfd_compute_checksum: '24U' changed to '25U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 121: if (len == 24U) {",
+  "test_run_seconds": 43.7,
+  "errai_seconds": 0.111,
+  "fix_diff": "--- opendbc/safety/modes/hyundai_common.h line 121\n- if (len == 24U) {\n+ (same line with '24U' changed to '25U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLongAltButtons_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringLong_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_0_2.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_ALT', 'ACCELERATOR_PEDAL')_2_10.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_0_0.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteering_('ACCELERATOR_BRAKE_ALT', 'ACCELERATOR_PEDAL_PRESSED')_2_8.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringAltEV.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringEV.test_vehicle_moving_bits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_against_torque_driver",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_allow_user_brake_at_zero_speed",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_not_allow_user_brake_when_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_prev_user_brake",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_realtime_limits",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_reset_driver_torque_measurements",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_vehicle_moving",
+   "test_hyundai_canfd.TestHyundaiCanfdLKASteeringLongEV.test_vehicle_moving_bits"
+  ],
+  "failure_messages": {
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_against_torque_driver": "AssertionError: np.True_ != False",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_driver_torque_measurements": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_prev_user_brake": "AssertionError: True != False",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_realtime_limits": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_reset_driver_torque_measurements": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving": "AssertionError: False is not true",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_0_1.test_vehicle_moving_bits": "AssertionError: False is not true : {'WHL_SpdFLVal': 0}",
+   "test_hyundai_canfd.TestHyundaiCanfdLFASteeringAltButtons_('ACCELERATOR', 'ACCELERATOR_PEDAL')_2_9.test_against_torque_driver": "AssertionError: np.True_ != False"
+  },
+  "confidence": 0.353,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.6721,
+    "top_function": "rx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.649,
+    "top_function": "hyundai_canfd_get_checksum"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai_common.h",
+    "score": 0.649,
+    "top_function": "hyundai_common_canfd_compute_checksum"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.4063,
+    "top_function": "safety_clamp_int"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.2907,
+    "top_function": "steer_torque_cmd_checks"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.6721,
+    "failed_and_ran": 243,
+    "passed_and_ran": 295,
+    "best_line": 184
+   },
+   {
+    "name": "hyundai_canfd_get_checksum",
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.649,
+    "failed_and_ran": 243,
+    "passed_and_ran": 334,
+    "best_line": 64
+   },
+   {
+    "name": "hyundai_common_canfd_compute_checksum",
+    "source_file": "opendbc/safety/modes/hyundai_common.h",
+    "score": 0.649,
+    "failed_and_ran": 243,
+    "passed_and_ran": 334,
+    "best_line": 108
+   },
+   {
+    "name": "hyundai_canfd_get_counter",
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.6423,
+    "failed_and_ran": 243,
+    "passed_and_ran": 346,
+    "best_line": 58
+   },
+   {
+    "name": "is_msg_valid",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.6216,
+    "failed_and_ran": 243,
+    "passed_and_ran": 386,
+    "best_line": 107
+   },
+   {
+    "name": "hyundai_canfd_init",
+    "source_file": "opendbc/safety/modes/hyundai_canfd.h",
+    "score": 0.4609,
+    "failed_and_ran": 243,
+    "passed_and_ran": 901,
+    "best_line": 210
+   },
+   {
+    "name": "GET_BYTES_LE",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4434,
+    "failed_and_ran": 243,
+    "passed_and_ran": 993,
+    "best_line": 43
+   },
+   {
+    "name": "exit_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4154,
+    "failed_and_ran": 243,
+    "passed_and_ran": 1165,
+    "best_line": 518
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/hyundai_common.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/hyundai_common.h",
+    "hyundai_common_canfd_compute_checksum"
+   ]
+  ],
+  "file_rank": 3,
+  "function_rank": 3,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/hyundai_canfd.h"
+  ],
+  "test_name_guess_correct": false,
+  "baseline_function_top3_chance": 0.0,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 2,
+   "file_rank": 2,
+   "confidence": 0.325
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-008",
+  "subject": "hyundai_tx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 212: if ((aeb_decel_cmd != 0U) || aeb_req || aeb_stop_req) {",
+  "test_run_seconds": 43.76,
+  "errai_seconds": 0.115,
+  "fix_diff": "--- opendbc/safety/modes/hyundai.h line 212\n- if ((aeb_decel_cmd != 0U) || aeb_req || aeb_stop_req) {\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_accel_actuation_limits",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_accel_signals_checked_independently",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_no_aeb_scc12",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_accel_actuation_limits",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_accel_signals_checked_independently",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_no_aeb_scc12",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_accel_actuation_limits",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_accel_signals_checked_independently",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_no_aeb_scc12"
+  ],
+  "failure_messages": {
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_accel_actuation_limits": "AssertionError: np.True_ != False",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_accel_signals_checked_independently": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiLongitudinalSafety.test_no_aeb_scc12": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_accel_actuation_limits": "AssertionError: np.True_ != False",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_accel_signals_checked_independently": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiLongitudinalSafetyCameraSCC.test_no_aeb_scc12": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_accel_actuation_limits": "AssertionError: np.True_ != False",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_accel_signals_checked_independently": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyFCEVLong.test_no_aeb_scc12": "AssertionError: False is not true"
+  },
+  "confidence": 0.753,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.866,
+    "top_function": "hyundai_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.3111,
+    "top_function": "longitudinal_accel_checks"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.115,
+    "top_function": "from_offset"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0772,
+    "top_function": "safety_max_limit_check"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai_common.h",
+    "score": 0.075,
+    "top_function": "hyundai_common_init"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "hyundai_tx_hook",
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.866,
+    "failed_and_ran": 9,
+    "passed_and_ran": 3,
+    "best_line": 202
+   },
+   {
+    "name": "longitudinal_accel_checks",
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.3111,
+    "failed_and_ran": 9,
+    "passed_and_ran": 84,
+    "best_line": 12
+   },
+   {
+    "name": "hyundai_init",
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.2526,
+    "failed_and_ran": 9,
+    "passed_and_ran": 132,
+    "best_line": 288
+   },
+   {
+    "name": "get_longitudinal_allowed",
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.1509,
+    "failed_and_ran": 9,
+    "passed_and_ran": 386,
+    "best_line": 7
+   },
+   {
+    "name": "from_offset",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.115,
+    "failed_and_ran": 9,
+    "passed_and_ran": 671,
+    "best_line": 482
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1014,
+    "failed_and_ran": 9,
+    "passed_and_ran": 867,
+    "best_line": 217
+   },
+   {
+    "name": "tx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1011,
+    "failed_and_ran": 9,
+    "passed_and_ran": 872,
+    "best_line": 232
+   },
+   {
+    "name": "safety_tx_hook",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0931,
+    "failed_and_ran": 9,
+    "passed_and_ran": 1030,
+    "best_line": 412
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/hyundai.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/hyundai.h",
+    "hyundai_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/hyundai.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 2,
+   "file_rank": 2,
+   "confidence": 0.239
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-009",
+  "subject": "volkswagen_tsk_status_check: '5' changed to '6'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 93: bool cruise_engaged = (acc_status == 3) || (acc_status == 4) || (acc_status == 5);",
+  "test_run_seconds": 72.43,
+  "errai_seconds": 0.115,
+  "fix_diff": "--- opendbc/safety/modes/volkswagen_common.h line 93\n- bool cruise_engaged = (acc_status == 3) || (acc_status == 4) || (acc_status == 5);\n+ (same line with '5' changed to '6')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_volkswagen_meb.TestVolkswagenMebGen2Safety.test_main_switch_off_disables_controls",
+   "test_volkswagen_meb.TestVolkswagenMebSafety.test_main_switch_off_disables_controls",
+   "test_volkswagen_mqb.TestVolkswagenMqbStockSafety.test_cruise_states"
+  ],
+  "failure_messages": {
+   "test_volkswagen_meb.TestVolkswagenMebGen2Safety.test_main_switch_off_disables_controls": "AssertionError: True != False",
+   "test_volkswagen_meb.TestVolkswagenMebSafety.test_main_switch_off_disables_controls": "AssertionError: True != False",
+   "test_volkswagen_mqb.TestVolkswagenMqbStockSafety.test_cruise_states": "AssertionError: True != False"
+  },
+  "confidence": 0.383,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.3873,
+    "top_function": "volkswagen_tsk_status_check"
+   },
+   {
+    "source_file": "opendbc/safety/modes/volkswagen_meb.h",
+    "score": 0.2408,
+    "top_function": "volkswagen_meb_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/modes/volkswagen_mqb.h",
+    "score": 0.1667,
+    "top_function": "volkswagen_mqb_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.055,
+    "top_function": "pcm_cruise_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0451,
+    "top_function": "safety_clamp_int"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "volkswagen_tsk_status_check",
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.3873,
+    "failed_and_ran": 3,
+    "passed_and_ran": 17,
+    "best_line": 103
+   },
+   {
+    "name": "volkswagen_meb_rx_hook",
+    "source_file": "opendbc/safety/modes/volkswagen_meb.h",
+    "score": 0.2408,
+    "failed_and_ran": 2,
+    "passed_and_ran": 21,
+    "best_line": 148
+   },
+   {
+    "name": "volkswagen_meb_compute_crc",
+    "source_file": "opendbc/safety/modes/volkswagen_meb.h",
+    "score": 0.2357,
+    "failed_and_ran": 2,
+    "passed_and_ran": 22,
+    "best_line": 56
+   },
+   {
+    "name": "volkswagen_compute_crc",
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.1826,
+    "failed_and_ran": 3,
+    "passed_and_ran": 87,
+    "best_line": 62
+   },
+   {
+    "name": "volkswagen_mxb_get_checksum",
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.1826,
+    "failed_and_ran": 3,
+    "passed_and_ran": 87,
+    "best_line": 31
+   },
+   {
+    "name": "volkswagen_meb_alt_crc_compute",
+    "source_file": "opendbc/safety/modes/volkswagen_meb.h",
+    "score": 0.1667,
+    "failed_and_ran": 1,
+    "passed_and_ran": 11,
+    "best_line": 74
+   },
+   {
+    "name": "volkswagen_mqb_rx_hook",
+    "source_file": "opendbc/safety/modes/volkswagen_mqb.h",
+    "score": 0.1667,
+    "failed_and_ran": 1,
+    "passed_and_ran": 11,
+    "best_line": 69
+   },
+   {
+    "name": "volkswagen_mxb_get_counter",
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.1622,
+    "failed_and_ran": 3,
+    "passed_and_ran": 111,
+    "best_line": 36
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/volkswagen_common.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/volkswagen_common.h",
+    "volkswagen_tsk_status_check"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/volkswagen_meb.h"
+  ],
+  "test_name_guess_correct": false,
+  "baseline_function_top3_chance": 0.0,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.37
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-010",
+  "subject": "toyota_rx_hook: '0' changed to '1'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 158: moving = moving || (wheel_speed != 0);",
+  "test_run_seconds": 71.75,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/toyota.h line 158\n- moving = moving || (wheel_speed != 0);\n+ (same line with '0' changed to '1')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_toyota.TestToyotaAltBrakeSafety.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaAltBrakeSafety.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaSafetyAngle.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaSafetyAngle.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaSafetyTorque.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaSafetyTorque.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaSafetyTorque.test_vehicle_moving",
+   "test_toyota.TestToyotaSafetyTorque.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaSafetyTorque.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaSecOcSafety.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaSecOcSafety.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaSecOcSafety.test_vehicle_moving",
+   "test_toyota.TestToyotaSecOcSafety.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaSecOcSafety.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaSecOcSafetyStockLongitudinal.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaSecOcSafetyStockLongitudinal.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaSecOcSafetyStockLongitudinal.test_vehicle_moving",
+   "test_toyota.TestToyotaSecOcSafetyStockLongitudinal.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaSecOcSafetyStockLongitudinal.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_vehicle_moving",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_vehicle_moving_bits",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_allow_user_brake_at_zero_speed",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_not_allow_user_brake_when_moving",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_vehicle_moving",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_vehicle_moving_any_wheel",
+   "test_toyota.TestToyotaStockLongitudinalTorque.test_vehicle_moving_bits"
+  ],
+  "failure_messages": {
+   "test_toyota.TestToyotaAltBrakeSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_toyota.TestToyotaAltBrakeSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving": "AssertionError: True is not false",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving_any_wheel": "AssertionError: True is not false",
+   "test_toyota.TestToyotaAltBrakeSafety.test_vehicle_moving_bits": "AssertionError: False != True : {'WHEEL_SPEED_FR': 6767}",
+   "test_toyota.TestToyotaSafetyAngle.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_toyota.TestToyotaSafetyAngle.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving": "AssertionError: True is not false",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving_any_wheel": "AssertionError: True is not false",
+   "test_toyota.TestToyotaSafetyAngle.test_vehicle_moving_bits": "AssertionError: False != True : {'WHEEL_SPEED_FR': 6767}"
+  },
+  "confidence": 0.492,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.6494,
+    "top_function": "toyota_get_quality_flag_valid"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4326,
+    "top_function": "rx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.13,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0984,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "toyota_get_quality_flag_valid",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.6494,
+    "failed_and_ran": 35,
+    "passed_and_ran": 48,
+    "best_line": 81
+   },
+   {
+    "name": "toyota_rx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.6494,
+    "failed_and_ran": 35,
+    "passed_and_ran": 48,
+    "best_line": 150
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.4326,
+    "failed_and_ran": 35,
+    "passed_and_ran": 152,
+    "best_line": 179
+   },
+   {
+    "name": "ROUND",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.3742,
+    "failed_and_ran": 35,
+    "passed_and_ran": 215,
+    "best_line": 506
+   },
+   {
+    "name": "toyota_init",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.3474,
+    "failed_and_ran": 35,
+    "passed_and_ran": 255,
+    "best_line": 364
+   },
+   {
+    "name": "GET_BYTES_BE",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2541,
+    "failed_and_ran": 35,
+    "passed_and_ran": 507,
+    "best_line": 53
+   },
+   {
+    "name": "update_sample",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2241,
+    "failed_and_ran": 35,
+    "passed_and_ran": 662,
+    "best_line": 487
+   },
+   {
+    "name": "GET_BIT",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1571,
+    "failed_and_ran": 35,
+    "passed_and_ran": 1383,
+    "best_line": 39
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/toyota.h",
+    "toyota_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 2,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 2,
+   "file_rank": 1,
+   "confidence": 0.502
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-011",
+  "subject": "steer_angle_cmd_checks: '0' changed to '1'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 250: int highest_desired_angle = safety.desired_angle_last + ((safety.desired_angle_last > 0) ? delta_angle_up : delta_angle_down);",
+  "test_run_seconds": 49.83,
+  "errai_seconds": 0.126,
+  "fix_diff": "--- opendbc/safety/lateral.h line 250\n- int highest_desired_angle = safety.desired_angle_last + ((safety.desired_angle_last > 0) ? delta_angle_up : delta_angle_down);\n+ (same line with '0' changed to '1')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_nissan.TestNissanLeafSafety.test_angle_cmd_when_enabled",
+   "test_nissan.TestNissanSafety.test_angle_cmd_when_enabled",
+   "test_nissan.TestNissanSafetyAltEpsBus.test_angle_cmd_when_enabled",
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled"
+  ],
+  "failure_messages": {
+   "test_nissan.TestNissanLeafSafety.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 42)",
+   "test_nissan.TestNissanSafety.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 42)",
+   "test_nissan.TestNissanSafetyAltEpsBus.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 42)",
+   "test_psa.TestPsaStockSafety.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 5)",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 6)",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled": "AssertionError: False != True : (1, 6)"
+  },
+  "confidence": 0.389,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.6124,
+    "top_function": "safety_interpolate"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5108,
+    "top_function": "steer_angle_cmd_checks"
+   },
+   {
+    "source_file": "opendbc/safety/modes/nissan.h",
+    "score": 0.3536,
+    "top_function": "nissan_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.2887,
+    "top_function": "toyota_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/modes/psa.h",
+    "score": 0.2041,
+    "top_function": "psa_tx_hook"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "safety_interpolate",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.6124,
+    "failed_and_ran": 6,
+    "passed_and_ran": 10,
+    "best_line": 106
+   },
+   {
+    "name": "steer_angle_cmd_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5108,
+    "failed_and_ran": 6,
+    "passed_and_ran": 17,
+    "best_line": 239
+   },
+   {
+    "name": "steer_angle_cmd_inactive_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.414,
+    "failed_and_ran": 6,
+    "passed_and_ran": 29,
+    "best_line": 211
+   },
+   {
+    "name": "nissan_tx_hook",
+    "source_file": "opendbc/safety/modes/nissan.h",
+    "score": 0.3536,
+    "failed_and_ran": 3,
+    "passed_and_ran": 9,
+    "best_line": 81
+   },
+   {
+    "name": "steer_angle_cmd_common_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.343,
+    "failed_and_ran": 6,
+    "passed_and_ran": 45,
+    "best_line": 228
+   },
+   {
+    "name": "toyota_tx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.2887,
+    "failed_and_ran": 2,
+    "passed_and_ran": 6,
+    "best_line": 275
+   },
+   {
+    "name": "nissan_rx_hook",
+    "source_file": "opendbc/safety/modes/nissan.h",
+    "score": 0.2887,
+    "failed_and_ran": 3,
+    "passed_and_ran": 15,
+    "best_line": 30
+   },
+   {
+    "name": "limit_to_can",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.2756,
+    "failed_and_ran": 6,
+    "passed_and_ran": 73,
+    "best_line": 91
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/lateral.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/lateral.h",
+    "steer_angle_cmd_checks"
+   ]
+  ],
+  "file_rank": 2,
+  "function_rank": 2,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/nissan.h"
+  ],
+  "test_name_guess_correct": false,
+  "baseline_function_top3_chance": 0.0,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.272
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-012",
+  "subject": "toyota_tx_hook: '100U' changed to '101U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 288: if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {",
+  "test_run_seconds": 51.78,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/toyota.h line 288\n- if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {\n+ (same line with '100U' changed to '101U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_disabled",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_violation",
+   "test_toyota.TestToyotaSafetyAngle.test_lta_steer_cmd",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_disabled",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_violation",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_lta_steer_cmd"
+  ],
+  "failure_messages": {
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled": "AssertionError: False is not true",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_violation": "AssertionError: False is not true",
+   "test_toyota.TestToyotaSafetyAngle.test_lta_steer_cmd": "AssertionError: True != False",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled": "AssertionError: False is not true",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_violation": "AssertionError: False is not true",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_lta_steer_cmd": "AssertionError: True != False"
+  },
+  "confidence": 0.705,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 1.0,
+    "top_function": "toyota_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5898,
+    "top_function": "steer_angle_cmd_checks"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.4781,
+    "top_function": "safety_interpolate"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2068,
+    "top_function": "rx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.047,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "toyota_tx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 1.0,
+    "failed_and_ran": 8,
+    "passed_and_ran": 0,
+    "best_line": 289
+   },
+   {
+    "name": "toyota_torque_over_limit",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.8944,
+    "failed_and_ran": 8,
+    "passed_and_ran": 2,
+    "best_line": 168
+   },
+   {
+    "name": "steer_angle_cmd_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5898,
+    "failed_and_ran": 8,
+    "passed_and_ran": 15,
+    "best_line": 239
+   },
+   {
+    "name": "safety_interpolate",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.4781,
+    "failed_and_ran": 8,
+    "passed_and_ran": 27,
+    "best_line": 97
+   },
+   {
+    "name": "toyota_get_quality_flag_valid",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.4743,
+    "failed_and_ran": 6,
+    "passed_and_ran": 14,
+    "best_line": 77
+   },
+   {
+    "name": "steer_angle_cmd_common_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.3961,
+    "failed_and_ran": 8,
+    "passed_and_ran": 43,
+    "best_line": 228
+   },
+   {
+    "name": "toyota_rx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.3586,
+    "failed_and_ran": 6,
+    "passed_and_ran": 29,
+    "best_line": 115
+   },
+   {
+    "name": "limit_to_can",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.3182,
+    "failed_and_ran": 8,
+    "passed_and_ran": 71,
+    "best_line": 91
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/toyota.h",
+    "toyota_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 5,
+   "file_rank": 1,
+   "confidence": 0.654
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-013",
+  "subject": "honda_tx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 190: bool aeb_status = (msg->data[5] & 0x3U) != 0U;  // AEB_STATUS",
+  "test_run_seconds": 68.73,
+  "errai_seconds": 0.115,
+  "fix_diff": "--- opendbc/safety/modes/honda.h line 190\n- bool aeb_status = (msg->data[5] & 0x3U) != 0U;  // AEB_STATUS\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_honda.TestHondaNidecPcmAltSafety.test_block_aeb",
+   "test_honda.TestHondaNidecPcmAltSafety.test_brake_safety_check",
+   "test_honda.TestHondaNidecPcmAltSafety.test_honda_fwd_brake_latching",
+   "test_honda.TestHondaNidecPcmSafety.test_block_aeb",
+   "test_honda.TestHondaNidecPcmSafety.test_brake_safety_check",
+   "test_honda.TestHondaNidecPcmSafety.test_honda_fwd_brake_latching"
+  ],
+  "failure_messages": {
+   "test_honda.TestHondaNidecPcmAltSafety.test_block_aeb": "AssertionError: True is not false : {'AEB_STATUS': 1}",
+   "test_honda.TestHondaNidecPcmAltSafety.test_brake_safety_check": "AssertionError: np.True_ != False",
+   "test_honda.TestHondaNidecPcmAltSafety.test_honda_fwd_brake_latching": "AssertionError: False is not true",
+   "test_honda.TestHondaNidecPcmSafety.test_block_aeb": "AssertionError: True is not false : {'AEB_STATUS': 1}",
+   "test_honda.TestHondaNidecPcmSafety.test_brake_safety_check": "AssertionError: np.True_ != False",
+   "test_honda.TestHondaNidecPcmSafety.test_honda_fwd_brake_latching": "AssertionError: False is not true"
+  },
+  "confidence": 0.492,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.8165,
+    "top_function": "honda_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.6794,
+    "top_function": "longitudinal_brake_checks"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1052,
+    "top_function": "GET_BYTES_BE"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0538,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0407,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "honda_tx_hook",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.8165,
+    "failed_and_ran": 6,
+    "passed_and_ran": 3,
+    "best_line": 179
+   },
+   {
+    "name": "longitudinal_brake_checks",
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.6794,
+    "failed_and_ran": 6,
+    "passed_and_ran": 7,
+    "best_line": 28
+   },
+   {
+    "name": "honda_rx_hook",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.3333,
+    "failed_and_ran": 2,
+    "passed_and_ran": 4,
+    "best_line": 134
+   },
+   {
+    "name": "honda_nidec_init",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.2907,
+    "failed_and_ran": 6,
+    "passed_and_ran": 65,
+    "best_line": 279
+   },
+   {
+    "name": "honda_get_pt_bus",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.169,
+    "failed_and_ran": 6,
+    "passed_and_ran": 204,
+    "best_line": 27
+   },
+   {
+    "name": "get_longitudinal_allowed",
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.1232,
+    "failed_and_ran": 6,
+    "passed_and_ran": 389,
+    "best_line": 7
+   },
+   {
+    "name": "GET_BYTES_BE",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1052,
+    "failed_and_ran": 6,
+    "passed_and_ran": 536,
+    "best_line": 53
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0828,
+    "failed_and_ran": 6,
+    "passed_and_ran": 870,
+    "best_line": 217
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/honda.h",
+    "honda_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.333,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 2,
+   "file_rank": 2,
+   "confidence": 0.574
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-014",
+  "subject": "honda_tx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 234: bool steer_applied = (msg->data[0] | msg->data[1]) != 0U;",
+  "test_run_seconds": 67.79,
+  "errai_seconds": 0.117,
+  "fix_diff": "--- opendbc/safety/modes/honda.h line 234\n- bool steer_applied = (msg->data[0] | msg->data[1]) != 0U;\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_honda.TestHondaBoschAltBrakeSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschCANFDSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschLongSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschRadarlessSafety.test_steer_safety_check",
+   "test_honda.TestHondaBoschSafety.test_steer_safety_check",
+   "test_honda.TestHondaNidecPcmAltSafety.test_steer_safety_check",
+   "test_honda.TestHondaNidecPcmSafety.test_steer_safety_check"
+  ],
+  "failure_messages": {
+   "test_honda.TestHondaBoschAltBrakeSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschCANFDSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschLongSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschRadarlessSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaNidecPcmAltSafety.test_steer_safety_check": "AssertionError: False is not true",
+   "test_honda.TestHondaNidecPcmSafety.test_steer_safety_check": "AssertionError: False is not true"
+  },
+  "confidence": 0.898,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.9129,
+    "top_function": "honda_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1068,
+    "top_function": "tx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0695,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0526,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "honda_tx_hook",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.9129,
+    "failed_and_ran": 10,
+    "passed_and_ran": 2,
+    "best_line": 233
+   },
+   {
+    "name": "honda_get_pt_bus",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.2182,
+    "failed_and_ran": 10,
+    "passed_and_ran": 200,
+    "best_line": 27
+   },
+   {
+    "name": "honda_bosch_init",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.1572,
+    "failed_and_ran": 8,
+    "passed_and_ran": 251,
+    "best_line": 362
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1068,
+    "failed_and_ran": 10,
+    "passed_and_ran": 866,
+    "best_line": 217
+   },
+   {
+    "name": "tx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1065,
+    "failed_and_ran": 10,
+    "passed_and_ran": 871,
+    "best_line": 232
+   },
+   {
+    "name": "safety_tx_hook",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0981,
+    "failed_and_ran": 10,
+    "passed_and_ran": 1029,
+    "best_line": 412
+   },
+   {
+    "name": "honda_nidec_init",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.0751,
+    "failed_and_ran": 2,
+    "passed_and_ran": 69,
+    "best_line": 279
+   },
+   {
+    "name": "msg_matches_addr_bus",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0695,
+    "failed_and_ran": 10,
+    "passed_and_ran": 2060,
+    "best_line": 59
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/honda.h",
+    "honda_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.333,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.628
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-015",
+  "subject": "toyota_tx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 288: if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {",
+  "test_run_seconds": 41.13,
+  "errai_seconds": 0.12,
+  "fix_diff": "--- opendbc/safety/modes/toyota.h line 288\n- if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_disabled",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaSafetyAngle.test_lta_steer_cmd",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_disabled",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_lta_steer_cmd"
+  ],
+  "failure_messages": {
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_toyota.TestToyotaSafetyAngle.test_angle_cmd_when_enabled": "AssertionError: np.True_ != False",
+   "test_toyota.TestToyotaSafetyAngle.test_lta_steer_cmd": "AssertionError: False is not true",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_disabled": "AssertionError: True != False",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_angle_cmd_when_enabled": "AssertionError: np.True_ != False",
+   "test_toyota.TestToyotaStockLongitudinalAngle.test_lta_steer_cmd": "AssertionError: False is not true"
+  },
+  "confidence": 0.638,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.866,
+    "top_function": "toyota_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5108,
+    "top_function": "steer_angle_cmd_checks"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.2843,
+    "top_function": "safety_interpolate"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.214,
+    "top_function": "to_signed"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0407,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "toyota_tx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.866,
+    "failed_and_ran": 6,
+    "passed_and_ran": 2,
+    "best_line": 289
+   },
+   {
+    "name": "toyota_torque_over_limit",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.7746,
+    "failed_and_ran": 6,
+    "passed_and_ran": 4,
+    "best_line": 168
+   },
+   {
+    "name": "toyota_get_quality_flag_valid",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.5477,
+    "failed_and_ran": 6,
+    "passed_and_ran": 14,
+    "best_line": 77
+   },
+   {
+    "name": "steer_angle_cmd_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.5108,
+    "failed_and_ran": 6,
+    "passed_and_ran": 17,
+    "best_line": 239
+   },
+   {
+    "name": "steer_angle_cmd_inactive_check",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.414,
+    "failed_and_ran": 6,
+    "passed_and_ran": 29,
+    "best_line": 211
+   },
+   {
+    "name": "toyota_rx_hook",
+    "source_file": "opendbc/safety/modes/toyota.h",
+    "score": 0.414,
+    "failed_and_ran": 6,
+    "passed_and_ran": 29,
+    "best_line": 115
+   },
+   {
+    "name": "steer_angle_cmd_common_checks",
+    "source_file": "opendbc/safety/lateral.h",
+    "score": 0.343,
+    "failed_and_ran": 6,
+    "passed_and_ran": 45,
+    "best_line": 228
+   },
+   {
+    "name": "safety_interpolate",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.2843,
+    "failed_and_ran": 4,
+    "passed_and_ran": 29,
+    "best_line": 97
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/toyota.h",
+    "toyota_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/toyota.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 5,
+   "file_rank": 1,
+   "confidence": 0.594
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-016",
+  "subject": "ford_tx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 216: if (action != 0U) {",
+  "test_run_seconds": 39.05,
+  "errai_seconds": 0.113,
+  "fix_diff": "--- opendbc/safety/modes/ford.h line 216\n- if (action != 0U) {\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_ford.TestFordCANFDLongitudinalSafety.test_prevent_lkas_action",
+   "test_ford.TestFordCANFDStockSafety.test_prevent_lkas_action",
+   "test_ford.TestFordLongitudinalSafety.test_prevent_lkas_action"
+  ],
+  "failure_messages": {
+   "test_ford.TestFordCANFDLongitudinalSafety.test_prevent_lkas_action": "AssertionError: True is not false",
+   "test_ford.TestFordCANFDStockSafety.test_prevent_lkas_action": "AssertionError: True is not false",
+   "test_ford.TestFordLongitudinalSafety.test_prevent_lkas_action": "AssertionError: True is not false"
+  },
+  "confidence": 0.812,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.7071,
+    "top_function": "ford_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0585,
+    "top_function": "tx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0329,
+    "top_function": "msg_matches_addr_bus_len"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0288,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "ford_tx_hook",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.7071,
+    "failed_and_ran": 3,
+    "passed_and_ran": 3,
+    "best_line": 215
+   },
+   {
+    "name": "ford_init",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.1608,
+    "failed_and_ran": 3,
+    "passed_and_ran": 113,
+    "best_line": 310
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0585,
+    "failed_and_ran": 3,
+    "passed_and_ran": 873,
+    "best_line": 217
+   },
+   {
+    "name": "tx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0584,
+    "failed_and_ran": 3,
+    "passed_and_ran": 878,
+    "best_line": 232
+   },
+   {
+    "name": "safety_tx_hook",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0537,
+    "failed_and_ran": 3,
+    "passed_and_ran": 1036,
+    "best_line": 412
+   },
+   {
+    "name": "msg_matches_addr_bus_len",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0329,
+    "failed_and_ran": 3,
+    "passed_and_ran": 2777,
+    "best_line": 66
+   },
+   {
+    "name": "safety_redundancy_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0313,
+    "failed_and_ran": 3,
+    "passed_and_ran": 3051,
+    "best_line": 95
+   },
+   {
+    "name": "set_hooks_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0289,
+    "failed_and_ran": 3,
+    "passed_and_ran": 3588,
+    "best_line": 372
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/ford.h",
+    "ford_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.558
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-017",
+  "subject": "volkswagen_pq_rx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 136: safety.gas_pressed = msg->data[2] != 0U;",
+  "test_run_seconds": 36.56,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/volkswagen_pq.h line 136\n- safety.gas_pressed = msg->data[2] != 0U;\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_gas_pressed_bits",
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_no_disengage_on_gas",
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_prev_gas",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_gas_pressed_bits",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_no_disengage_on_gas",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_prev_gas"
+  ],
+  "failure_messages": {
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_gas_pressed_bits": "AssertionError: False != True : {'MO3_Pedalwert': 0}",
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_no_disengage_on_gas": "AssertionError: False is not true",
+   "test_volkswagen_pq.TestVolkswagenPqLongSafety.test_prev_gas": "AssertionError: False != True",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_gas_pressed_bits": "AssertionError: False != True : {'MO3_Pedalwert': 0}",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_no_disengage_on_gas": "AssertionError: False is not true",
+   "test_volkswagen_pq.TestVolkswagenPqStockSafety.test_prev_gas": "AssertionError: False != True"
+  },
+  "confidence": 0.716,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/volkswagen_pq.h",
+    "score": 0.6547,
+    "top_function": "volkswagen_pq_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.1459,
+    "top_function": "volkswagen_common_init"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.091,
+    "top_function": "rx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0538,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.0411,
+    "top_function": "get_longitudinal_allowed"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "volkswagen_pq_rx_hook",
+    "source_file": "opendbc/safety/modes/volkswagen_pq.h",
+    "score": 0.6547,
+    "failed_and_ran": 6,
+    "passed_and_ran": 8,
+    "best_line": 136
+   },
+   {
+    "name": "volkswagen_pq_init",
+    "source_file": "opendbc/safety/modes/volkswagen_pq.h",
+    "score": 0.281,
+    "failed_and_ran": 6,
+    "passed_and_ran": 70,
+    "best_line": 75
+   },
+   {
+    "name": "volkswagen_common_init",
+    "source_file": "opendbc/safety/modes/volkswagen_common.h",
+    "score": 0.1459,
+    "failed_and_ran": 6,
+    "passed_and_ran": 276,
+    "best_line": 26
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.091,
+    "failed_and_ran": 6,
+    "passed_and_ran": 718,
+    "best_line": 169
+   },
+   {
+    "name": "stock_ecu_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0568,
+    "failed_and_ran": 6,
+    "passed_and_ran": 1852,
+    "best_line": 330
+   },
+   {
+    "name": "rx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0552,
+    "failed_and_ran": 6,
+    "passed_and_ran": 1962,
+    "best_line": 193
+   },
+   {
+    "name": "get_addr_check_index",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.054,
+    "failed_and_ran": 6,
+    "passed_and_ran": 2050,
+    "best_line": 121
+   },
+   {
+    "name": "is_msg_valid",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.054,
+    "failed_and_ran": 6,
+    "passed_and_ran": 2055,
+    "best_line": 106
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/volkswagen_pq.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/volkswagen_pq.h",
+    "volkswagen_pq_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/volkswagen_pq.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.5,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.487
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-018",
+  "subject": "ford_rx_hook: '4U' changed to '5U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 145: bool cruise_engaged = (cruise_state == 4U) || (cruise_state == 5U);",
+  "test_run_seconds": 38.46,
+  "errai_seconds": 0.116,
+  "fix_diff": "--- opendbc/safety/modes/ford.h line 145\n- bool cruise_engaged = (cruise_state == 4U) || (cruise_state == 5U);\n+ (same line with '4U' changed to '5U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_ford.TestFordCANFDLongitudinalSafety.test_enable_control_allowed_from_queue_assist",
+   "test_ford.TestFordCANFDStockSafety.test_enable_control_allowed_from_queue_assist",
+   "test_ford.TestFordLongitudinalSafety.test_enable_control_allowed_from_queue_assist"
+  ],
+  "failure_messages": {
+   "test_ford.TestFordCANFDLongitudinalSafety.test_enable_control_allowed_from_queue_assist": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDStockSafety.test_enable_control_allowed_from_queue_assist": "AssertionError: False is not true",
+   "test_ford.TestFordLongitudinalSafety.test_enable_control_allowed_from_queue_assist": "AssertionError: False is not true"
+  },
+  "confidence": 0.466,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.3015,
+    "top_function": "ford_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1113,
+    "top_function": "pcm_cruise_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0381,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0288,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "ford_rx_hook",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.3015,
+    "failed_and_ran": 3,
+    "passed_and_ran": 30,
+    "best_line": 141
+   },
+   {
+    "name": "ford_init",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.1608,
+    "failed_and_ran": 3,
+    "passed_and_ran": 113,
+    "best_line": 310
+   },
+   {
+    "name": "pcm_cruise_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1113,
+    "failed_and_ran": 3,
+    "passed_and_ran": 239,
+    "best_line": 523
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0644,
+    "failed_and_ran": 3,
+    "passed_and_ran": 721,
+    "best_line": 169
+   },
+   {
+    "name": "exit_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0504,
+    "failed_and_ran": 3,
+    "passed_and_ran": 1179,
+    "best_line": 518
+   },
+   {
+    "name": "stock_ecu_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0402,
+    "failed_and_ran": 3,
+    "passed_and_ran": 1855,
+    "best_line": 330
+   },
+   {
+    "name": "rx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.039,
+    "failed_and_ran": 3,
+    "passed_and_ran": 1965,
+    "best_line": 193
+   },
+   {
+    "name": "get_addr_check_index",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0382,
+    "failed_and_ran": 3,
+    "passed_and_ran": 2053,
+    "best_line": 121
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/ford.h",
+    "ford_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.322
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-020",
+  "subject": "gm_tx_hook: '6U' changed to '7U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 134: bool allowed_cancel = (button == 6U) && safety.cruise_engaged_prev;",
+  "test_run_seconds": 44.78,
+  "errai_seconds": 0.148,
+  "fix_diff": "--- opendbc/safety/modes/gm.h line 134\n- bool allowed_cancel = (button == 6U) && safety.cruise_engaged_prev;\n+ (same line with '6U' changed to '7U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_gm.TestGmCameraEVSafety.test_buttons",
+   "test_gm.TestGmCameraSafety.test_buttons"
+  ],
+  "failure_messages": {
+   "test_gm.TestGmCameraEVSafety.test_buttons": "AssertionError: True != False",
+   "test_gm.TestGmCameraSafety.test_buttons": "AssertionError: True != False"
+  },
+  "confidence": 0.933,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/gm.h",
+    "score": 1.0,
+    "top_function": "gm_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1348,
+    "top_function": "pcm_cruise_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0311,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0235,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "gm_tx_hook",
+    "source_file": "opendbc/safety/modes/gm.h",
+    "score": 1.0,
+    "failed_and_ran": 2,
+    "passed_and_ran": 0,
+    "best_line": 132
+   },
+   {
+    "name": "gm_rx_hook",
+    "source_file": "opendbc/safety/modes/gm.h",
+    "score": 0.3015,
+    "failed_and_ran": 2,
+    "passed_and_ran": 20,
+    "best_line": 71
+   },
+   {
+    "name": "pcm_cruise_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1348,
+    "failed_and_ran": 2,
+    "passed_and_ran": 108,
+    "best_line": 527
+   },
+   {
+    "name": "gm_init",
+    "source_file": "opendbc/safety/modes/gm.h",
+    "score": 0.1129,
+    "failed_and_ran": 2,
+    "passed_and_ran": 155,
+    "best_line": 204
+   },
+   {
+    "name": "enter_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0898,
+    "failed_and_ran": 2,
+    "passed_and_ran": 246,
+    "best_line": 513
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0526,
+    "failed_and_ran": 2,
+    "passed_and_ran": 722,
+    "best_line": 169
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0478,
+    "failed_and_ran": 2,
+    "passed_and_ran": 874,
+    "best_line": 217
+   },
+   {
+    "name": "tx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0476,
+    "failed_and_ran": 2,
+    "passed_and_ran": 879,
+    "best_line": 232
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/gm.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/gm.h",
+    "gm_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/gm.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 1.0,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.373
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-021",
+  "subject": "hyundai_tx_hook: '1U' changed to '2U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 245: bool allowed_resume = (button == 1U) && safety.controls_allowed;",
+  "test_run_seconds": 36.53,
+  "errai_seconds": 0.193,
+  "fix_diff": "--- opendbc/safety/modes/hyundai.h line 245\n- bool allowed_resume = (button == 1U) && safety.controls_allowed;\n+ (same line with '1U' changed to '2U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_hyundai.TestHyundaiLegacySafety.test_button_sends",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_button_sends",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_button_sends",
+   "test_hyundai.TestHyundaiSafety.test_button_sends",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_button_sends",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_button_sends",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_button_sends",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_button_sends"
+  ],
+  "failure_messages": {
+   "test_hyundai.TestHyundaiLegacySafety.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiLegacySafetyEV.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiLegacySafetyHEV.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafety.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyAltLimits.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyAltLimits2.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyCameraSCC.test_button_sends": "AssertionError: False is not true",
+   "test_hyundai.TestHyundaiSafetyFCEV.test_button_sends": "AssertionError: False is not true"
+  },
+  "confidence": 0.952,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 1.0,
+    "top_function": "hyundai_tx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0956,
+    "top_function": "tx_msg_safety_check"
+   },
+   {
+    "source_file": "opendbc/safety/modes/hyundai_common.h",
+    "score": 0.0708,
+    "top_function": "hyundai_common_init"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0536,
+    "top_function": "msg_matches_addr_bus_len"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.047,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "hyundai_tx_hook",
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 1.0,
+    "failed_and_ran": 8,
+    "passed_and_ran": 0,
+    "best_line": 243
+   },
+   {
+    "name": "hyundai_init",
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.1256,
+    "failed_and_ran": 5,
+    "passed_and_ran": 193,
+    "best_line": 298
+   },
+   {
+    "name": "hyundai_legacy_init",
+    "source_file": "opendbc/safety/modes/hyundai.h",
+    "score": 0.0976,
+    "failed_and_ran": 3,
+    "passed_and_ran": 115,
+    "best_line": 338
+   },
+   {
+    "name": "tx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0956,
+    "failed_and_ran": 8,
+    "passed_and_ran": 868,
+    "best_line": 217
+   },
+   {
+    "name": "tx_hook_copy",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0953,
+    "failed_and_ran": 8,
+    "passed_and_ran": 873,
+    "best_line": 232
+   },
+   {
+    "name": "safety_tx_hook",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0877,
+    "failed_and_ran": 8,
+    "passed_and_ran": 1031,
+    "best_line": 412
+   },
+   {
+    "name": "hyundai_common_init",
+    "source_file": "opendbc/safety/modes/hyundai_common.h",
+    "score": 0.0708,
+    "failed_and_ran": 8,
+    "passed_and_ran": 1590,
+    "best_line": 15
+   },
+   {
+    "name": "msg_matches_addr_bus_len",
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0536,
+    "failed_and_ran": 8,
+    "passed_and_ran": 2772,
+    "best_line": 66
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/hyundai.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/hyundai.h",
+    "hyundai_tx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/hyundai.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.443
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-022",
+  "subject": "rivian_rx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 70: safety.gas_pressed = (msg->data[3] | (msg->data[4] & 0xC0U)) != 0U;",
+  "test_run_seconds": 35.7,
+  "errai_seconds": 0.195,
+  "fix_diff": "--- opendbc/safety/modes/rivian.h line 70\n- safety.gas_pressed = (msg->data[3] | (msg->data[4] & 0xC0U)) != 0U;\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_rivian.TestRivianLongitudinalSafety.test_gas_pressed_bits",
+   "test_rivian.TestRivianLongitudinalSafety.test_no_disengage_on_gas",
+   "test_rivian.TestRivianLongitudinalSafety.test_prev_gas",
+   "test_rivian.TestRivianStockSafety.test_gas_pressed_bits",
+   "test_rivian.TestRivianStockSafety.test_no_disengage_on_gas",
+   "test_rivian.TestRivianStockSafety.test_prev_gas"
+  ],
+  "failure_messages": {
+   "test_rivian.TestRivianLongitudinalSafety.test_gas_pressed_bits": "AssertionError: False != True : {'VDM_AcceleratorPedalPosition': 0}",
+   "test_rivian.TestRivianLongitudinalSafety.test_no_disengage_on_gas": "AssertionError: False is not true",
+   "test_rivian.TestRivianLongitudinalSafety.test_prev_gas": "AssertionError: False != True",
+   "test_rivian.TestRivianStockSafety.test_gas_pressed_bits": "AssertionError: False != True : {'VDM_AcceleratorPedalPosition': 0}",
+   "test_rivian.TestRivianStockSafety.test_no_disengage_on_gas": "AssertionError: False is not true",
+   "test_rivian.TestRivianStockSafety.test_prev_gas": "AssertionError: False != True"
+  },
+  "confidence": 0.567,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.6124,
+    "top_function": "rivian_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2928,
+    "top_function": "speed_mismatch_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.2165,
+    "top_function": "crc8_update"
+   },
+   {
+    "source_file": "opendbc/safety/longitudinal.h",
+    "score": 0.0411,
+    "top_function": "get_longitudinal_allowed"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0407,
+    "top_function": "ignition_can_reset"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "rivian_rx_hook",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.6124,
+    "failed_and_ran": 6,
+    "passed_and_ran": 10,
+    "best_line": 70
+   },
+   {
+    "name": "rivian_compute_checksum",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.5774,
+    "failed_and_ran": 6,
+    "passed_and_ran": 12,
+    "best_line": 32
+   },
+   {
+    "name": "rivian_get_quality_flag_valid",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.5774,
+    "failed_and_ran": 6,
+    "passed_and_ran": 12,
+    "best_line": 52
+   },
+   {
+    "name": "rivian_checksum",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.3464,
+    "failed_and_ran": 6,
+    "passed_and_ran": 44,
+    "best_line": 16
+   },
+   {
+    "name": "rivian_get_checksum",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.3464,
+    "failed_and_ran": 6,
+    "passed_and_ran": 44,
+    "best_line": 12
+   },
+   {
+    "name": "rivian_get_counter",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.3464,
+    "failed_and_ran": 6,
+    "passed_and_ran": 44,
+    "best_line": 8
+   },
+   {
+    "name": "speed_mismatch_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2928,
+    "failed_and_ran": 6,
+    "passed_and_ran": 64,
+    "best_line": 536
+   },
+   {
+    "name": "rivian_init",
+    "source_file": "opendbc/safety/modes/rivian.h",
+    "score": 0.2774,
+    "failed_and_ran": 6,
+    "passed_and_ran": 72,
+    "best_line": 167
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/rivian.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/rivian.h",
+    "rivian_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/rivian.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.375,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 2,
+   "file_rank": 1,
+   "confidence": 0.345
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-023",
+  "subject": "ford_rx_hook: '5U' changed to '6U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 145: bool cruise_engaged = (cruise_state == 4U) || (cruise_state == 5U);",
+  "test_run_seconds": 35.26,
+  "errai_seconds": 0.194,
+  "fix_diff": "--- opendbc/safety/modes/ford.h line 145\n- bool cruise_engaged = (cruise_state == 4U) || (cruise_state == 5U);\n+ (same line with '5U' changed to '6U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_ford.TestFordCANFDLongitudinalSafety.test_acc_buttons",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_cruise_engaged_prev",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_enable_control_allowed_from_cruise",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_not_allow_user_brake_when_moving",
+   "test_ford.TestFordCANFDStockSafety.test_acc_buttons",
+   "test_ford.TestFordCANFDStockSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordCANFDStockSafety.test_cruise_engaged_prev",
+   "test_ford.TestFordCANFDStockSafety.test_enable_control_allowed_from_cruise",
+   "test_ford.TestFordCANFDStockSafety.test_not_allow_user_brake_when_moving",
+   "test_ford.TestFordLongitudinalSafety.test_acc_buttons",
+   "test_ford.TestFordLongitudinalSafety.test_allow_user_brake_at_zero_speed",
+   "test_ford.TestFordLongitudinalSafety.test_cruise_engaged_prev",
+   "test_ford.TestFordLongitudinalSafety.test_enable_control_allowed_from_cruise",
+   "test_ford.TestFordLongitudinalSafety.test_not_allow_user_brake_when_moving"
+  ],
+  "failure_messages": {
+   "test_ford.TestFordCANFDLongitudinalSafety.test_acc_buttons": "AssertionError: True != False",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_cruise_engaged_prev": "AssertionError: True != False",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_enable_control_allowed_from_cruise": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDLongitudinalSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDStockSafety.test_acc_buttons": "AssertionError: True != False",
+   "test_ford.TestFordCANFDStockSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDStockSafety.test_cruise_engaged_prev": "AssertionError: True != False",
+   "test_ford.TestFordCANFDStockSafety.test_enable_control_allowed_from_cruise": "AssertionError: False is not true",
+   "test_ford.TestFordCANFDStockSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true"
+  },
+  "confidence": 0.651,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.6742,
+    "top_function": "ford_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2505,
+    "top_function": "pcm_cruise_check"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.0851,
+    "top_function": "msg_matches_addr_bus"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.0644,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "ford_rx_hook",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.6742,
+    "failed_and_ran": 15,
+    "passed_and_ran": 18,
+    "best_line": 141
+   },
+   {
+    "name": "ford_tx_hook",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.4472,
+    "failed_and_ran": 3,
+    "passed_and_ran": 0,
+    "best_line": 205
+   },
+   {
+    "name": "ford_init",
+    "source_file": "opendbc/safety/modes/ford.h",
+    "score": 0.3596,
+    "failed_and_ran": 15,
+    "passed_and_ran": 101,
+    "best_line": 310
+   },
+   {
+    "name": "pcm_cruise_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2505,
+    "failed_and_ran": 15,
+    "passed_and_ran": 224,
+    "best_line": 524
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1439,
+    "failed_and_ran": 15,
+    "passed_and_ran": 709,
+    "best_line": 169
+   },
+   {
+    "name": "exit_controls",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1128,
+    "failed_and_ran": 15,
+    "passed_and_ran": 1164,
+    "best_line": 518
+   },
+   {
+    "name": "stock_ecu_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0899,
+    "failed_and_ran": 15,
+    "passed_and_ran": 1843,
+    "best_line": 330
+   },
+   {
+    "name": "disengage_on_press",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.0889,
+    "failed_and_ran": 6,
+    "passed_and_ran": 298,
+    "best_line": 312
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/ford.h",
+    "ford_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/ford.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.429,
+  "top_line_near_fix": false,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.445
+  }
+ },
+ {
+  "kind": "injected",
+  "sha": "constant-024",
+  "subject": "honda_rx_hook: '0U' changed to '1U'",
+  "date": "",
+  "category": "constant",
+  "category_reason": "Injected on line 63: safety.vehicle_moving = (msg->data[0] | msg->data[1]) != 0U;",
+  "test_run_seconds": 34.65,
+  "errai_seconds": 0.196,
+  "fix_diff": "--- opendbc/safety/modes/honda.h line 63\n- safety.vehicle_moving = (msg->data[0] | msg->data[1]) != 0U;\n+ (same line with '0U' changed to '1U')",
+  "tests_run": 4020,
+  "failing_tests": [
+   "test_honda.TestHondaBoschAltBrakeSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschCANFDSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschCANFDSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschCANFDSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschCANFDSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschLongSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschLongSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschLongSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschLongSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschRadarlessAltBrakeSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschRadarlessLongSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschRadarlessSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschRadarlessSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschRadarlessSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschRadarlessSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaBoschSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaBoschSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaBoschSafety.test_vehicle_moving",
+   "test_honda.TestHondaBoschSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaNidecPcmAltSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaNidecPcmAltSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaNidecPcmAltSafety.test_vehicle_moving",
+   "test_honda.TestHondaNidecPcmAltSafety.test_vehicle_moving_bits",
+   "test_honda.TestHondaNidecPcmSafety.test_allow_user_brake_at_zero_speed",
+   "test_honda.TestHondaNidecPcmSafety.test_not_allow_user_brake_when_moving",
+   "test_honda.TestHondaNidecPcmSafety.test_vehicle_moving",
+   "test_honda.TestHondaNidecPcmSafety.test_vehicle_moving_bits"
+  ],
+  "failure_messages": {
+   "test_honda.TestHondaBoschAltBrakeSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_vehicle_moving": "AssertionError: True is not false",
+   "test_honda.TestHondaBoschAltBrakeSafety.test_vehicle_moving_bits": "AssertionError: False != True : {'XMISSION_SPEED': 0}",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_vehicle_moving": "AssertionError: True is not false",
+   "test_honda.TestHondaBoschCANFDAltBrakeSafety.test_vehicle_moving_bits": "AssertionError: False != True : {'XMISSION_SPEED': 0}",
+   "test_honda.TestHondaBoschCANFDSafety.test_allow_user_brake_at_zero_speed": "AssertionError: False is not true",
+   "test_honda.TestHondaBoschCANFDSafety.test_not_allow_user_brake_when_moving": "AssertionError: False is not true"
+  },
+  "confidence": 0.742,
+  "errai_files": [
+   {
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.8165,
+    "top_function": "honda_rx_hook"
+   },
+   {
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2721,
+    "top_function": "disengage_on_press"
+   },
+   {
+    "source_file": "opendbc/safety/helpers.h",
+    "score": 0.1648,
+    "top_function": "safety_clamp_int"
+   },
+   {
+    "source_file": "opendbc/safety/ignition.h",
+    "score": 0.1052,
+    "top_function": "ignition_can_reset"
+   },
+   {
+    "source_file": "opendbc/safety/modes/body.h",
+    "score": 0.0,
+    "top_function": "body_compute_checksum"
+   }
+  ],
+  "errai_functions": [
+   {
+    "name": "honda_rx_hook",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.8165,
+    "failed_and_ran": 40,
+    "passed_and_ran": 20,
+    "best_line": 63
+   },
+   {
+    "name": "honda_compute_checksum",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.4637,
+    "failed_and_ran": 40,
+    "passed_and_ran": 146,
+    "best_line": 36
+   },
+   {
+    "name": "honda_get_checksum",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.4637,
+    "failed_and_ran": 40,
+    "passed_and_ran": 146,
+    "best_line": 31
+   },
+   {
+    "name": "honda_get_counter",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.4637,
+    "failed_and_ran": 40,
+    "passed_and_ran": 146,
+    "best_line": 53
+   },
+   {
+    "name": "honda_get_pt_bus",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.4364,
+    "failed_and_ran": 40,
+    "passed_and_ran": 170,
+    "best_line": 27
+   },
+   {
+    "name": "honda_bosch_init",
+    "source_file": "opendbc/safety/modes/honda.h",
+    "score": 0.3144,
+    "failed_and_ran": 32,
+    "passed_and_ran": 227,
+    "best_line": 362
+   },
+   {
+    "name": "disengage_on_press",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.2721,
+    "failed_and_ran": 30,
+    "passed_and_ran": 274,
+    "best_line": 312
+   },
+   {
+    "name": "rx_msg_safety_check",
+    "source_file": "opendbc/safety/safety.h",
+    "score": 0.1667,
+    "failed_and_ran": 40,
+    "passed_and_ran": 1400,
+    "best_line": 171
+   }
+  ],
+  "truth_files": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "truth_functions": [
+   [
+    "opendbc/safety/modes/honda.h",
+    "honda_rx_hook"
+   ]
+  ],
+  "file_rank": 1,
+  "function_rank": 1,
+  "files_considered": 32,
+  "random_top3_chance": 0.094,
+  "test_name_guess": [
+   "opendbc/safety/modes/honda.h"
+  ],
+  "test_name_guess_correct": true,
+  "baseline_function_top3_chance": 0.333,
+  "top_line_near_fix": true,
+  "comparison": {
+   "granularity": "function",
+   "function_rank": 1,
+   "file_rank": 1,
+   "confidence": 0.576
+  }
+ }
+]

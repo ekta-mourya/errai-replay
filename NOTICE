@@ -1,0 +1,9 @@
+Errai Replay
+Copyright 2026 Errai Labs
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It runs against, but does not include, opendbc by comma.ai
+(https://github.com/commaai/opendbc), MIT licence. Commit hashes, commit
+messages and short excerpts of fix diffs from opendbc appear in results/ and
+demo/ to let readers check each result against its source.

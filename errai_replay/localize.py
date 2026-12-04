@@ -108,6 +108,13 @@ def code_covered_by_test(block_offsets: list[int], block_locations: dict, granul
   return covered
 
 
+def _suspicion_order(piece: SuspiciousFunction) -> tuple:
+  """Sort key, most suspicious first: higher score, then fewer passing tests, then the
+  earlier line. The last part only breaks exact ties, but without it the choice would
+  depend on Python's set order and could differ between runs."""
+  return (-piece.score, piece.passed_and_ran, piece.best_line if piece.best_line is not None else 0)
+
+
 def localise(buggy_outcomes: dict, known_failures: set[str], block_locations: dict, granularity: str) -> Localisation:
   """Rank functions and files.
 
@@ -147,7 +154,7 @@ def localise(buggy_outcomes: dict, known_failures: set[str], block_locations: di
                                    failed_and_ran=failed_and_ran, passed_and_ran=passed_and_ran, best_line=piece[2])
     function_key = (piece[0], piece[1])
     current_best = best_piece_per_function.get(function_key)
-    if current_best is None or (candidate.score, -candidate.passed_and_ran) > (current_best.score, -current_best.passed_and_ran):
+    if current_best is None or _suspicion_order(candidate) < _suspicion_order(current_best):
       best_piece_per_function[function_key] = candidate
 
   ranked_functions = list(best_piece_per_function.values())

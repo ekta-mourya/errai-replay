@@ -7,3 +7,5 @@ injected.log
 results_v1_function_level_partial/
 *.so
 *.o
+runs_unseen_*/
+unseen_*.log

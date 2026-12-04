@@ -291,13 +291,15 @@ python -m pytest tests</pre>
   }
 
   function renderStrip(summary) {
+    const unseen = summary.unseen_combined;
     const injected = summary.injected;
     const real = summary.defect_or_missing_check;
+    const gapCount = injected.not_caught_by_any_test.length;
     const cells = [
-      ['lead', injected.function_top1, `injected bugs: right function ranked first (one operator flipped in today's code)`],
-      ['', injected.top_line_within_3_lines_of_fix, 'top-ranked line within 3 lines of the change'],
-      ['', `${injected.not_caught_by_any_test.length} of ${injected.bugs + injected.not_caught_by_any_test.length}`, 'caught by no test at all'],
-      ['', `${real.median_errai_seconds} s`, `to rank, after a ${Math.round(real.median_test_run_seconds)} s traced run of ~4,000 tests`],
+      ['lead', unseen.function_top3, `bug types never used while building Errai: right function in top 3 (file from test name, then random: ${Math.round(100 * unseen.baseline_function_top3_expected)}%)`],
+      ['', unseen.file_top3, `right file in top 3 on those; guessing it from the test name: ${unseen.baseline_test_name_guess_file}`],
+      ['', injected.function_top1, 'operator flips: right function ranked first'],
+      ['', `${real.median_errai_seconds} s`, `to rank, after a ${Math.round(real.median_test_run_seconds)} s traced run of ~4,000 tests; ${gapCount} injected bugs no test caught`],
     ];
     document.getElementById('strip').innerHTML = cells.map((cell) =>
       `<div class="cell ${cell[0]}"><b>${escapeHtml(cell[1])}</b><span>${escapeHtml(cell[2])}</span></div>`).join('');
@@ -338,7 +340,8 @@ python -m pytest tests</pre>
       // Before unsealing, a case is named only by its failing test: the commit message would give the answer away.
       const firstFailing = bug.failing_tests[0].split('.');
       const title = revealed.has(bug.sha) ? bug.subject : firstFailing[firstFailing.length - 1];
-      const detail = revealed.has(bug.sha) ? (isInjected(bug) ? 'injected' : bug.date) : `${firstFailing[0]} · ${bug.failing_tests.length} failing`;
+      const family = {operator: 'operator flip', constant: 'off-by-one limit, unseen type', arithmetic: 'sign flip, unseen type'}[bug.category] || bug.category;
+      const detail = revealed.has(bug.sha) ? (isInjected(bug) ? family : bug.date) : `${firstFailing[0]} · ${bug.failing_tests.length} failing${isInjected(bug) && bug.category !== 'operator' ? ' · unseen type' : ''}`;
       return `<button class="case" data-sha="${escapeHtml(bug.sha)}" aria-current="${bug.sha === selectedSha}">
         <span class="n">${String(index + 1).padStart(2, '0')}</span>
         <span class="t">${caseMark(bug)}${escapeHtml(title)}<small>${escapeHtml(detail)}</small></span></button>`;

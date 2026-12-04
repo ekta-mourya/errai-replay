@@ -4,10 +4,10 @@
   "sha": "injected-001",
   "subject": "elm327_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 27: if ((msg->addr == GM_CAMERA_DIAG_ADDR) && (len == 8U)) {",
   "test_run_seconds": 33.29,
-  "errai_seconds": 0.114,
+  "errai_seconds": 0.113,
   "fix_diff": "--- opendbc/safety/modes/elm327.h line 27\n- if ((msg->addr == GM_CAMERA_DIAG_ADDR) && (len == 8U)) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -91,7 +91,7 @@
     "score": 0.0181,
     "failed_and_ran": 1,
     "passed_and_ran": 3053,
-    "best_line": 99
+    "best_line": 95
    },
    {
     "name": "set_hooks_copy",
@@ -99,7 +99,7 @@
     "score": 0.0167,
     "failed_and_ran": 1,
     "passed_and_ran": 3590,
-    "best_line": 382
+    "best_line": 372
    },
    {
     "name": "set_safety_hooks",
@@ -107,7 +107,7 @@
     "score": 0.0167,
     "failed_and_ran": 1,
     "passed_and_ran": 3590,
-    "best_line": 461
+    "best_line": 458
    }
   ],
   "truth_files": [
@@ -141,7 +141,7 @@
   "sha": "injected-002",
   "subject": "hyundai_canfd_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 173: if (GET_BYTES_64_LE(msg, 0, 8) != 0x0000000000803E02ULL) {",
   "test_run_seconds": 35.72,
   "errai_seconds": 0.114,
@@ -224,7 +224,7 @@
     "score": 0.6086,
     "failed_and_ran": 20,
     "passed_and_ran": 34,
-    "best_line": 67
+    "best_line": 62
    },
    {
     "name": "hyundai_canfd_init",
@@ -306,10 +306,10 @@
   "sha": "injected-003",
   "subject": "toyota_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 311: bool actuation = lta_request || lta_request2 || (lta_angle_msb != 0U) || (lta_angle_lsb != 0U);",
   "test_run_seconds": 36.71,
-  "errai_seconds": 0.114,
+  "errai_seconds": 0.113,
   "fix_diff": "--- opendbc/safety/modes/toyota.h line 311\n- bool actuation = lta_request || lta_request2 || (lta_angle_msb != 0U) || (lta_angle_lsb != 0U);\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -355,7 +355,7 @@
     "score": 0.7071,
     "failed_and_ran": 2,
     "passed_and_ran": 2,
-    "best_line": 311
+    "best_line": 306
    },
    {
     "name": "toyota_init",
@@ -432,7 +432,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 0.429,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -445,10 +445,10 @@
   "sha": "injected-004",
   "subject": "toyota_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 288: if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {",
   "test_run_seconds": 38.02,
-  "errai_seconds": 0.119,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/modes/toyota.h line 288\n- if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -522,7 +522,7 @@
     "score": 0.5898,
     "failed_and_ran": 8,
     "passed_and_ran": 15,
-    "best_line": 250
+    "best_line": 239
    },
    {
     "name": "safety_interpolate",
@@ -530,7 +530,7 @@
     "score": 0.4781,
     "failed_and_ran": 8,
     "passed_and_ran": 27,
-    "best_line": 102
+    "best_line": 97
    },
    {
     "name": "toyota_get_quality_flag_valid",
@@ -596,7 +596,7 @@
   "sha": "injected-006",
   "subject": "chrysler_rx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 102: safety.vehicle_moving = GET_BYTES_BE(msg, 4, 2) != 0U;",
   "test_run_seconds": 35.75,
   "errai_seconds": 0.116,
@@ -681,7 +681,7 @@
     "score": 0.3182,
     "failed_and_ran": 8,
     "passed_and_ran": 71,
-    "best_line": 12
+    "best_line": 10
    },
    {
     "name": "chrysler_get_checksum",
@@ -713,7 +713,7 @@
     "score": 0.1215,
     "failed_and_ran": 8,
     "passed_and_ran": 534,
-    "best_line": 54
+    "best_line": 53
    }
   ],
   "truth_files": [
@@ -747,10 +747,10 @@
   "sha": "injected-007",
   "subject": "honda_rx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 104: if ((button == HONDA_BTN_MAIN) || (button == HONDA_BTN_CANCEL)) {",
   "test_run_seconds": 38.48,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.114,
   "fix_diff": "--- opendbc/safety/modes/honda.h line 104\n- if ((button == HONDA_BTN_MAIN) || (button == HONDA_BTN_CANCEL)) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -823,7 +823,7 @@
     "score": 0.2644,
     "failed_and_ran": 13,
     "passed_and_ran": 173,
-    "best_line": 49
+    "best_line": 36
    },
    {
     "name": "honda_get_checksum",
@@ -831,7 +831,7 @@
     "score": 0.2644,
     "failed_and_ran": 13,
     "passed_and_ran": 173,
-    "best_line": 32
+    "best_line": 31
    },
    {
     "name": "honda_get_counter",
@@ -839,7 +839,7 @@
     "score": 0.2644,
     "failed_and_ran": 13,
     "passed_and_ran": 173,
-    "best_line": 54
+    "best_line": 53
    },
    {
     "name": "honda_get_pt_bus",
@@ -855,7 +855,7 @@
     "score": 0.1723,
     "failed_and_ran": 10,
     "passed_and_ran": 249,
-    "best_line": 428
+    "best_line": 362
    },
    {
     "name": "honda_nidec_init",
@@ -863,7 +863,7 @@
     "score": 0.0987,
     "failed_and_ran": 3,
     "passed_and_ran": 68,
-    "best_line": 309
+    "best_line": 279
    },
    {
     "name": "rx_msg_safety_check",
@@ -905,10 +905,10 @@
   "sha": "injected-008",
   "subject": "volkswagen_mqb_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 139: if ((msg->addr == MSG_ACC_06) || (msg->addr == MSG_ACC_07)) {",
   "test_run_seconds": 35.21,
-  "errai_seconds": 0.119,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_mqb.h line 139\n- if ((msg->addr == MSG_ACC_06) || (msg->addr == MSG_ACC_07)) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -972,7 +972,7 @@
     "score": 0.8944,
     "failed_and_ran": 12,
     "passed_and_ran": 3,
-    "best_line": 140
+    "best_line": 125
    },
    {
     "name": "volkswagen_mlb_mqb_steering_control_torque",
@@ -1020,7 +1020,7 @@
     "score": 0.3356,
     "failed_and_ran": 10,
     "passed_and_ran": 64,
-    "best_line": 477
+    "best_line": 476
    },
    {
     "name": "volkswagen_mlb_mqb_driver_input_torque",
@@ -1049,7 +1049,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 1.0,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -1062,10 +1062,10 @@
   "sha": "injected-010",
   "subject": "volkswagen_meb_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 217: bool acc_status_active = (acc_status == VOLKSWAGEN_MEB_ACC_AKTIV_REGELT) ||",
   "test_run_seconds": 36.55,
-  "errai_seconds": 0.129,
+  "errai_seconds": 0.116,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_meb.h line 217\n- bool acc_status_active = (acc_status == VOLKSWAGEN_MEB_ACC_AKTIV_REGELT) ||\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1213,10 +1213,10 @@
   "sha": "injected-011",
   "subject": "rivian_compute_checksum: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 28: if (msg->addr == 0x208U) {",
   "test_run_seconds": 31.5,
-  "errai_seconds": 0.117,
+  "errai_seconds": 0.118,
   "fix_diff": "--- opendbc/safety/modes/rivian.h line 28\n- if (msg->addr == 0x208U) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1292,7 +1292,7 @@
     "score": 0.5657,
     "failed_and_ran": 16,
     "passed_and_ran": 34,
-    "best_line": 31
+    "best_line": 27
    },
    {
     "name": "rivian_get_checksum",
@@ -1316,7 +1316,7 @@
     "score": 0.4529,
     "failed_and_ran": 16,
     "passed_and_ran": 62,
-    "best_line": 177
+    "best_line": 167
    },
    {
     "name": "rivian_rx_hook",
@@ -1374,10 +1374,10 @@
   "sha": "injected-012",
   "subject": "volkswagen_meb_alt_crc_compute: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 76: if (alt_crc == msg->data[0]) {",
   "test_run_seconds": 31.9,
-  "errai_seconds": 0.115,
+  "errai_seconds": 0.116,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_meb.h line 76\n- if (alt_crc == msg->data[0]) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1462,7 +1462,7 @@
     "score": 0.5611,
     "failed_and_ran": 17,
     "passed_and_ran": 37,
-    "best_line": 46
+    "best_line": 35
    },
    {
     "name": "volkswagen_compute_crc",
@@ -1470,7 +1470,7 @@
     "score": 0.4346,
     "failed_and_ran": 17,
     "passed_and_ran": 73,
-    "best_line": 64
+    "best_line": 62
    },
    {
     "name": "volkswagen_mxb_get_checksum",
@@ -1494,7 +1494,7 @@
     "score": 0.2719,
     "failed_and_ran": 7,
     "passed_and_ran": 32,
-    "best_line": 166
+    "best_line": 121
    },
    {
     "name": "rx_msg_safety_check",
@@ -1536,10 +1536,10 @@
   "sha": "injected-013",
   "subject": "volkswagen_mxb_compute_crc: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 79: if (msg->addr == MSG_TSK_06) {",
   "test_run_seconds": 32.46,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.174,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_common.h line 79\n- if (msg->addr == MSG_TSK_06) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1605,7 +1605,7 @@
     "score": 0.6236,
     "failed_and_ran": 14,
     "passed_and_ran": 22,
-    "best_line": 76
+    "best_line": 71
    },
    {
     "name": "volkswagen_mqb_init",
@@ -1621,7 +1621,7 @@
     "score": 0.3944,
     "failed_and_ran": 14,
     "passed_and_ran": 76,
-    "best_line": 64
+    "best_line": 62
    },
    {
     "name": "volkswagen_mxb_get_checksum",
@@ -1682,7 +1682,7 @@
   ],
   "test_name_guess_correct": false,
   "baseline_function_top3_chance": 0.0,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -1695,10 +1695,10 @@
   "sha": "injected-015",
   "subject": "volkswagen_mlb_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 98: bool steer_req = (msg->data[4] & 0xFU) == 7U;  // HCA_01_Status_HCA, openpilot only sends 7 when steering",
   "test_run_seconds": 32.4,
-  "errai_seconds": 0.132,
+  "errai_seconds": 0.117,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_mlb.h line 98\n- bool steer_req = (msg->data[4] & 0xFU) == 7U;  // HCA_01_Status_HCA, openpilot only sends 7 when steering\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1782,7 +1782,7 @@
     "score": 0.3627,
     "failed_and_ran": 5,
     "passed_and_ran": 33,
-    "best_line": 29
+    "best_line": 27
    },
    {
     "name": "sign_magnitude",
@@ -1790,7 +1790,7 @@
     "score": 0.2599,
     "failed_and_ran": 5,
     "passed_and_ran": 69,
-    "best_line": 477
+    "best_line": 476
    },
    {
     "name": "volkswagen_mlb_mqb_driver_input_torque",
@@ -1840,10 +1840,10 @@
   "sha": "injected-016",
   "subject": "tesla_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 251: if ((raw_accel_max != inactive_accel) || (raw_accel_min != inactive_accel)) {",
   "test_run_seconds": 32.41,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.141,
   "fix_diff": "--- opendbc/safety/modes/tesla.h line 251\n- if ((raw_accel_max != inactive_accel) || (raw_accel_min != inactive_accel)) {\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -1895,7 +1895,7 @@
     "score": 0.8452,
     "failed_and_ran": 5,
     "passed_and_ran": 2,
-    "best_line": 251
+    "best_line": 246
    },
    {
     "name": "tesla_init",
@@ -1911,7 +1911,7 @@
     "score": 0.2236,
     "failed_and_ran": 2,
     "passed_and_ran": 14,
-    "best_line": 128
+    "best_line": 127
    },
    {
     "name": "tesla_latch_rising_edge",
@@ -1919,7 +1919,7 @@
     "score": 0.2108,
     "failed_and_ran": 2,
     "passed_and_ran": 16,
-    "best_line": 78
+    "best_line": 74
    },
    {
     "name": "get_angle_from_curvature",
@@ -1935,7 +1935,7 @@
     "score": 0.1907,
     "failed_and_ran": 2,
     "passed_and_ran": 20,
-    "best_line": 185
+    "best_line": 167
    },
    {
     "name": "steer_angle_cmd_checks_vm",
@@ -1943,7 +1943,7 @@
     "score": 0.1907,
     "failed_and_ran": 2,
     "passed_and_ran": 20,
-    "best_line": 386
+    "best_line": 383
    },
    {
     "name": "tesla_get_checksum_byte",
@@ -1972,7 +1972,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 0.3,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -1985,10 +1985,10 @@
   "sha": "injected-017",
   "subject": "honda_rx_hook: '||' changed to '&&'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 68: if ((msg->addr == 0x326U) || (msg->addr == 0x1A6U)) {",
   "test_run_seconds": 33.38,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.119,
   "fix_diff": "--- opendbc/safety/modes/honda.h line 68\n- if ((msg->addr == 0x326U) || (msg->addr == 0x1A6U)) {\n+ (same line with '||' changed to '&&')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2054,7 +2054,7 @@
     "score": 0.2904,
     "failed_and_ran": 14,
     "passed_and_ran": 152,
-    "best_line": 133
+    "best_line": 58
    },
    {
     "name": "honda_compute_checksum",
@@ -2062,7 +2062,7 @@
     "score": 0.2744,
     "failed_and_ran": 14,
     "passed_and_ran": 172,
-    "best_line": 49
+    "best_line": 36
    },
    {
     "name": "honda_get_checksum",
@@ -2070,7 +2070,7 @@
     "score": 0.2744,
     "failed_and_ran": 14,
     "passed_and_ran": 172,
-    "best_line": 32
+    "best_line": 31
    },
    {
     "name": "honda_get_counter",
@@ -2078,7 +2078,7 @@
     "score": 0.2744,
     "failed_and_ran": 14,
     "passed_and_ran": 172,
-    "best_line": 54
+    "best_line": 53
    },
    {
     "name": "honda_get_pt_bus",
@@ -2094,7 +2094,7 @@
     "score": 0.1993,
     "failed_and_ran": 12,
     "passed_and_ran": 247,
-    "best_line": 428
+    "best_line": 362
    },
    {
     "name": "rx_msg_safety_check",
@@ -2110,7 +2110,7 @@
     "score": 0.0986,
     "failed_and_ran": 14,
     "passed_and_ran": 1426,
-    "best_line": 141
+    "best_line": 140
    }
   ],
   "truth_files": [
@@ -2144,10 +2144,10 @@
   "sha": "injected-019",
   "subject": "volkswagen_pq_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 170: if (msg->addr == MSG_HCA_1) {",
   "test_run_seconds": 33.7,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_pq.h line 170\n- if (msg->addr == MSG_HCA_1) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2211,7 +2211,7 @@
     "score": 0.8944,
     "failed_and_ran": 12,
     "passed_and_ran": 3,
-    "best_line": 203
+    "best_line": 165
    },
    {
     "name": "volkswagen_pq_rx_hook",
@@ -2243,7 +2243,7 @@
     "score": 0.3693,
     "failed_and_ran": 6,
     "passed_and_ran": 16,
-    "best_line": 43
+    "best_line": 36
    },
    {
     "name": "volkswagen_pq_get_checksum",
@@ -2259,7 +2259,7 @@
     "score": 0.2703,
     "failed_and_ran": 8,
     "passed_and_ran": 65,
-    "best_line": 477
+    "best_line": 476
    },
    {
     "name": "volkswagen_common_init",
@@ -2301,10 +2301,10 @@
   "sha": "injected-020",
   "subject": "byd_rx_hook: '||' changed to '&&'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 47: bool acc_on = (acc_state == 3U) || (acc_state == 5U);",
   "test_run_seconds": 31.24,
-  "errai_seconds": 0.118,
+  "errai_seconds": 0.117,
   "fix_diff": "--- opendbc/safety/modes/byd.h line 47\n- bool acc_on = (acc_state == 3U) || (acc_state == 5U);\n+ (same line with '||' changed to '&&')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2352,7 +2352,7 @@
     "score": 0.6547,
     "failed_and_ran": 3,
     "passed_and_ran": 4,
-    "best_line": 47
+    "best_line": 46
    },
    {
     "name": "byd_compute_checksum",
@@ -2360,7 +2360,7 @@
     "score": 0.4201,
     "failed_and_ran": 3,
     "passed_and_ran": 14,
-    "best_line": 17
+    "best_line": 16
    },
    {
     "name": "byd_get_checksum",
@@ -2442,10 +2442,10 @@
   "sha": "injected-021",
   "subject": "chrysler_cusw_tx_hook: '&&' changed to '||'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 85: const bool allowed = is_cancel || (is_resume && safety.controls_allowed);",
   "test_run_seconds": 31.72,
-  "errai_seconds": 0.162,
+  "errai_seconds": 0.117,
   "fix_diff": "--- opendbc/safety/modes/chrysler_cusw.h line 85\n- const bool allowed = is_cancel || (is_resume && safety.controls_allowed);\n+ (same line with '&&' changed to '||')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2489,7 +2489,7 @@
     "score": 1.0,
     "failed_and_ran": 1,
     "passed_and_ran": 0,
-    "best_line": 85
+    "best_line": 83
    },
    {
     "name": "chrysler_cusw_init",
@@ -2545,7 +2545,7 @@
     "score": 0.0181,
     "failed_and_ran": 1,
     "passed_and_ran": 3053,
-    "best_line": 99
+    "best_line": 95
    }
   ],
   "truth_files": [
@@ -2579,10 +2579,10 @@
   "sha": "injected-022",
   "subject": "hyundai_compute_checksum: '&&' changed to '||'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 124: if (((msg->addr == 0x260U) && (i == 7)) || ((msg->addr == 0x394U) && (i == 6)) || ((msg->addr == 0x421U) && (i == 7))) {",
   "test_run_seconds": 32.82,
-  "errai_seconds": 0.118,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/modes/hyundai.h line 124\n- if (((msg->addr == 0x260U) && (i == 7)) || ((msg->addr == 0x394U) && (i == 6)) || ((msg->addr == 0x421U) && (i == 7))) {\n+ (same line with '&&' changed to '||')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2690,7 +2690,7 @@
     "score": 0.5384,
     "failed_and_ran": 40,
     "passed_and_ran": 98,
-    "best_line": 129
+    "best_line": 119
    },
    {
     "name": "hyundai_rx_hook",
@@ -2706,7 +2706,7 @@
     "score": 0.4472,
     "failed_and_ran": 8,
     "passed_and_ran": 0,
-    "best_line": 245
+    "best_line": 243
    },
    {
     "name": "rx_msg_safety_check",
@@ -2730,7 +2730,7 @@
     "score": 0.3119,
     "failed_and_ran": 24,
     "passed_and_ran": 124,
-    "best_line": 53
+    "best_line": 46
    }
   ],
   "truth_files": [
@@ -2764,10 +2764,10 @@
   "sha": "injected-023",
   "subject": "chrysler_rx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 117: safety.brake_pressed = ((msg->data[0U] & 0xFU) >> 2U) == 1U;",
   "test_run_seconds": 34.67,
-  "errai_seconds": 0.136,
+  "errai_seconds": 0.116,
   "fix_diff": "--- opendbc/safety/modes/chrysler.h line 117\n- safety.brake_pressed = ((msg->data[0U] & 0xFU) >> 2U) == 1U;\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2851,7 +2851,7 @@
     "score": 0.3375,
     "failed_and_ran": 9,
     "passed_and_ran": 70,
-    "best_line": 12
+    "best_line": 10
    },
    {
     "name": "chrysler_get_checksum",
@@ -2917,10 +2917,10 @@
   "sha": "injected-024",
   "subject": "tesla_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 217: if (msg->addr == 0x2b9U) {",
   "test_run_seconds": 32.81,
-  "errai_seconds": 0.144,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/modes/tesla.h line 217\n- if (msg->addr == 0x2b9U) {\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -2998,7 +2998,7 @@
     "score": 0.9469,
     "failed_and_ran": 26,
     "passed_and_ran": 3,
-    "best_line": 261
+    "best_line": 185
    },
    {
     "name": "get_curvature_factor",
@@ -3014,7 +3014,7 @@
     "score": 0.706,
     "failed_and_ran": 18,
     "passed_and_ran": 7,
-    "best_line": 410
+    "best_line": 374
    },
    {
     "name": "get_angle_from_curvature",
@@ -3030,7 +3030,7 @@
     "score": 0.5547,
     "failed_and_ran": 12,
     "passed_and_ran": 6,
-    "best_line": 185
+    "best_line": 167
    },
    {
     "name": "tesla_init",
@@ -3038,7 +3038,7 @@
     "score": 0.5259,
     "failed_and_ran": 26,
     "passed_and_ran": 68,
-    "best_line": 330
+    "best_line": 304
    },
    {
     "name": "steer_angle_cmd_common_checks",
@@ -3088,10 +3088,10 @@
   "sha": "injected-025",
   "subject": "steer_curvature_cmd_checks: '>=' changed to '>'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 341: const bool power_winddown_violation = !safety.controls_allowed && (steer_power != 0) && (steer_power >= safety.curvature_state.steer_power_last);",
   "test_run_seconds": 33.38,
-  "errai_seconds": 0.12,
+  "errai_seconds": 0.122,
   "fix_diff": "--- opendbc/safety/lateral.h line 341\n- const bool power_winddown_violation = !safety.controls_allowed && (steer_power != 0) && (steer_power >= safety.curvature_state.steer_power_last);\n+ (same line with '>=' changed to '>')",
   "tests_run": 4020,
   "failing_tests": [
@@ -3149,7 +3149,7 @@
     "score": 0.5,
     "failed_and_ran": 4,
     "passed_and_ran": 12,
-    "best_line": 340
+    "best_line": 339
    },
    {
     "name": "rt_curvature_rate_limit_check",
@@ -3157,7 +3157,7 @@
     "score": 0.3381,
     "failed_and_ran": 4,
     "passed_and_ran": 31,
-    "best_line": 198
+    "best_line": 189
    },
    {
     "name": "volkswagen_meb_rx_hook",
@@ -3181,7 +3181,7 @@
     "score": 0.2673,
     "failed_and_ran": 4,
     "passed_and_ran": 52,
-    "best_line": 17
+    "best_line": 16
    },
    {
     "name": "speed_mismatch_check",
@@ -3189,7 +3189,7 @@
     "score": 0.239,
     "failed_and_ran": 4,
     "passed_and_ran": 66,
-    "best_line": 541
+    "best_line": 536
    },
    {
     "name": "safety_max_float",
@@ -3231,10 +3231,10 @@
   "sha": "injected-026",
   "subject": "GET_BIT: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 39: return ((msg->data[b / 8U] >> (b % 8U)) & 0x1U) != 0U;",
   "test_run_seconds": 26.42,
-  "errai_seconds": 0.133,
+  "errai_seconds": 0.115,
   "fix_diff": "--- opendbc/safety/safety.h line 39\n- return ((msg->data[b / 8U] >> (b % 8U)) & 0x1U) != 0U;\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -4325,7 +4325,7 @@
     "score": 0.6251,
     "failed_and_ran": 438,
     "passed_and_ran": 42,
-    "best_line": 88
+    "best_line": 79
    },
    {
     "name": "safety_max_int",
@@ -4399,10 +4399,10 @@
   "sha": "injected-027",
   "subject": "is_msg_valid: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 104: if (index != -1) {",
   "test_run_seconds": 30.74,
-  "errai_seconds": 0.121,
+  "errai_seconds": 0.117,
   "fix_diff": "--- opendbc/safety/safety.h line 104\n- if (index != -1) {\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -4600,7 +4600,7 @@
     "score": 0.221,
     "failed_and_ran": 106,
     "passed_and_ran": 2065,
-    "best_line": 203
+    "best_line": 190
    },
    {
     "name": "safety_rx_hook",
@@ -4608,7 +4608,7 @@
     "score": 0.221,
     "failed_and_ran": 106,
     "passed_and_ran": 2065,
-    "best_line": 408
+    "best_line": 402
    },
    {
     "name": "is_msg_valid",
@@ -4650,10 +4650,10 @@
   "sha": "injected-028",
   "subject": "hyundai_canfd_tx_hook: '||' changed to '&&'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 196: if ((desired_accel_raw != 0) || (desired_accel_val != 0)) {",
   "test_run_seconds": 33.41,
-  "errai_seconds": 0.126,
+  "errai_seconds": 0.124,
   "fix_diff": "--- opendbc/safety/modes/hyundai_canfd.h line 196\n- if ((desired_accel_raw != 0) || (desired_accel_val != 0)) {\n+ (same line with '||' changed to '&&')",
   "tests_run": 4020,
   "failing_tests": [
@@ -4707,7 +4707,7 @@
     "score": 1.0,
     "failed_and_ran": 6,
     "passed_and_ran": 0,
-    "best_line": 196
+    "best_line": 191
    },
    {
     "name": "hyundai_canfd_init",
@@ -4755,7 +4755,7 @@
     "score": 0.0697,
     "failed_and_ran": 6,
     "passed_and_ran": 1230,
-    "best_line": 44
+    "best_line": 43
    },
    {
     "name": "hyundai_common_init",
@@ -4784,7 +4784,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 0.5,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -4797,10 +4797,10 @@
   "sha": "injected-029",
   "subject": "honda_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 189: bool aeb_req_2 = (msg->data[3] & 0x7U) != 0U;  // AEB_REQ_2",
   "test_run_seconds": 33.13,
-  "errai_seconds": 0.131,
+  "errai_seconds": 0.117,
   "fix_diff": "--- opendbc/safety/modes/honda.h line 189\n- bool aeb_req_2 = (msg->data[3] & 0x7U) != 0U;  // AEB_REQ_2\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -4870,7 +4870,7 @@
     "score": 0.3333,
     "failed_and_ran": 2,
     "passed_and_ran": 4,
-    "best_line": 139
+    "best_line": 134
    },
    {
     "name": "honda_nidec_init",
@@ -4878,7 +4878,7 @@
     "score": 0.2907,
     "failed_and_ran": 6,
     "passed_and_ran": 65,
-    "best_line": 309
+    "best_line": 279
    },
    {
     "name": "honda_get_pt_bus",
@@ -4902,7 +4902,7 @@
     "score": 0.1052,
     "failed_and_ran": 6,
     "passed_and_ran": 536,
-    "best_line": 54
+    "best_line": 53
    },
    {
     "name": "tx_msg_safety_check",
@@ -4944,10 +4944,10 @@
   "sha": "injected-030",
   "subject": "nissan_rx_hook: '||' changed to '&&'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 46: if (msg_matches(msg, 0x15cU, safety_setup.nissan_alt_eps ? 1U : 0U) || msg_matches(msg, 0x239U, safety_setup.nissan_alt_eps ? 1U : 0U)) {",
   "test_run_seconds": 32.9,
-  "errai_seconds": 0.141,
+  "errai_seconds": 0.125,
   "fix_diff": "--- opendbc/safety/modes/nissan.h line 46\n- if (msg_matches(msg, 0x15cU, safety_setup.nissan_alt_eps ? 1U : 0U) || msg_matches(msg, 0x239U, safety_setup.nissan_alt_eps ? 1U : 0U)) {\n+ (same line with '||' changed to '&&')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5007,7 +5007,7 @@
     "score": 0.3873,
     "failed_and_ran": 9,
     "passed_and_ran": 51,
-    "best_line": 55
+    "best_line": 27
    },
    {
     "name": "nissan_init",
@@ -5047,7 +5047,7 @@
     "score": 0.0662,
     "failed_and_ran": 9,
     "passed_and_ran": 2047,
-    "best_line": 129
+    "best_line": 121
    },
    {
     "name": "is_msg_valid",
@@ -5097,10 +5097,10 @@
   "sha": "injected-031",
   "subject": "hyundai_tx_hook: '||' changed to '&&'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 247: if (!(allowed_resume || allowed_cancel)) {",
   "test_run_seconds": 34.88,
-  "errai_seconds": 0.193,
+  "errai_seconds": 0.118,
   "fix_diff": "--- opendbc/safety/modes/hyundai.h line 247\n- if (!(allowed_resume || allowed_cancel)) {\n+ (same line with '||' changed to '&&')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5158,7 +5158,7 @@
     "score": 1.0,
     "failed_and_ran": 8,
     "passed_and_ran": 0,
-    "best_line": 245
+    "best_line": 243
    },
    {
     "name": "hyundai_init",
@@ -5235,7 +5235,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 0.429,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 1,
@@ -5248,10 +5248,10 @@
   "sha": "injected-032",
   "subject": "hyundai_canfd_rx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 95: safety.gas_pressed = msg->data[5] != 0U;",
   "test_run_seconds": 36.0,
-  "errai_seconds": 0.2,
+  "errai_seconds": 0.198,
   "fix_diff": "--- opendbc/safety/modes/hyundai_canfd.h line 95\n- safety.gas_pressed = msg->data[5] != 0U;\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5352,7 +5352,7 @@
     "score": 0.2391,
     "failed_and_ran": 33,
     "passed_and_ran": 544,
-    "best_line": 65
+    "best_line": 64
    },
    {
     "name": "hyundai_canfd_get_counter",
@@ -5368,7 +5368,7 @@
     "score": 0.1698,
     "failed_and_ran": 33,
     "passed_and_ran": 1111,
-    "best_line": 358
+    "best_line": 210
    },
    {
     "name": "GET_BYTES_LE",
@@ -5376,7 +5376,7 @@
     "score": 0.1634,
     "failed_and_ran": 33,
     "passed_and_ran": 1203,
-    "best_line": 44
+    "best_line": 43
    },
    {
     "name": "rx_msg_safety_check",
@@ -5392,7 +5392,7 @@
     "score": 0.1514,
     "failed_and_ran": 33,
     "passed_and_ran": 1407,
-    "best_line": 141
+    "best_line": 140
    }
   ],
   "truth_files": [
@@ -5426,10 +5426,10 @@
   "sha": "injected-033",
   "subject": "hyundai_common_cruise_buttons_check: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 66: bool res = (cruise_button != HYUNDAI_BTN_RESUME) && (safety.cruise_button_prev == HYUNDAI_BTN_RESUME);",
   "test_run_seconds": 36.78,
-  "errai_seconds": 0.124,
+  "errai_seconds": 0.232,
   "fix_diff": "--- opendbc/safety/modes/hyundai_common.h line 66\n- bool res = (cruise_button != HYUNDAI_BTN_RESUME) && (safety.cruise_button_prev == HYUNDAI_BTN_RESUME);\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5497,7 +5497,7 @@
     "score": 0.4747,
     "failed_and_ran": 16,
     "passed_and_ran": 55,
-    "best_line": 72
+    "best_line": 65
    },
    {
     "name": "safety_min_uint8",
@@ -5513,7 +5513,7 @@
     "score": 0.293,
     "failed_and_ran": 13,
     "passed_and_ran": 110,
-    "best_line": 90
+    "best_line": 81
    },
    {
     "name": "enter_controls",
@@ -5574,7 +5574,7 @@
   ],
   "test_name_guess_correct": false,
   "baseline_function_top3_chance": 0.0,
-  "top_line_near_fix": false,
+  "top_line_near_fix": true,
   "comparison": {
    "granularity": "function",
    "function_rank": 2,
@@ -5587,10 +5587,10 @@
   "sha": "injected-034",
   "subject": "mg_rx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 99: (cruise_state == 3U);    // Override",
   "test_run_seconds": 34.96,
-  "errai_seconds": 0.12,
+  "errai_seconds": 0.149,
   "fix_diff": "--- opendbc/safety/modes/mg.h line 99\n- (cruise_state == 3U);    // Override\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5640,7 +5640,7 @@
     "score": 0.8165,
     "failed_and_ran": 4,
     "passed_and_ran": 2,
-    "best_line": 98
+    "best_line": 97
    },
    {
     "name": "mg_get_counter",
@@ -5656,7 +5656,7 @@
     "score": 0.5164,
     "failed_and_ran": 4,
     "passed_and_ran": 11,
-    "best_line": 45
+    "best_line": 43
    },
    {
     "name": "mg_get_checksum",
@@ -5672,7 +5672,7 @@
     "score": 0.3333,
     "failed_and_ran": 4,
     "passed_and_ran": 32,
-    "best_line": 137
+    "best_line": 135
    },
    {
     "name": "pcm_cruise_check",
@@ -5730,10 +5730,10 @@
   "sha": "injected-035",
   "subject": "toyota_tx_hook: '!=' changed to '=='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 288: if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {",
   "test_run_seconds": 35.96,
-  "errai_seconds": 0.117,
+  "errai_seconds": 0.152,
   "fix_diff": "--- opendbc/safety/modes/toyota.h line 288\n- if ((torque_wind_down != 0U) && (torque_wind_down != 100U)) {\n+ (same line with '!=' changed to '==')",
   "tests_run": 4020,
   "failing_tests": [
@@ -5819,7 +5819,7 @@
     "score": 0.414,
     "failed_and_ran": 6,
     "passed_and_ran": 29,
-    "best_line": 213
+    "best_line": 211
    },
    {
     "name": "toyota_rx_hook",
@@ -5843,7 +5843,7 @@
     "score": 0.2843,
     "failed_and_ran": 4,
     "passed_and_ran": 29,
-    "best_line": 102
+    "best_line": 97
    }
   ],
   "truth_files": [
@@ -5877,10 +5877,10 @@
   "sha": "injected-036",
   "subject": "stock_ecu_check: '&&' changed to '||'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 330: if ((safety.safety_mode_cnt > RELAY_TRNS_TIMEOUT) && stock_ecu_detected) {",
   "test_run_seconds": 25.1,
-  "errai_seconds": 0.147,
+  "errai_seconds": 0.144,
   "fix_diff": "--- opendbc/safety/safety.h line 330\n- if ((safety.safety_mode_cnt > RELAY_TRNS_TIMEOUT) && stock_ecu_detected) {\n+ (same line with '&&' changed to '||')",
   "tests_run": 4020,
   "failing_tests": [
@@ -6371,7 +6371,7 @@
     "score": 0.5543,
     "failed_and_ran": 249,
     "passed_and_ran": 228,
-    "best_line": 118
+    "best_line": 74
    },
    {
     "name": "safety_tx_hook",
@@ -6445,10 +6445,10 @@
   "sha": "injected-038",
   "subject": "hyundai_canfd_rx_hook: '>' changed to '>='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 116: (rl > HYUNDAI_STANDSTILL_THRSLD) || (rr > HYUNDAI_STANDSTILL_THRSLD);",
   "test_run_seconds": 35.14,
-  "errai_seconds": 0.116,
+  "errai_seconds": 0.152,
   "fix_diff": "--- opendbc/safety/modes/hyundai_canfd.h line 116\n- (rl > HYUNDAI_STANDSTILL_THRSLD) || (rr > HYUNDAI_STANDSTILL_THRSLD);\n+ (same line with '>' changed to '>=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -6581,7 +6581,7 @@
     "score": 0.6124,
     "failed_and_ran": 81,
     "passed_and_ran": 135,
-    "best_line": 116
+    "best_line": 111
    },
    {
     "name": "hyundai_common_canfd_compute_checksum",
@@ -6597,7 +6597,7 @@
     "score": 0.3747,
     "failed_and_ran": 81,
     "passed_and_ran": 496,
-    "best_line": 65
+    "best_line": 64
    },
    {
     "name": "hyundai_canfd_get_counter",
@@ -6613,7 +6613,7 @@
     "score": 0.2661,
     "failed_and_ran": 81,
     "passed_and_ran": 1063,
-    "best_line": 358
+    "best_line": 210
    },
    {
     "name": "GET_BYTES_LE",
@@ -6621,7 +6621,7 @@
     "score": 0.256,
     "failed_and_ran": 81,
     "passed_and_ran": 1155,
-    "best_line": 44
+    "best_line": 43
    },
    {
     "name": "rx_msg_safety_check",
@@ -6637,7 +6637,7 @@
     "score": 0.2372,
     "failed_and_ran": 81,
     "passed_and_ran": 1359,
-    "best_line": 141
+    "best_line": 140
    }
   ],
   "truth_files": [
@@ -6658,7 +6658,7 @@
   ],
   "test_name_guess_correct": true,
   "baseline_function_top3_chance": 0.5,
-  "top_line_near_fix": true,
+  "top_line_near_fix": false,
   "comparison": {
    "granularity": "function",
    "function_rank": 3,
@@ -6671,10 +6671,10 @@
   "sha": "injected-039",
   "subject": "chrysler_tx_hook: '==' changed to '!='",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 168: const bool is_resume = msg->data[0] == 0x10U;",
   "test_run_seconds": 35.5,
-  "errai_seconds": 0.164,
+  "errai_seconds": 0.13,
   "fix_diff": "--- opendbc/safety/modes/chrysler.h line 168\n- const bool is_resume = msg->data[0] == 0x10U;\n+ (same line with '==' changed to '!=')",
   "tests_run": 4020,
   "failing_tests": [
@@ -6722,7 +6722,7 @@
     "score": 1.0,
     "failed_and_ran": 3,
     "passed_and_ran": 0,
-    "best_line": 169
+    "best_line": 167
    },
    {
     "name": "chrysler_get_addrs",
@@ -6778,7 +6778,7 @@
     "score": 0.0313,
     "failed_and_ran": 3,
     "passed_and_ran": 3051,
-    "best_line": 99
+    "best_line": 95
    }
   ],
   "truth_files": [
@@ -6812,10 +6812,10 @@
   "sha": "injected-040",
   "subject": "volkswagen_meb_tx_hook: '&&' changed to '||'",
   "date": "",
-  "category": "injected",
+  "category": "operator",
   "category_reason": "Injected on line 209: if ((acc_anfahren || acc_anhalten) && !safety.controls_allowed) {",
   "test_run_seconds": 34.37,
-  "errai_seconds": 0.122,
+  "errai_seconds": 0.13,
   "fix_diff": "--- opendbc/safety/modes/volkswagen_meb.h line 209\n- if ((acc_anfahren || acc_anhalten) && !safety.controls_allowed) {\n+ (same line with '&&' changed to '||')",
   "tests_run": 4020,
   "failing_tests": [
