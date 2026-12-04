@@ -118,7 +118,7 @@ python -m errai_replay.mine_candidates --repository opendbc --output data/candid
 python -m errai_replay.replay   --repository opendbc --candidates data/candidates_all.json --output runs
 python -m errai_replay.inject_bugs --repository opendbc --count 40 --output runs_injected
 python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/labels.json --output results --injected-runs runs_injected
-python -m errai_replay.build_demo --results results --output demo
+python -m errai_replay.build_demo --results results --output demo --repository opendbc
 python -m pytest tests
 ```
 

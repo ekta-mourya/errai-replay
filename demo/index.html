@@ -5,158 +5,246 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Errai bug replay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an engineering review, plain and checkable; no claims the page cannot back.
-   IDEA: a blind trial sheet. You see what CI saw, Errai answers, then the real fix is unsealed.
-   PICTURE: the live suspect ranking for the chosen bug, with the sealed answer beneath it.
-   COLOUR and TYPE: Errai brand: paper, ink, cobalt for Errai, lime for a confirmed hit; Plus Jakarta Sans, mono for CI output.
-   LAYOUT: score strip, then bug list beside the trial sheet; method, limits and how to rerun below. */
+/* VOICE: a test-lab report: plain, dated, checkable. Numbers carry the page, not adjectives.
+   IDEA: a trial record. Masthead with run details, the result ledger, then the cases you can unseal one by one.
+   PICTURE: the result ledger (Errai against two baselines, as measured bars) beside the title; then the live trial sheet.
+   COLOUR and TYPE: stone ground, charcoal ink, cobalt for Errai, a small lime mark for a confirmed hit, brick for a miss.
+     Newsreader (editorial serif) for headings and big figures, IBM Plex Sans for reading, Plex Mono for CI output.
+   LAYOUT: 12-column grid used unevenly; each section has its own rhythm; rules, not shadows. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#F7F7F2,#11180F);--panel:light-dark(#FFFFFF,#18221D);--paper2:light-dark(#ECEDE4,#1F2A24);
-  --ink:light-dark(#18241D,#EEF0E8);--soft:light-dark(#46534B,#A9B4AC);--line:light-dark(#D9DBD0,#2E3A33);
-  --cobalt:light-dark(#3355EA,#7D95FF);--lime:#E2F572;--miss:light-dark(#B3261E,#FF8A80);--code:light-dark(#F1F2EC,#0D130F)}
+  --ground:light-dark(#EEEAE2,#151613);--paper:light-dark(#F8F6F1,#1D1F1B);--sunk:light-dark(#E4DFD4,#252822);
+  --ink:light-dark(#1C1E1B,#ECE8DF);--soft:light-dark(#5B5F57,#A7A99F);--rule:light-dark(#D3CCBE,#34362F);
+  --cobalt:light-dark(#2547D0,#8DA2FF);--lime:#C9E44E;--brick:light-dark(#A8361C,#F08A6E);--code:light-dark(#E7E2D8,#11120F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
+a{color:var(--cobalt);text-underline-offset:3px}
+.page{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.mono,code,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{font-size:.92em;overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.head{border-top:8px solid var(--cobalt)}
-.head h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:22ch}
-.lede{color:var(--soft);font-size:17px;max-width:68ch;margin:14px 0 0}
-.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
-.score{background:var(--panel);padding:18px 18px 16px}
-.score b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;white-space:nowrap}
-.score span{display:block;font-size:14px;color:var(--soft);margin-top:8px}
-.score small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
-@media(max-width:760px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.runline{border-bottom:1px solid var(--rule);font-size:13px;color:var(--soft);padding:10px 0;display:flex;gap:6px 18px;flex-wrap:wrap}
+.runline .ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3E9B4F;margin-right:7px;vertical-align:1px}
+.mast{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px)}
+@media(max-width:860px){.mast{grid-template-columns:minmax(0,1fr)}}
+.mast .who{font-size:14px;color:var(--soft);margin:0 0 18px}
+.mast h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04;letter-spacing:-.01em}
+.mast h1 em{font-style:italic;color:var(--cobalt)}
+.mast .lede{font-size:17px;max-width:60ch;margin:20px 0 0;color:var(--soft)}
+.ledger{border-top:2px solid var(--ink);padding-top:14px;align-self:end}
+.ledger h2{font-size:15px;font-family:"IBM Plex Sans",sans-serif;font-weight:600}
+.ledger .row{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:6px 12px;align-items:center;margin-top:14px}
+.ledger .row span{font-size:14px;grid-column:1/-1}
+.ledger .track{height:12px;background:var(--sunk)}
+.ledger .track i{display:block;height:100%;background:var(--soft)}
+.ledger .row.errai .track i{background:var(--cobalt)}
+.ledger .row b{font-family:Newsreader,serif;font-size:24px;font-weight:500;text-align:right;line-height:1}
+.ledger .row.errai b{color:var(--cobalt)}
+.ledger small{display:block;font-size:13px;color:var(--soft);margin-top:14px;line-height:1.5}
 </style>
-<header class="band head">
-  <div class="wrap">
-    <h1>Errai replays real automotive safety bugs, blind.</h1>
-    <p class="lede">The code is <a href="https://github.com/commaai/opendbc">opendbc</a>: open-source, MISRA-checked C that decides what a driver-assistance computer may send on a car's CAN bus. The bugs are real fixes from its history, plus bugs injected into today's code. Errai sees only what CI saw: which tests failed and which lines each test ran. It names the suspect function and line. Then you unseal what was actually changed.</p>
-    <div class="scores" id="scores"></div>
+<header class="page">
+  <div class="runline mono" id="runline"><span class="ok">Loading run details</span></div>
+  <div class="mast">
+    <div>
+      <p class="who">Errai Labs · bug replay on open automotive safety code</p>
+      <h1>Given only the failing tests, Errai named the broken function in <em id="headlineFigure">most</em> of the real safety bugs we replayed.</h1>
+      <p class="lede">The code is <a href="https://github.com/commaai/opendbc">opendbc</a>, the MISRA-checked C that decides which CAN messages a driver-assistance computer may send. Each bug was fixed in the past by its own engineers. We put the bug back, run the test suite, and let Errai rank suspects before anyone reads the fix. You can unseal every fix below and check.</p>
+    </div>
+    <aside class="ledger" aria-labelledby="ledgerTitle">
+      <h2 id="ledgerTitle">Right function in the top 3, real defects</h2>
+      <div id="ledgerRows"></div>
+      <small id="ledgerNote"></small>
+    </aside>
   </div>
 </header>
 
 <style>
-.trial{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:900px){.trial{grid-template-columns:minmax(0,1fr)}}
-.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-height:760px;overflow-y:auto}
-@media(max-width:900px){.list{max-height:320px}}
-.list h3{font-size:14px;font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
-.case{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 16px;min-height:44px}
-.case[aria-current=true]{background:var(--paper2);box-shadow:inset 4px 0 0 var(--cobalt)}
-.case .t{font-weight:600;font-size:14px}.case .m{font-size:13px;color:var(--soft)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line);vertical-align:1px}
-.dot.hit{background:var(--lime);box-shadow:0 0 0 1px #8a9a2a}.dot.miss{background:var(--miss)}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
-.sheet h2{font-size:clamp(22px,2.6vw,30px);font-weight:800}
-.step{font-size:13px;font-weight:700;color:var(--cobalt);margin:24px 0 8px}
-.ci{background:var(--code);border-radius:10px;padding:12px 14px;line-height:1.6;max-height:220px;overflow:auto}
-.ci .f{color:var(--miss)}.ci div{overflow-wrap:anywhere}
-.filter{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.filter button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;min-height:40px}
-.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.conf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.conf b{color:var(--ink);font-size:18px}
+.strip{border-block:1px solid var(--rule);background:var(--paper)}
+.strip .page{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);padding-block:22px}
+.strip .cell{padding:4px 20px;border-left:1px solid var(--rule)}
+.strip .cell:first-child{border-left:0;padding-left:0}
+.strip b{font-family:Newsreader,serif;font-weight:500;font-size:clamp(28px,3.2vw,40px);line-height:1;display:block;white-space:nowrap}
+.strip span{font-size:14px;color:var(--soft);display:block;margin-top:6px;line-height:1.45}
+.strip .cell.lead b{font-size:clamp(34px,4vw,52px)}
+@media(max-width:760px){.strip .page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 0}.strip .cell:nth-child(3){border-left:0;padding-left:0}}
 </style>
-<main class="band" style="padding-top:0">
-  <div class="wrap trial">
-    <nav class="list" aria-label="Replayed bugs">
-      <h3 id="listTitle">Replayed bugs</h3>
-      <div class="filter" role="group" aria-label="Which cases to show">
-        <button type="button" data-filter="defects" aria-pressed="true">Defects</button>
-        <button type="button" data-filter="all" aria-pressed="false">All history</button>
-        <button type="button" data-filter="injected" aria-pressed="false">Injected</button>
-      </div>
+<section class="strip" aria-label="Injected bug results">
+  <div class="page" id="strip"></div>
+</section>
+
+<style>
+.trialwrap{padding:clamp(36px,5vw,72px) 0 clamp(28px,4vw,56px)}
+.trialhead{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:18px}
+.trialhead h2{font-size:clamp(26px,3vw,36px);line-height:1.1}
+.trialhead p{margin:6px 0 0;color:var(--soft);max-width:52ch}
+.filter{display:flex;border:1px solid var(--ink);flex-wrap:wrap}
+.filter button{border:0;background:none;padding:9px 14px;font-size:14px;min-height:44px}
+.filter button+button{border-left:1px solid var(--ink)}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.trial{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);border:1px solid var(--rule);background:var(--paper)}
+@media(max-width:900px){.trial{grid-template-columns:minmax(0,1fr)}}
+.list{border-right:1px solid var(--rule);max-height:820px;overflow-y:auto}
+@media(max-width:900px){.list{border-right:0;border-bottom:1px solid var(--rule);max-height:300px}}
+.list .count{font-size:13px;color:var(--soft);padding:12px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper)}
+.case{display:grid;grid-template-columns:22px minmax(0,1fr);width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:11px 14px 11px 12px;min-height:44px}
+.case[aria-current=true]{background:var(--sunk)}
+.case .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--soft);padding-top:2px}
+.case .t{font-size:14px;line-height:1.4}
+.case .t small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.mark{display:inline-block;width:8px;height:8px;margin-right:6px;border:1px solid var(--soft);vertical-align:1px}
+.mark.hit{background:var(--lime);border-color:#8DA22A}.mark.miss{background:var(--brick);border-color:var(--brick)}
+</style>
+<main class="page trialwrap">
+  <div class="trialhead">
+    <div>
+      <h2>The cases</h2>
+      <p>Each one opens as CI saw it. Decide where you would look, then unseal the fix.</p>
+    </div>
+    <div class="filter" role="group" aria-label="Which cases to show">
+      <button type="button" data-filter="defects" aria-pressed="true">Real defects</button>
+      <button type="button" data-filter="injected" aria-pressed="false">Injected</button>
+      <button type="button" data-filter="all" aria-pressed="false">All history</button>
+    </div>
+  </div>
+  <div class="trial">
+    <nav class="list" aria-label="Cases">
+      <div class="count" id="listTitle">Loading</div>
       <div id="cases"></div>
     </nav>
-    <article class="sheet" id="sheet" aria-live="polite">
-      <p class="mono">Loading results…</p>
-    </article>
+    <article class="sheet" id="sheet" aria-live="polite"><p class="mono">Loading results…</p></article>
   </div>
 </main>
 
 <style>
+.sheet{padding:clamp(18px,2.6vw,32px)}
+.sheet h3{font-size:28px;line-height:1.1}
+.sheet .sub{font-size:14px;color:var(--soft);margin:6px 0 0}
+.part{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
+.part>.label{font-size:13px;color:var(--soft);line-height:1.4}
+.part>.label b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+@media(max-width:640px){.part{grid-template-columns:minmax(0,1fr)}}
+.ci{background:var(--code);padding:12px 14px;font-size:13px;line-height:1.6;max-height:230px;overflow:auto}
+.ci div{overflow-wrap:anywhere}.ci .f{color:var(--brick);font-weight:500}.ci .msg{color:var(--soft);padding-left:2ch}
+.conf{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;font-size:14px;color:var(--soft)}
+.conf b{font-family:Newsreader,serif;font-size:26px;font-weight:500;color:var(--ink)}
 .rank{width:100%;border-collapse:collapse;font-size:14px}
-.rank th{text-align:left;font-weight:600;color:var(--soft);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
-.rank td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rank th{text-align:left;font-weight:500;color:var(--soft);font-size:12px;padding:0 8px 6px;border-bottom:1px solid var(--ink)}
+.rank td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .rank td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:4px;background:var(--paper2);min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--cobalt)}
-tr.right td:first-child{box-shadow:inset 4px 0 0 var(--lime)}
-.reveal{margin-top:22px;width:100%;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
-.verdict{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.pill{border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;border:1px solid var(--line)}
-.pill.hit{background:var(--lime);color:#18241D;border-color:#b9cc4a}.pill.miss{background:transparent;color:var(--miss);border-color:var(--miss)}
-.pill.na{color:var(--soft)}
-.diff{background:var(--code);border-radius:10px;padding:12px 14px;max-height:420px;overflow:auto;white-space:pre;line-height:1.5}
-.diff .a{color:#2b7a3d}.diff .d{color:var(--miss)}.diff .h{color:var(--cobalt)}
-:root[data-theme=dark] .diff .a{color:#9be38f}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .diff .a{color:#9be38f}}
-.note{font-size:14px;color:var(--soft)}
-@media(max-width:600px){.rank .hide-s{display:none}}
+.rank .loc{font-size:12px;color:var(--soft);font-family:"IBM Plex Mono",monospace}
+.bar{height:6px;background:var(--sunk);margin-top:7px;min-width:50px}.bar i{display:block;height:100%;background:var(--cobalt)}
+tr.right td{background:color-mix(in srgb,var(--lime) 22%,transparent)}
+tr.right td:first-child{box-shadow:inset 3px 0 0 #8DA22A}
+@media(max-width:600px){.rank .wide{display:none}}
+.reveal{width:100%;min-height:52px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font-weight:500;font-size:15px}
+.reveal:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+.fixtitle{font-family:Newsreader,serif;font-size:22px;line-height:1.2;margin:0}
+.verdicts{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 12px;border:1px solid var(--rule);width:fit-content;max-width:100%}
+.verdicts span{font-size:13px;padding:7px 11px;border-right:1px solid var(--rule)}
+.verdicts span:last-child{border-right:0}
+.verdicts .hit{background:var(--lime);color:#1C1E1B}.verdicts .miss{color:var(--brick)}.verdicts .na{color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:6px 0}
+.diff{background:var(--code);padding:12px 14px;max-height:420px;overflow:auto;white-space:pre;font-size:12.5px;line-height:1.55;margin:10px 0 0}
+.diff .a{color:#2E7D3B}.diff .d{color:var(--brick)}.diff .h{color:var(--cobalt)}
+:root[data-theme=dark] .diff .a{color:#9BD88F}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .diff .a{color:#9BD88F}}
 </style>
 
 <style>
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
-@media(max-width:800px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.grid3 h3{font-size:18px;margin-bottom:6px}.grid3 p{margin:0;color:var(--soft)}
-.limits{background:var(--paper2)}
-.limits ul{margin:12px 0 0;padding-left:20px;max-width:80ch}.limits li{margin:6px 0}
-.run pre{background:var(--code);border-radius:10px;padding:14px;margin-top:12px}
-h2.sec{font-size:clamp(24px,3vw,34px);font-weight:800}
+.method{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px);padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--rule)}
+@media(max-width:800px){.method{grid-template-columns:minmax(0,1fr)}}
+.method h2{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.method .aside{color:var(--soft);font-size:15px;margin-top:12px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--rule)}
+.steps li:first-child{padding-top:0}
+.steps li::before{content:counter(step);font-family:Newsreader,serif;font-size:30px;line-height:1;color:var(--cobalt)}
+.steps h3{font-family:"IBM Plex Sans",sans-serif;font-size:16px;font-weight:600;margin:0 0 4px}
+.steps p{margin:0;max-width:66ch}
+.formula{font-size:13px;background:var(--code);padding:8px 10px;margin:10px 0 0;display:inline-block}
 </style>
-<section class="band">
-  <div class="wrap">
-    <h2 class="sec">How each case is built and scored</h2>
-    <div class="grid3">
-      <div><h3>1. Recreate the bug</h3><p>Take a real commit that changed safety code and its tests. Put the old safety source back, keep the new tests, and run the full suite of about 4,000 tests. A case counts only if some test passes on the fixed code and fails on the old code.</p></div>
-      <div><h3>2. Errai ranks, blind</h3><p>The C is compiled so every test records which lines (basic blocks) it executed. Lines run by the failing tests, and rarely by passing ones, rank highest (the Ochiai measure); a function scores as its most suspicious line. Errai never sees the fix, its message or anything later in history.</p></div>
-      <div><h3>3. Unseal and score</h3><p>The answer is the files, functions and lines the real fix changed. Ties count against Errai. Baselines: guessing the file from the test's name, then picking its functions at random. Injected bugs (one flipped comparison in today's code) are scored the same way.</p></div>
+<section class="page method" aria-labelledby="methodTitle">
+  <div>
+    <h2 id="methodTitle">How a case is built and scored</h2>
+    <p class="aside">No language model is involved in the ranking. Every number on this page comes from code coverage and test results, and every step can be rerun.</p>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Put the bug back</h3><p>Take a commit that changed safety code and its tests. Restore the old safety source, keep the new tests, run all ~4,000 tests. It is a case only if a test passes on the fixed code and fails on the old code.</p></div></li>
+    <li><div><h3>Record what each test ran</h3><p>The C is compiled with basic-block tracing, so for every test we know which lines executed. The test suite itself is not modified.</p></div></li>
+    <li><div><h3>Rank, blind</h3><p>Lines that the failing tests ran and the passing tests mostly did not rank highest. A function scores as its most suspicious line. Errai never sees the fix, its message, or later history.</p>
+      <code class="formula">score = failed_and_ran / √(all_failed × (failed_and_ran + passed_and_ran))</code></div></li>
+    <li><div><h3>Unseal and score</h3><p>The answer is what the real fix changed. Ties count against Errai. Two baselines are reported beside every result: the file guessed from the test name, and its functions picked at random.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.gaps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding:clamp(28px,3.5vw,48px) clamp(18px,3vw,40px);background:var(--paper);border:1px solid var(--rule);margin-bottom:clamp(36px,5vw,72px)}
+@media(max-width:800px){.gaps{grid-template-columns:minmax(0,1fr)}}
+.gaps h2{font-size:26px;line-height:1.15}
+.gaps p{margin:10px 0 0;color:var(--soft);font-size:15px}
+.gap{border-left:3px solid var(--brick);padding:2px 0 2px 14px;margin-bottom:18px}
+.gap .where{font-size:13px}
+.gap pre{background:var(--code);padding:8px 10px;margin:6px 0 0;font-size:12.5px}
+</style>
+<section class="page" aria-labelledby="gapsTitle">
+  <div class="gaps">
+    <div>
+      <h2 id="gapsTitle">Two injected bugs got past every test</h2>
+      <p>Errai needs a failing test to work from. When an injected change leaves the whole suite green, that is a gap in the tests, and the replay finds it as a side effect.</p>
     </div>
+    <div id="gaps"></div>
   </div>
 </section>
 
 <style>
-.gaps .gap{margin-top:14px}.gaps pre{background:var(--code);border-radius:10px;padding:10px 12px;margin:6px 0 0}
-.gaps p{max-width:72ch;color:var(--soft)}
+.limits{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,64px);padding:0 0 clamp(36px,5vw,64px)}
+@media(max-width:800px){.limits{grid-template-columns:minmax(0,1fr)}}
+.limits h2{font-size:24px;line-height:1.15}
+.limits ul{margin:0;padding:0;list-style:none;columns:2 320px;column-gap:40px}
+.limits li{break-inside:avoid;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule);font-size:15px}
 </style>
-<section class="band gaps">
-  <div class="wrap">
-    <h2 class="sec">Found on the way: gaps in the test suite</h2>
-    <div id="gaps"></div>
-    <p class="note">Spectrum-based localisation needs a failing test; a change no test notices cannot be localised. The same replay therefore doubles as a check of where the tests are thin.</p>
-  </div>
+<section class="page limits" aria-labelledby="limitsTitle">
+  <h2 id="limitsTitle">What this does not show yet</h2>
+  <ul id="limits"></ul>
 </section>
 
-<section class="band limits">
-  <div class="wrap">
-    <h2 class="sec">What this does not prove yet</h2>
-    <ul id="limits"></ul>
-  </div>
-</section>
-
-<section class="band run">
-  <div class="wrap">
-    <h2 class="sec">Rerun it yourself</h2>
-    <p class="note">Everything is open source: the code, the commits replayed and the scoring. Linux, Python 3.11+, gcc.</p>
-    <pre class="mono">git clone https://github.com/commaai/opendbc.git
-pip install cffi numpy pycapnp tree-sitter tree-sitter-c pytest
+<style>
+.rerun{background:var(--ink);color:var(--ground);padding:clamp(28px,4vw,52px) 0}
+.rerun .page{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:800px){.rerun .page{grid-template-columns:minmax(0,1fr)}}
+.rerun h2{font-size:26px}
+.rerun p{color:color-mix(in srgb,var(--ground) 72%,var(--ink));font-size:15px;margin:10px 0 0}
+.rerun pre{margin:0;font-size:12.5px;line-height:1.7;border:1px solid color-mix(in srgb,var(--ground) 25%,var(--ink));padding:14px 16px}
+.rerun a{color:inherit}
+footer{font-size:13px;color:var(--soft);padding:18px 0 28px}
+</style>
+<section class="rerun" aria-labelledby="rerunTitle">
+  <div class="page">
+    <div>
+      <h2 id="rerunTitle">Rerun it</h2>
+      <p>Linux, Python 3.11+, gcc, git. About an hour on two cores for all 88 commits; the unit tests take a second.</p>
+    </div>
+<pre>git clone https://github.com/commaai/opendbc.git
 python -m errai_replay.mine_candidates --repository opendbc --output data/candidates_all.json
-python -m errai_replay.replay   --repository opendbc --candidates data/candidates_all.json --output runs
-python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/labels.json --output results</pre>
+python -m errai_replay.replay      --repository opendbc --candidates data/candidates_all.json --output runs
+python -m errai_replay.inject_bugs --repository opendbc --count 40 --output runs_injected
+python -m errai_replay.evaluate    --repository opendbc --runs runs --labels data/labels.json \
+                                   --injected-runs runs_injected --output results
+python -m pytest tests</pre>
   </div>
 </section>
+<footer class="page">Errai Labs · ekta@errailabs.com · Code under test: commaai/opendbc, MIT licence. Fix commits link to GitHub so every answer can be checked at its source.</footer>
 
 <script>
 {
@@ -164,59 +252,96 @@ python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/l
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const fileName = (path) => path.split('/').pop();
   const within = (rank, limit) => rank !== null && rank !== undefined && rank <= limit;
-  const percent = (fraction) => {
-    const parts = fraction.split('/').map(Number);
-    return parts[1] ? Math.round(100 * parts[0] / parts[1]) + '%' : 'n/a';
+  const fractionParts = (fraction) => fraction.split('/').map(Number);
+  const percentOf = (fraction) => {
+    const parts = fractionParts(fraction);
+    return parts[1] ? Math.round(100 * parts[0] / parts[1]) : 0;
   };
 
   const casesElement = document.getElementById('cases');
   const sheetElement = document.getElementById('sheet');
-  let allBugs = [];
-  let bugs = [];          // the cases currently listed, after the filter
-  const revealed = new Set();
+  let historyBugs = [];
   let injectedBugs = [];
+  let shownBugs = [];
+  const revealed = new Set();
   const isDefect = (bug) => bug.category === 'defect_or_missing_check';
   const isInjected = (bug) => bug.kind === 'injected';
 
-  function renderScores(summary) {
-    const real = summary.defect_or_missing_check;
-    const injected = summary.injected;
-    const tiles = [
-      [percent(real.function_top3), 'real defects: right function in top 3',
-       `${real.function_top3} · guess file from test name, then pick at random: ${Math.round(100 * real.baseline_function_top3_expected)}%`],
-      [percent(real.function_top1), 'real defects: right function ranked first',
-       `${real.function_top1} · ranking whole functions instead of lines: ${real.function_top1_when_ranking_whole_functions}`],
-      [injected ? percent(injected.function_top1) : 'n/a', 'injected bugs: right function ranked first',
-       injected ? `${injected.function_top1} · top line within 3 lines of the change: ${injected.top_line_within_3_lines_of_fix}` : ''],
-      [`${real.median_errai_seconds}s`, 'to rank, after the test run',
-       `median; the traced run of ~4,000 tests takes ${Math.round(real.median_test_run_seconds)}s`],
-    ];
-    document.getElementById('scores').innerHTML = tiles.map((tile) =>
-      `<div class="score"><b>${escapeHtml(tile[0])}</b><span>${escapeHtml(tile[1])}</span><small>${escapeHtml(tile[2])}</small></div>`).join('');
-
-    const gaps = injected ? injected.not_caught_by_any_test : [];
-    document.getElementById('gaps').innerHTML = gaps.length
-      ? `<p>${gaps.length} of the injected bugs changed behaviour no test checks. The suite stayed green:</p>` +
-        gaps.map((gap) => `<div class="gap"><code>${escapeHtml(fileName(gap.path))}:${gap.line}</code> in <code>${escapeHtml(gap.function)}</code>, <code>${escapeHtml(gap.change)}</code><pre class="mono">${escapeHtml(gap.source_line)}</pre></div>`).join('')
-      : '<p>Every injected bug was caught by at least one test.</p>';
+  function renderRunLine(run) {
+    document.getElementById('runline').innerHTML = [
+      `<span class="ok">Run complete ${escapeHtml(run.results_written)}</span>`,
+      `<span>opendbc ${escapeHtml(run.opendbc_commit)} (${escapeHtml(run.opendbc_commit_date)})</span>`,
+      `<span>${run.commits_replayed} commits replayed: ${run.reproduced} reproduced, ${run.no_test_changed} changed no test result, ${run.not_buildable} not buildable alone</span>`,
+    ].join('');
   }
 
-  function verdictDot(bug) {
-    if (!revealed.has(bug.sha)) return '<span class="dot" aria-hidden="true"></span>';
-    return within(bug.function_rank, 3) ? '<span class="dot hit" aria-label="hit"></span>' : '<span class="dot miss" aria-label="miss"></span>';
+  function renderLedger(summary) {
+    const real = summary.defect_or_missing_check;
+    const parts = fractionParts(real.function_top3);
+    document.getElementById('headlineFigure').textContent = `${parts[0]} of ${parts[1]}`;
+    const rows = [
+      ['errai', 'Errai, ranking lines', percentOf(real.function_top3)],
+      ['', 'Same data, ranking whole functions', percentOf(real.function_top3_when_ranking_whole_functions)],
+      ['', 'File from the test name, then functions at random', Math.round(100 * real.baseline_function_top3_expected)],
+    ];
+    document.getElementById('ledgerRows').innerHTML = rows.map((row) =>
+      `<div class="row ${row[0]}"><span>${escapeHtml(row[1])}</span><div class="track"><i style="width:${row[2]}%"></i></div><b>${row[2]}%</b></div>`).join('');
+    document.getElementById('ledgerNote').textContent =
+      `${real.function_top3} defects. Ranked first: ${real.function_top1} by line, ${real.function_top1_when_ranking_whole_functions} by whole function. The baseline is the expected hit rate, not a sample.`;
+  }
+
+  function renderStrip(summary) {
+    const injected = summary.injected;
+    const real = summary.defect_or_missing_check;
+    const cells = [
+      ['lead', injected.function_top1, `injected bugs: right function ranked first (one operator flipped in today's code)`],
+      ['', injected.top_line_within_3_lines_of_fix, 'top-ranked line within 3 lines of the change'],
+      ['', `${injected.not_caught_by_any_test.length} of ${injected.bugs + injected.not_caught_by_any_test.length}`, 'caught by no test at all'],
+      ['', `${real.median_errai_seconds} s`, `to rank, after a ${Math.round(real.median_test_run_seconds)} s traced run of ~4,000 tests`],
+    ];
+    document.getElementById('strip').innerHTML = cells.map((cell) =>
+      `<div class="cell ${cell[0]}"><b>${escapeHtml(cell[1])}</b><span>${escapeHtml(cell[2])}</span></div>`).join('');
+  }
+
+  function renderGaps(summary) {
+    const gaps = summary.injected ? summary.injected.not_caught_by_any_test : [];
+    document.getElementById('gapsTitle').textContent = gaps.length === 0 ? 'Every injected bug was caught by a test'
+      : `${gaps.length === 2 ? 'Two' : gaps.length} injected bug${gaps.length === 1 ? '' : 's'} got past every test`;
+    document.getElementById('gaps').innerHTML = gaps.map((gap) =>
+      `<div class="gap"><div class="where"><code>${escapeHtml(fileName(gap.path))}:${gap.line}</code>, in <code>${escapeHtml(gap.function)}</code>, changed <code>${escapeHtml(gap.change)}</code></div><pre>${escapeHtml(gap.source_line)}</pre></div>`).join('');
+  }
+
+  function renderLimits(summary) {
+    const all = summary.all_reproduced;
+    const real = summary.defect_or_missing_check;
+    const items = [
+      `This is open automotive C, not AUTOSAR Classic production code. The real test is the same replay on a Tier-1's own closed defects.`,
+      `opendbc keeps one test file per car brand, so the failing test's name often gives the file away (${real.baseline_test_name_guess_file} defects). Errai's lead here is at function and line level, and in shared code.`,
+      `${real.bugs} real defects is a small sample. They were labelled by hand from commit messages; the other ${all.bugs - real.bugs} reproduced commits were intended changes and are scored separately.`,
+      `One defect, a release-build compile error, has no coverage to work with. Errai gives it confidence 0.00 and it counts as a miss.`,
+      `Ranking the commit that introduced a bug is computed but not claimed: git blame labels here often land on MISRA clean-up commits.`,
+      `An on-premise language model that reads the top-ranked lines and explains the cause is the next layer. It will be scored on this same benchmark before we say it helps.`,
+    ];
+    document.getElementById('limits').innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  }
+
+  function caseMark(bug) {
+    if (!revealed.has(bug.sha)) return '<span class="mark" aria-hidden="true"></span>';
+    return within(bug.function_rank, 3) ? '<span class="mark hit" aria-label="hit"></span>' : '<span class="mark miss" aria-label="miss"></span>';
   }
 
   function renderList(selectedSha) {
-    const defectCount = allBugs.filter(isDefect).length;
+    const defectCount = historyBugs.filter(isDefect).length;
     document.getElementById('listTitle').textContent =
-      `${defectCount} real defects · ${allBugs.length - defectCount} intended changes · ${injectedBugs.length} injected`;
-    casesElement.innerHTML = bugs.map((bug, index) => {
+      `${defectCount} real defects · ${historyBugs.length - defectCount} intended changes · ${injectedBugs.length} injected`;
+    casesElement.innerHTML = shownBugs.map((bug, index) => {
       // Before unsealing, a case is named only by its failing test: the commit message would give the answer away.
       const firstFailing = bug.failing_tests[0].split('.');
-      const label = revealed.has(bug.sha) ? bug.subject : `${firstFailing[0]} · ${firstFailing[firstFailing.length - 1]}`;
+      const title = revealed.has(bug.sha) ? bug.subject : firstFailing[firstFailing.length - 1];
+      const detail = revealed.has(bug.sha) ? (isInjected(bug) ? 'injected' : bug.date) : `${firstFailing[0]} · ${bug.failing_tests.length} failing`;
       return `<button class="case" data-sha="${escapeHtml(bug.sha)}" aria-current="${bug.sha === selectedSha}">
-        <div class="t">${verdictDot(bug)}${isInjected(bug) ? 'Injected' : 'Case'} ${index + 1}</div>
-        <div class="m">${escapeHtml(label)}</div></button>`;
+        <span class="n">${String(index + 1).padStart(2, '0')}</span>
+        <span class="t">${caseMark(bug)}${escapeHtml(title)}<small>${escapeHtml(detail)}</small></span></button>`;
     }).join('');
   }
 
@@ -226,14 +351,14 @@ python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/l
     const maxScore = Math.max(...top.map((item) => item.score), 0.0001);
     const rows = top.map((item, index) => {
       const isRight = isRevealed && truthFunctions.has(item.source_file + '::' + item.name);
+      const where = `${fileName(item.source_file)}${item.best_line ? ':' + item.best_line : ''}`;
       return `<tr class="${isRight ? 'right' : ''}">
         <td class="n">${index + 1}</td>
-        <td><code>${escapeHtml(item.name)}</code><div class="note">${escapeHtml(fileName(item.source_file))}${item.best_line ? ` · line ${item.best_line}` : ''}</div></td>
-        <td style="width:28%"><div class="bar"><i style="width:${Math.round(100 * item.score / maxScore)}%"></i></div></td>
-        <td class="n">${item.score.toFixed(2)}</td>
-        <td class="n hide-s">${item.failed_and_ran} of ${bug.failing_tests.length} failing · ${item.passed_and_ran} passing</td></tr>`;
+        <td><code>${escapeHtml(item.name)}</code><div class="loc">${escapeHtml(where)}</div></td>
+        <td class="n">${item.score.toFixed(2)}<div class="bar"><i style="width:${Math.round(100 * item.score / maxScore)}%"></i></div></td>
+        <td class="n wide">${item.failed_and_ran}/${bug.failing_tests.length} failing<br>${item.passed_and_ran} passing</td></tr>`;
     }).join('');
-    return `<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Function</th><th>Suspiciousness</th><th></th><th class="hide-s">Tests that ran it</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Function and line</th><th class="n">Score</th><th class="n wide">Tests that ran that line</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   function colouredDiff(diffText) {
@@ -246,45 +371,49 @@ python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/l
     }).join('\n');
   }
 
-  function pill(label, rank, limit) {
-    if (rank === null || rank === undefined) return `<span class="pill na">${escapeHtml(label)}: not ranked</span>`;
-    const hit = rank <= limit;
-    return `<span class="pill ${hit ? 'hit' : 'miss'}">${escapeHtml(label)}: #${rank}</span>`;
+  function verdict(label, rank, limit) {
+    if (rank === null || rank === undefined) return `<span class="miss">${escapeHtml(label)}: not ranked</span>`;
+    return `<span class="${rank <= limit ? 'hit' : 'miss'}">${escapeHtml(label)}: #${rank}</span>`;
+  }
+
+  function answerPart(bug) {
+    // A broad fix can touch many functions; name the first eight and count the rest.
+    const allTruthNames = bug.truth_functions.map((pair) => `${pair[1]} (${fileName(pair[0])})`);
+    const truthNames = allTruthNames.length > 8 ? [...allTruthNames.slice(0, 8), `and ${allTruthNames.length - 8} more`] : allTruthNames;
+    const source = isInjected(bug)
+      ? 'Injected into opendbc master'
+      : `${escapeHtml(bug.date)} · <a href="https://github.com/commaai/opendbc/commit/${escapeHtml(bug.sha)}">${escapeHtml(bug.sha.slice(0, 8))} on GitHub</a>`;
+    const functionCount = bug.truth_functions.length;
+    return `<div class="part"><div class="label"><b>${isInjected(bug) ? 'The injected bug' : 'The real fix'}</b>unsealed</div><div>
+      <p class="fixtitle">${escapeHtml(bug.subject)}</p>
+      <p class="note">${source} · ${escapeHtml(bug.category_reason)}</p>
+      <div class="verdicts">${verdict('Right function', bug.function_rank, 3)}${verdict('Right file', bug.file_rank, 3)}
+        <span class="${bug.top_line_near_fix ? 'hit' : 'na'}">Top line ${bug.top_line_near_fix ? 'within 3 lines' : 'not near the change'}</span>
+        <span class="na">Test-name guess: ${bug.test_name_guess_correct ? 'right file' : 'wrong file'}</span></div>
+      <p class="note">Changed ${functionCount || 'no'} function${functionCount === 1 ? '' : 's'}: ${escapeHtml(truthNames.join(', ') || bug.truth_files.map(fileName).join(', '))}. Ranking whole functions instead of lines would have put the right one at ${bug.comparison.function_rank ? '#' + bug.comparison.function_rank : 'no rank'}.</p>
+      <pre class="diff">${colouredDiff(bug.fix_diff)}</pre></div></div>`;
   }
 
   function renderSheet(bug) {
     const isRevealed = revealed.has(bug.sha);
-    const index = bugs.indexOf(bug) + 1;
-    const caseTitle = isInjected(bug) ? `Injected bug ${index}` : `Case ${index}`;
+    const position = shownBugs.indexOf(bug) + 1;
     const failingLines = bug.failing_tests.slice(0, 8).map((testId) => {
       const message = bug.failure_messages[testId] || '';
-      return `<div><span class="f">FAIL</span> ${escapeHtml(testId)}${message ? `<div class="note">&nbsp;&nbsp;${escapeHtml(message)}</div>` : ''}</div>`;
+      return `<div><span class="f">FAIL</span> ${escapeHtml(testId)}${message ? `<div class="msg">${escapeHtml(message)}</div>` : ''}</div>`;
     }).join('');
-    const moreFailing = bug.failing_tests.length > 8 ? `<div class="note">… and ${bug.failing_tests.length - 8} more</div>` : '';
-
-    let answer = `<button class="reveal" id="reveal">Unseal the real fix</button>
-      <p class="note">Try it first: from the failing tests, where would you look?</p>`;
-    if (isRevealed) {
-      const truthFunctionNames = bug.truth_functions.map((pair) => `${pair[1]} (${fileName(pair[0])})`);
-      answer = `<div class="step">${isInjected(bug) ? 'The injected bug' : 'The real fix'}</div>
-        <h3 style="font-size:20px">${escapeHtml(bug.subject)}</h3>
-        <p class="note">${isInjected(bug) ? 'Injected into opendbc master' : `${escapeHtml(bug.date)} · <a href="https://github.com/commaai/opendbc/commit/${escapeHtml(bug.sha)}">${escapeHtml(bug.sha.slice(0, 8))} on GitHub</a>`} · ${escapeHtml(bug.category_reason)}</p>
-        <div class="verdict">${pill('Right function', bug.function_rank, 3)}${pill('Right file', bug.file_rank, 3)}
-          <span class="pill ${bug.top_line_near_fix ? 'hit' : 'na'}">Top line ${bug.top_line_near_fix ? 'within 3 lines of the fix' : 'not at the fix'}</span>
-          <span class="pill na">Test-name guess: ${bug.test_name_guess_correct ? 'right file' : 'wrong file'}</span></div>
-        <p class="note">Ranking whole functions instead of lines puts the right function at ${bug.comparison.function_rank ? '#' + bug.comparison.function_rank : 'no rank'}.</p>
-        <p class="note">The fix changed ${bug.truth_functions.length || 'no'} function${bug.truth_functions.length === 1 ? '' : 's'} in ${bug.truth_files.length} file${bug.truth_files.length === 1 ? '' : 's'}: ${escapeHtml(truthFunctionNames.join(', ') || bug.truth_files.map(fileName).join(', '))}</p>
-        <pre class="diff mono">${colouredDiff(bug.fix_diff)}</pre>`;
-    }
+    const moreFailing = bug.failing_tests.length > 8 ? `<div class="msg">and ${bug.failing_tests.length - 8} more</div>` : '';
+    const answer = isRevealed ? answerPart(bug)
+      : `<div class="part"><div class="label"><b>Your call</b>before unsealing</div><div>
+          <button class="reveal" id="reveal">Unseal the ${isInjected(bug) ? 'injected change' : 'real fix'}</button>
+          <p class="hint">From the failing tests alone, where would you look first?</p></div></div>`;
 
     sheetElement.innerHTML = `
-      <h2>${escapeHtml(caseTitle)}</h2>
-      <p class="note">${bug.tests_run.toLocaleString()} tests run on the buggy code in ${Math.round(bug.test_run_seconds)}s.</p>
-      <div class="step">What CI showed</div>
-      <div class="ci mono">${failingLines}${moreFailing}</div>
-      <div class="step">Errai’s suspects</div>
-      <div class="conf"><span>Confidence</span><b>${bug.confidence.toFixed(2)}</b><span>· ranked in ${bug.errai_seconds}s</span></div>
-      ${rankingTable(bug, isRevealed)}
+      <h3>${isInjected(bug) ? 'Injected bug' : 'Case'} ${String(position).padStart(2, '0')}</h3>
+      <p class="sub">${bug.tests_run.toLocaleString('en-IN')} tests run on the buggy code in ${Math.round(bug.test_run_seconds)} s · ${bug.failing_tests.length} failed</p>
+      <div class="part"><div class="label"><b>What CI showed</b>failing tests and messages</div><div class="ci mono">${failingLines}${moreFailing}</div></div>
+      <div class="part"><div class="label"><b>Errai’s suspects</b>ranked in ${bug.errai_seconds} s</div><div>
+        <div class="conf">Confidence <b>${bug.confidence.toFixed(2)}</b></div>
+        ${rankingTable(bug, isRevealed)}</div></div>
       ${answer}`;
 
     const revealButton = document.getElementById('reveal');
@@ -298,20 +427,20 @@ python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/l
   }
 
   function select(sha) {
-    const bug = bugs.find((candidate) => candidate.sha === sha);
+    const bug = shownBugs.find((candidate) => candidate.sha === sha);
     if (!bug) return;
     renderList(sha);
     renderSheet(bug);
   }
 
   function applyFilter(filterName) {
-    if (filterName === 'defects') bugs = allBugs.filter(isDefect);
-    else if (filterName === 'injected') bugs = injectedBugs.slice();
-    else bugs = allBugs.slice();
+    if (filterName === 'defects') shownBugs = historyBugs.filter(isDefect);
+    else if (filterName === 'injected') shownBugs = injectedBugs.slice();
+    else shownBugs = historyBugs.slice();
     for (const button of document.querySelectorAll('.filter button')) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === filterName));
     }
-    if (bugs.length) select(bugs[0].sha);
+    if (shownBugs.length) select(shownBugs[0].sha);
   }
 
   document.querySelector('.filter').addEventListener('click', (event) => {
@@ -324,27 +453,15 @@ python -m errai_replay.evaluate --repository opendbc --runs runs --labels data/l
     if (button) select(button.dataset.sha);
   });
 
-  function renderLimits(summary) {
-    const all = summary.all_reproduced;
-    const items = [
-      `opendbc's tests are organised one file per car brand, so the failing test's name often gives away the file (${all.baseline_test_name_guess_file} here). Errai's added value on this codebase is the function, and the bugs in shared code where the name points the wrong way.`,
-      `This is open automotive C, not AUTOSAR Classic production code. The next step is the same replay on a Tier-1's own closed defects.`,
-      `Ranking by line instead of whole function did not improve the function ranking on this data; its gain is that it names a line (${all.top_line_within_3_lines_of_fix} within 3 lines of the real fix). Both are reported.`,
-      `Labels for the bug-introducing commit, from git blame, were too noisy here (blame often lands on MISRA refactors), so commit ranking is computed but not claimed.`,
-      `Ranking uses test coverage only. An on-premise language model that reads the top-ranked functions and explains the likely cause is the next layer, and will be scored on this same benchmark.`,
-      `${all.bugs} cases reproduced from opendbc's history since February 2025 (${summary.defect_or_missing_check.bugs} real defects or missing safety checks, labelled by hand from the commit messages; the rest intended changes). Commits that could not be rebuilt in isolation are listed in the repository, not hidden.`,
-      `One defect (a release-build compile error) has no test coverage to work with; Errai gives it confidence 0.00 and ranks nothing, which counts as a miss.`,
-    ];
-    document.getElementById('limits').innerHTML = items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-  }
-
-  const injectedRequest = fetch('injected.json').then((response) => (response.ok ? response.json() : [])).catch(() => []);
-  Promise.all([fetch('bugs.json').then((response) => response.json()), fetch('summary.json').then((response) => response.json()), injectedRequest])
+  const readJson = (name) => fetch(name).then((response) => response.json());
+  Promise.all([readJson('bugs.json'), readJson('summary.json'), readJson('injected.json'), readJson('run.json')])
     .then((loaded) => {
-      allBugs = loaded[0];
+      historyBugs = loaded[0];
       injectedBugs = loaded[2];
-      if (!injectedBugs.length) document.querySelector('[data-filter=injected]').hidden = true;
-      renderScores(loaded[1]);
+      renderRunLine(loaded[3]);
+      renderLedger(loaded[1]);
+      renderStrip(loaded[1]);
+      renderGaps(loaded[1]);
       renderLimits(loaded[1]);
       applyFilter('defects');
     })
